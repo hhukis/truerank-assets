@@ -1,0 +1,448 @@
+<div style="max-width: 1120px; margin: 20px auto; padding: 0 24px; box-sizing: border-box;">
+<div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: #F3EFE6; border: 1px solid #E3DCCF; border-radius: 12px; font-family: 'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;"><span style="flex: none; padding: 3px 8px; color: #fff; background: #1F4A42; border-radius: 20px; font-size: 9px; font-weight: 800; letter-spacing: .06em; white-space: nowrap;">AD</span>
+<p data-ke-size="size16" style="margin: 0; color: #77736d; font-size: 11.5px; line-height: 1.6;">이 콘텐츠에는 쿠팡 파트너스 제휴 링크가 포함되어 있으며, 링크를 통해 구매가 이루어질 경우 이에 따른 일정액의 수수료를 제공받습니다. 제휴 여부는 랭킹 산정 기준에 반영되지 않습니다.</p>
+</div>
+</div>
+<div id="truerank-ranking">
+<style>
+#truerank-ranking{ --tr-green:#2F6E63; --tr-green-dark:#1F4A42; --tr-tint:#EDF4F1; --tr-cream:#F8F5EE; --tr-cream2:#F3EFE6; --tr-line:#E3DCCF; --tr-text:#242322; --tr-sub:#6E6A64; --tr-white:#FFFFFF; width:100%; max-width:960px; margin:0 auto; padding:0 20px 72px; box-sizing:border-box; color:var(--tr-text); font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif; word-break:keep-all; line-height:1.65; }
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:24px; padding:28px 26px 20px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:18px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:800; letter-spacing:.1em; }
+.tr-updated{ flex:none; color:var(--tr-green); font-size:12.5px; line-height:1.4; text-align:right; font-weight:800; letter-spacing:.06em; }
+.tr-intro h1{ margin:0 0 8px; color:var(--tr-green-dark); font-size:38px; line-height:1.18; letter-spacing:-.04em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 !important; color:var(--tr-sub); font-size:15px; line-height:1.6; font-weight:600; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:18px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:13px 6px 12px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat b{ display:block; color:var(--tr-green); font-size:22px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:3px; color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:600; }
+.tr-note{ margin-top:14px; padding:16px 16px 14px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:14px; }
+.tr-note-title{ margin-bottom:8px; color:var(--tr-green); font-size:13px; font-weight:900; letter-spacing:.06em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-text); font-size:14.5px; line-height:1.65; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-bullets{ margin:0; padding:0; list-style:none !important; }
+.tr-bullets li{ list-style:none !important; }
+.tr-bullets li{ position:relative; margin-bottom:6px; padding-left:13px; color:var(--tr-text); font-size:14.5px; line-height:1.62; }
+.tr-bullets li:last-child{ margin-bottom:0; }
+.tr-bullets li::before{ content:""; position:absolute; left:2px; top:.6em; width:4px; height:4px; border-radius:50%; background:var(--tr-green); }
+.tr-bullets b{ color:var(--tr-green-dark); font-weight:800; }
+.tr-section{ padding-top:40px; }
+.tr-section-head{ margin-bottom:12px; }
+.tr-section-no{ margin-bottom:5px; color:var(--tr-green); font-size:13px; font-weight:800; letter-spacing:.12em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:24px; line-height:1.25; letter-spacing:-.03em; font-weight:850; }
+.tr-section-desc{ margin:6px 0 0 !important; color:var(--tr-sub); font-size:14px; line-height:1.6; }
+.tr-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.tr-rank-card{ position:relative; display:flex; flex-direction:column; padding:20px 15px 15px; background:var(--tr-white); border:1px solid var(--tr-line); border-radius:16px; overflow:hidden; }
+.tr-rank-1{ padding-top:44px; background:var(--tr-tint); border:2px solid var(--tr-green); box-shadow:0 8px 20px rgba(31,74,66,.10); }
+.tr-best{ position:absolute; top:0; left:0; padding:6px 12px 6px 11px; color:#fff; background:var(--tr-green-dark); border-bottom-right-radius:12px; font-size:12.5px; line-height:1.4; font-weight:900; letter-spacing:.02em; }
+.tr-card-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
+.tr-rank-number{ color:var(--tr-green); font-size:13px; font-weight:900; letter-spacing:.08em; }
+.tr-channel-badge{ padding:3px 8px; color:var(--tr-green); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:800; }
+.tr-rank-1 .tr-channel-badge{ background:#fff; }
+.tr-brand{ color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:700; }
+.tr-product-name{ margin:2px 0 0 !important; color:var(--tr-text); font-size:17px; line-height:1.4; letter-spacing:-.02em; font-weight:850; }
+#truerank-ranking .tr-ad{ color:#8A5A00; font-weight:800; }
+.tr-product-spec{ margin:6px 0 0 !important; color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:700; }
+.tr-card-data{ display:grid; grid-template-columns:1fr 1fr; margin-top:auto; background:#fff; border:1px solid var(--tr-line); border-radius:12px; overflow:hidden; }
+.tr-data{ padding:9px 10px 8px; border-right:1px solid var(--tr-line); }
+.tr-data:last-child{ border-right:0; }
+.tr-data span{ display:block; color:var(--tr-sub); font-size:12.5px; line-height:1.3; font-weight:700; }
+.tr-data b{ display:block; margin-top:2px; color:var(--tr-text); font-size:14.5px; line-height:1.3; font-weight:800; }
+.tr-data-price b{ color:var(--tr-green-dark); font-size:20px; letter-spacing:-.03em; }
+.tr-cta{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:48px; margin-top:12px; padding:12px 14px; color:#fff !important; background:#E61E2A; border-radius:10px; text-decoration:none !important; font-size:15px; line-height:1.3; font-weight:800; letter-spacing:-.01em; transition:background .15s ease, transform .1s ease; }
+.tr-cta:hover{ background:#C81420; color:#fff !important; }
+.tr-cta:active{ background:#C81420; transform:translateY(1px); }
+.tr-cta-sub{ color:var(--tr-green) !important; background:#fff; border:1px solid var(--tr-green); }
+.tr-cta-sub:hover, .tr-cta-sub:active{ color:#fff !important; background:var(--tr-green); }
+.tr-cta em{ font-style:normal; }
+.tr-mini{ display:grid; gap:10px; margin-top:12px; }
+.tr-mini-card{ background:#fff; border:1px solid var(--tr-line); border-radius:14px; padding:13px 14px 13px; }
+.tr-mini-head{ display:flex; align-items:flex-start; gap:10px; }
+.tr-mini-rank{ flex:none; width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:var(--tr-cream2); border-radius:9px; color:var(--tr-green); font-size:13px; font-weight:900; }
+.tr-mini-body{ flex:1 1 auto; min-width:0; }
+.tr-mini-body b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-mini-body span{ display:block; margin-top:3px; color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:600; }
+.tr-mini-fig{ display:flex; align-items:baseline; gap:8px; margin-top:9px; }
+.tr-mini-fig b{ color:var(--tr-green-dark); font-size:19px; line-height:1.2; font-weight:900; letter-spacing:-.03em; }
+.tr-mini-fig span{ color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:600; }
+.tr-mini .tr-cta{ margin-top:9px; font-size:14px; }
+.tr-subhead{ margin:22px 0 8px; color:var(--tr-green-dark); font-size:16px; font-weight:850; letter-spacing:-.02em; }
+.tr-baby{ background:#fff; border:1px solid var(--tr-line); border-radius:14px; overflow:hidden; }
+.tr-baby-row{ display:grid; grid-template-columns:22px minmax(0,1fr) auto; align-items:center; gap:10px; padding:11px 13px; border-bottom:1px solid var(--tr-line); }
+.tr-baby-row:last-child{ border-bottom:0; }
+.tr-baby-rank{ color:var(--tr-green); font-size:13px; font-weight:900; }
+.tr-baby-name b{ display:block; color:var(--tr-text); font-size:14.5px; line-height:1.4; font-weight:800; }
+.tr-baby-name span{ display:block; margin-top:2px; color:var(--tr-sub); font-size:12.5px; line-height:1.45; }
+.tr-baby-price{ color:var(--tr-green-dark); font-size:15px; font-weight:900; white-space:nowrap; }
+.tr-table-scroll{ margin-top:10px; overflow-x:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; border:1px solid var(--tr-line); border-radius:12px; }
+.tr-note-table{ width:100%; margin:0; border-collapse:collapse; }
+.tr-note-table th, .tr-note-table td{ padding:10px 8px; border-bottom:1px solid var(--tr-line); text-align:left; font-size:13.5px; line-height:1.45; vertical-align:middle; }
+.tr-note-table th{ color:var(--tr-green); background:var(--tr-cream2); font-size:12.5px; font-weight:800; letter-spacing:.02em; }
+.tr-note-table td b{ color:var(--tr-text); font-weight:800; }
+.tr-note-table tr:last-child td{ border-bottom:0; }
+.tr-cell-name b{ display:block; font-size:13.5px; line-height:1.4; }
+.tr-cell-name span{ display:block; margin-top:2px; color:var(--tr-sub); font-size:12.5px; line-height:1.4; }
+.tr-cell-unit b{ color:var(--tr-green-dark); font-size:15px; }
+.tr-cell-price{ color:var(--tr-green-dark); font-weight:800; white-space:nowrap; }
+.tr-details{ margin-top:12px; background:#fff; border:1px solid var(--tr-line); border-radius:14px; overflow:hidden; }
+.tr-details summary{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 16px; cursor:pointer; list-style:none; color:var(--tr-green-dark); font-size:15px; line-height:1.4; font-weight:800; letter-spacing:-.01em; }
+.tr-details summary::-webkit-details-marker{ display:none; }
+.tr-details summary::after{ content:""; flex:none; width:8px; height:8px; margin-top:-3px; border-right:2px solid var(--tr-green); border-bottom:2px solid var(--tr-green); transform:rotate(45deg); transition:transform .2s ease; }
+.tr-details[open] summary::after{ margin-top:3px; transform:rotate(-135deg); }
+.tr-details[open] summary{ border-bottom:1px solid var(--tr-line); }
+.tr-details-no{ margin-right:8px; color:var(--tr-green); font-size:12.5px; letter-spacing:.1em; }
+.tr-details-body{ padding:12px 16px 16px; }
+.tr-method-sub{ margin:16px 0 2px; color:var(--tr-green-dark); font-size:13.5px; font-weight:800; }
+.tr-method-item{ padding:9px 0; border-bottom:1px solid var(--tr-line); color:var(--tr-sub); font-size:13.5px; line-height:1.65; }
+.tr-method-item:last-child{ border-bottom:0; }
+.tr-method-item b{ display:block; margin-bottom:2px; color:var(--tr-green); font-size:12.5px; font-weight:800; letter-spacing:.02em; }
+.tr-faq-item{ padding:12px 0; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ margin:0 0 4px !important; color:var(--tr-green-dark); font-size:14px; line-height:1.45; font-weight:800; }
+.tr-faq-a{ margin:0 !important; color:var(--tr-sub); font-size:13.5px; line-height:1.65; }
+.tr-log-row{ display:grid; grid-template-columns:100px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid var(--tr-line); color:var(--tr-sub); font-size:13px; line-height:1.6; }
+.tr-log-row:last-child{ border-bottom:0; }
+.tr-log-row b{ color:var(--tr-green); font-weight:800; }
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.tr-link-chip{ padding:8px 13px; color:var(--tr-green) !important; background:#fff; border:1px solid var(--tr-line); border-radius:30px; font-size:13px; font-weight:700; text-decoration:none !important; }
+.tr-disclosure{ margin-top:36px; padding-top:18px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:9px; color:var(--tr-green); font-size:12.5px; font-weight:900; letter-spacing:.1em; }
+.tr-disclosure p{ margin:0 0 7px !important; color:var(--tr-sub); font-size:12.5px; line-height:1.75; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+/* v3.2 — 우리 집 기준 3초 추천 */
+.tr-pick{ margin-top:14px; padding:20px 18px 18px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-pick-title{ color:var(--tr-green-dark); font-size:19px; line-height:1.3; font-weight:900; letter-spacing:-.02em; }
+.tr-pick-lead{ margin:5px 0 0 !important; color:var(--tr-sub); font-size:13.5px; line-height:1.55; }
+.tr-pick-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
+.tr-pick-card{ display:flex; flex-direction:column; padding:14px 13px 13px; background:#fff; border:1px solid var(--tr-line); border-radius:14px; }
+.tr-pick-when{ color:var(--tr-green); font-size:12.5px; line-height:1.4; font-weight:900; letter-spacing:-.01em; }
+.tr-pick-name{ margin:7px 0 0 !important; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:850; letter-spacing:-.02em; }
+.tr-pick-fig{ display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.tr-pick-fig b{ color:var(--tr-green-dark); font-size:20px; line-height:1.2; font-weight:900; letter-spacing:-.03em; }
+.tr-pick-fig span{ color:var(--tr-sub); font-size:11.5px; line-height:1.4; font-weight:700; }
+.tr-pick-warn{ margin:8px 0 10px !important; padding-top:8px; border-top:1px dashed var(--tr-line); color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-pick-warn b{ color:#8A5A00; font-weight:800; }
+.tr-pick-card .tr-cta{ margin-top:auto; min-height:46px; padding:11px 10px; font-size:14px; }
+.tr-pick-foot{ margin:12px 0 0 !important; color:var(--tr-sub); font-size:11.5px; line-height:1.6; }
+.tr-pick-foot b{ color:var(--tr-green); font-weight:800; }
+.tr-card-warn{ margin:8px 0 0 !important; padding-top:7px; border-top:1px dashed var(--tr-line); color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-card-warn b{ color:#8A5A00; font-weight:800; }
+.tr-mini-warn{ display:block; margin-top:6px; color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-mini-warn b{ color:#8A5A00; font-weight:800; }
+@media(max-width:760px){
+#truerank-ranking{ padding:0 15px 56px; }
+.tr-intro{ margin-top:14px; padding:18px 16px 14px; border-radius:14px; }
+.tr-intro-meta{ margin-bottom:10px; gap:8px; }
+.tr-eyebrow, .tr-updated{ font-size:12.5px; letter-spacing:.04em; }
+.tr-intro h1{ margin-bottom:6px; font-size:25px; line-height:1.28; letter-spacing:-.03em; }
+.tr-intro-subtitle{ font-size:14.5px; line-height:1.55; }
+.tr-stats{ margin-top:14px; }
+.tr-stat{ padding:11px 3px 10px; }
+.tr-stat b{ font-size:19px; }
+.tr-stat span{ margin-top:2px; font-size:12.5px; }
+.tr-note{ margin-top:12px; padding:14px 14px 12px; border-radius:12px; }
+.tr-note-title{ margin-bottom:6px; font-size:12.5px; }
+.tr-note p, .tr-bullets li{ font-size:14.5px; line-height:1.6; }
+.tr-section{ padding-top:30px; }
+.tr-section-head{ margin-bottom:10px; }
+.tr-section-no{ font-size:12.5px; }
+.tr-section-title{ font-size:21px; }
+.tr-section-desc{ margin-top:4px !important; font-size:14px; line-height:1.6; }
+.tr-cards{ grid-template-columns:1fr; gap:10px; }
+.tr-rank-card{ padding:15px 14px 14px; border-radius:14px; }
+.tr-rank-1{ padding-top:42px; }
+.tr-product-name{ font-size:16.5px; }
+.tr-product-spec{ font-size:12.5px; }
+.tr-data b{ font-size:14.5px; }
+.tr-data-price b{ font-size:19px; }
+.tr-cta{ margin-top:11px; font-size:15px; }
+.tr-mini-card{ padding:12px 13px; }
+.tr-mini-body b{ font-size:15px; }
+.tr-subhead{ margin:18px 0 7px; font-size:15px; }
+.tr-baby-row{ padding:10px 12px; gap:8px; }
+.tr-baby-name b{ font-size:14.5px; }
+.tr-note-table th, .tr-note-table td{ padding:9px 7px; font-size:13.5px; }
+.tr-details{ margin-top:10px; border-radius:12px; }
+.tr-details summary{ padding:13px 14px; font-size:14.5px; }
+.tr-details-body{ padding:10px 14px 14px; }
+.tr-method-item, .tr-faq-a{ font-size:13.5px; }
+.tr-log-row{ grid-template-columns:78px 1fr; gap:8px; font-size:12.5px; }
+.tr-link-chip{ padding:7px 11px; font-size:12.5px; }
+.tr-disclosure{ margin-top:24px; padding-top:14px; }
+.tr-pick{ margin-top:12px; padding:16px 14px 14px; border-radius:14px; }
+.tr-pick-title{ font-size:17px; }
+.tr-pick-lead{ font-size:13px; line-height:1.5; }
+.tr-pick-grid{ grid-template-columns:1fr; gap:9px; margin-top:12px; }
+.tr-pick-card{ padding:13px 12px 12px; }
+.tr-pick-name{ font-size:15px; }
+.tr-pick-fig b{ font-size:19px; }
+.tr-pick-card .tr-cta{ font-size:14.5px; }
+.tr-pick-warn{ font-size:12.5px; }
+.tr-card-warn, .tr-mini-warn{ font-size:12.5px; }
+}
+</style>
+<section class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">BABY BATH ROUTINE · TRUE RANK</div>
+<div class="tr-updated">UPDATED<br/>2026.12.01</div>
+</div>
+<h1>아기 올인원워시·바디워시 랭킹</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">머리부터 발끝까지 한 번에. 12월 1일 쿠팡 검색 화면으로 다시 뽑았습니다. ‘아기 탑투토’·‘아기 바디워시’ 두 키워드에 함께 노출된 상품에 가중치를 적용했습니다.</p>
+<div class="tr-stats">
+<div class="tr-stat"><b>2개</b> <span>조사 키워드</span></div>
+<div class="tr-stat"><b>6회차</b> <span>누적 조사 회차</span></div>
+<div class="tr-stat"><b>주 1회</b> <span>갱신 주기</span></div>
+</div>
+</section>
+<section class="tr-pick">
+<div class="tr-pick-title">우리 집 기준 3초 추천</div>
+<p class="tr-pick-lead" data-ke-size="size16">올인원워시는 <b>씻는 양(용량)</b>과 <b>100ml당 단가</b>로 갈립니다. 세 갈래 중 하나만 고르면 됩니다 — 쿠팡 2개 키워드, 2026.12.01 조사.</p>
+<div class="tr-pick-grid">
+<div class="tr-pick-card">
+<div class="tr-pick-when">① 가중 점수 1위 · 무향</div>
+<div class="tr-pick-name">일리윤 세라마이드 아토 6.0 탑투토 바디워시 무향 · 500ml</div>
+<div class="tr-pick-fig"><b>8,700원</b> <span>100ml당 1,740원 · 가중 67,726점</span></div>
+<div class="tr-pick-warn"><b>고려할 점</b> 지난 회차 7,650원에서 1,050원 올랐습니다. 같은 제품 1L는 14,060원(100ml당 1,406원)으로 오히려 내렸습니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/i71gJRkq4W" rel="nofollow sponsored noopener" target="_blank">1위 · 500ml 현재가 확인하기 <i>→</i></a></div>
+<div class="tr-pick-card">
+<div class="tr-pick-when">② 유아 전문 · 2위</div>
+<div class="tr-pick-name">아토팜 탑투토 워시 올인원클렌저 · 460ml</div>
+<div class="tr-pick-fig"><b>16,420원</b> <span>100ml당 3,570원 · 가중 38,347점</span></div>
+<div class="tr-pick-warn"><b>고려할 점</b> 480원 내렸지만 100ml당은 1위의 2.1배입니다. 리필(400ml 12,850원 · 100ml당 3,213원)로 단가를 낮출 수 있습니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/i71gLsXDJA" rel="nofollow sponsored noopener" target="_blank">2위 · 460ml 보기 <i>→</i></a></div>
+<div class="tr-pick-card">
+<div class="tr-pick-when">③ 저렴한 본품 · 3위</div>
+<div class="tr-pick-name">폴메디슨 키즈 아토 바스앤샴푸 · 510ml</div>
+<div class="tr-pick-fig"><b>8,990원</b> <span>100ml당 1,763원 · 가중 24,758점</span></div>
+<div class="tr-pick-warn"><b>고려할 점</b> ‘아기 탑투토’ 비광고 카드로 잡혔고 ‘아기 바디워시’에서는 광고로만 나와 가중치는 없습니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/i71gM2gSdM" rel="nofollow sponsored noopener" target="_blank">3위 · 510ml 현재가 보기 <i>→</i></a></div>
+</div>
+<p class="tr-pick-foot" data-ke-size="size16">이번 회차 가장 큰 움직임은 <b>일리윤 500ml 7,650→8,700원 인상</b>과 <b>밀크바오밥 4위 등장(17,849)</b>입니다. 1~3위 순서는 지난 회차와 같습니다.</p>
+</section>
+<figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-width="1680" data-origin-height="896"><img src="https://raw.githubusercontent.com/hhukis/truerank-assets/main/2026-12/skincare-wash-chart-20261201.png" alt="아기 올인원워시·바디워시 랭킹 TOP 3 — 2026.12.01 쿠팡 2개 키워드 노출 가중치 조사" width="1680" height="896" loading="lazy" style="max-width:100%;height:auto;"/></figure>
+<!-- CHART_INSERT_HERE -->
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">01 · WASH TOP 3</div>
+<h2 class="tr-section-title" data-ke-size="size26">올인원워시·바디워시 TOP 3</h2>
+<p class="tr-section-desc" data-ke-size="size16">리뷰수 × 비광고 노출 가중치 · 2026.12.01 조사</p>
+</div>
+<div class="tr-cards">
+<article class="tr-rank-card tr-rank-1"><span class="tr-best">BEST 1위</span>
+<div class="tr-card-top"><span class="tr-rank-number">RANK 01</span> <span class="tr-channel-badge">COUPANG</span></div>
+<div class="tr-brand">일리윤 · 세라마이드 아토 6.0</div>
+<h3 class="tr-product-name" data-ke-size="size23">세라마이드 아토 6.0 탑투토 바디워시 무향 500ml</h3>
+<p class="tr-product-spec" data-ke-size="size16">2개 키워드 노출(+10%) · 100ml당 1,740원</p>
+<div class="tr-card-data">
+<div class="tr-data"><span>가중 점수</span> <b>67,726<br/><span style="font-size: 12.5px; color: #6e6a64; font-weight: bold;">리뷰 61,569 · ×1.10</span></b></div>
+<div class="tr-data tr-data-price"><span>가격</span> <b>8,700원</b></div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> 리뷰 61,153→61,569(+416), 가격 7,650→8,700원(+13.7%). 1L(14,060원 · 100ml당 1,406원)가 단가 더 낮습니다.</p>
+<a class="tr-cta" href="https://link.coupang.com/a/i71gJRkq4W" rel="nofollow sponsored noopener" target="_blank">1위 · 용량별 최저가 확인하기 <i>→</i></a></article>
+<article class="tr-rank-card">
+<div class="tr-card-top"><span class="tr-rank-number">RANK 02</span> <span class="tr-channel-badge">COUPANG</span></div>
+<div class="tr-brand">아토팜 · 탑투토 워시</div>
+<h3 class="tr-product-name" data-ke-size="size23">탑투토 워시 올인원클렌저 460ml</h3>
+<p class="tr-product-spec" data-ke-size="size16">2개 키워드 노출(+10%) · 100ml당 3,570원</p>
+<div class="tr-card-data">
+<div class="tr-data"><span>가중 점수</span> <b>38,347<br/><span style="font-size: 12.5px; color: #6e6a64; font-weight: bold;">리뷰 34,861 · ×1.10</span></b></div>
+<div class="tr-data tr-data-price"><span>가격</span> <b>16,420원</b></div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> 리뷰 34,707→34,861, 가격 16,900→16,420원(−2.8%). 100ml당은 1위의 2.1배입니다.</p>
+<a class="tr-cta" href="https://link.coupang.com/a/i71gLsXDJA" rel="nofollow sponsored noopener" target="_blank">2위 · 460ml 현재가 보기 <i>→</i></a></article>
+<article class="tr-rank-card">
+<div class="tr-card-top"><span class="tr-rank-number">RANK 03</span> <span class="tr-channel-badge">COUPANG</span></div>
+<div class="tr-brand">폴메디슨 · 키즈 아토</div>
+<h3 class="tr-product-name" data-ke-size="size23">키즈 아토 바스앤샴푸 올인원워시 510ml</h3>
+<p class="tr-product-spec" data-ke-size="size16">탑투토 비광고 1개 키워드 · 100ml당 1,763원</p>
+<div class="tr-card-data">
+<div class="tr-data"><span>가중 점수</span> <b>24,758<br/><span style="font-size: 12.5px; color: #6e6a64; font-weight: bold;">리뷰 24,758 · 가중 없음</span></b></div>
+<div class="tr-data tr-data-price"><span>가격</span> <b>8,990원</b></div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> 대용량 1.077L × 2개는 ‘아기 바디워시’ 광고 카드로 23,970원(100ml당 1,113원)에 나왔습니다. 4위와 리뷰 차이는 6,909건입니다.</p>
+<a class="tr-cta" href="https://link.coupang.com/a/i71gM2gSdM" rel="nofollow sponsored noopener" target="_blank">3위 · 510ml 보기 <i>→</i></a></article>
+</div>
+</section>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">03 · PRICE COMPARISON</div>
+<h2 class="tr-section-title" data-ke-size="size26">100ml당 단가로 다시 줄 세우기</h2>
+<p class="tr-section-desc" data-ke-size="size16">총액과 단가 순위가 다른 제품을 표시했습니다 (2026.12.01)</p>
+</div>
+<div class="tr-table-scroll">
+<table class="tr-note-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>구분</th>
+<th>제품</th>
+<th>가격</th>
+<th>100ml(g)당</th>
+<th>리뷰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-cell-name">본품</td>
+<td class="tr-cell-name"><b>일리윤 아토 6.0 탑투토 워시 무향</b><span>500ml · 1위</span></td>
+<td class="tr-cell-price">8,700원</td>
+<td class="tr-cell-unit">1,740원</td>
+<td>61,569</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>일리윤 아토 6.0 탑투토 워시 무향</b><span>1L</span></td>
+<td class="tr-cell-price">14,060원</td>
+<td class="tr-cell-unit">1,406원</td>
+<td>61,569</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>일리윤 아토 6.0 탑투토 워시 무향</b><span>1L × 2개 · 와우쿠폰할인</span></td>
+<td class="tr-cell-price">21,600원</td>
+<td class="tr-cell-unit"><b>1,080원</b></td>
+<td>61,569</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>폴메디슨 키즈 아토 바스앤샴푸 [광고]</b><span>1.077L × 2개</span></td>
+<td class="tr-cell-price">23,970원</td>
+<td class="tr-cell-unit">1,113원</td>
+<td>24,758</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>폴메디슨 키즈 아토 바스앤샴푸</b><span>510ml · 3위</span></td>
+<td class="tr-cell-price">8,990원</td>
+<td class="tr-cell-unit">1,763원</td>
+<td>24,758</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>존슨즈베이비 베드타임 베이비 바스</b><span>500ml</span></td>
+<td class="tr-cell-price">8,450원</td>
+<td class="tr-cell-unit">1,690원</td>
+<td>16,764</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>밀크바오밥 베이비 올인원 워시</b><span>500ml · 4위</span></td>
+<td class="tr-cell-price">9,500원</td>
+<td class="tr-cell-unit">1,900원</td>
+<td>17,849</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>그린핑거 촉촉한 자연보습 베이비 워시</b><span>500ml</span></td>
+<td class="tr-cell-price">13,330원</td>
+<td class="tr-cell-unit">2,666원</td>
+<td>14,812</td>
+</tr>
+<tr>
+<td>리필</td>
+<td class="tr-cell-name"><b>아토팜 탑투토 워시 리필형</b><span>400ml</span></td>
+<td class="tr-cell-price">12,850원</td>
+<td class="tr-cell-unit">3,213원</td>
+<td>3,426</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>아토팜 탑투토 워시</b><span>460ml · 2위</span></td>
+<td class="tr-cell-price">16,420원</td>
+<td class="tr-cell-unit">3,570원</td>
+<td>34,861</td>
+</tr>
+<tr>
+<td>본품</td>
+<td class="tr-cell-name"><b>무스텔라 젠틀 클렌징 젤</b><span>500ml</span></td>
+<td class="tr-cell-price">19,980원</td>
+<td class="tr-cell-unit">3,996원</td>
+<td>10,209</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-note" data-ke-size="size16">이번 조사 최저 단가는 <b>일리윤 1L 2개(100ml당 1,080원)</b>입니다. 와우쿠폰할인가(정가 57,000원)라 결제 화면 금액을 확인하세요. 지난 회차 비교한 일리윤 리필 500ml는 이번 첫 화면에 없어 표에서 뺐습니다.</p>
+</section>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">03 · WHAT CHANGED</div>
+<h2 class="tr-section-title" data-ke-size="size26">이번 주 변동</h2>
+<p class="tr-section-desc" data-ke-size="size16">5회차(2026.11.25) → 6회차(2026.12.01) 같은 기준 비교</p>
+</div>
+<div class="tr-table-scroll">
+<table class="tr-note-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>제품</th>
+<th>11.25</th>
+<th>12.01</th>
+<th>변동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-cell-name"><b>일리윤 아토 6.0 탑투토 워시</b><span>500ml</span></td>
+<td class="tr-cell-price">7,650원</td>
+<td class="tr-cell-price">8,700원</td>
+<td>+1,050원 (+13.7%)</td>
+</tr>
+<tr>
+<td class="tr-cell-name"><b>일리윤 아토 6.0 탑투토 워시</b><span>1L</span></td>
+<td class="tr-cell-price">14,800원</td>
+<td class="tr-cell-price">14,060원</td>
+<td>−740원 (−5.0%)</td>
+</tr>
+<tr>
+<td class="tr-cell-name"><b>아토팜 탑투토 워시</b><span>460ml</span></td>
+<td class="tr-cell-price">16,900원</td>
+<td class="tr-cell-price">16,420원</td>
+<td>−480원 (−2.8%)</td>
+</tr>
+<tr>
+<td class="tr-cell-name"><b>폴메디슨 키즈 아토</b><span>1.077L × 2개</span></td>
+<td class="tr-cell-price">25,380원</td>
+<td class="tr-cell-price">23,970원</td>
+<td>−1,410원 (−5.6%)</td>
+</tr>
+<tr>
+<td class="tr-cell-name"><b>존슨즈베이비 베드타임 바스</b><span>500ml</span></td>
+<td class="tr-cell-price">8,830원</td>
+<td class="tr-cell-price">8,450원</td>
+<td>−380원 (−4.3%)</td>
+</tr>
+<tr>
+<td class="tr-cell-name"><b>그린핑거 베이비 워시</b><span>500ml</span></td>
+<td class="tr-cell-price">10,900원</td>
+<td class="tr-cell-price">13,330원</td>
+<td>+2,430원 (+22.3%)</td>
+</tr>
+<tr>
+<td class="tr-cell-name"><b>무스텔라 젠틀 클렌징 젤</b><span>500ml</span></td>
+<td class="tr-cell-price">16,750원</td>
+<td class="tr-cell-price">19,980원</td>
+<td>+3,230원 (+19.3%)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-note" data-ke-size="size16">1~3위 순서는 그대로입니다. 4위에는 지난 회차 표에 없던 밀크바오밥(17,849)이 들어왔고, 존슨즈베드타임(16,643→16,764)이 5위, 그린핑거(14,752→14,812)가 6위로 한 칸씩 밀렸습니다.</p>
+</section>
+<details class="tr-details">
+<summary><span><span class="tr-details-no">04</span>업데이트 로그</span></summary>
+<div class="tr-details-body">
+<div class="tr-log-row"><b>2026.12.01</b><span>6회차. 쿠팡 ‘아기 탑투토’·‘아기 바디워시’ 수집. 일리윤 500ml +1,050원, 아토팜 −480원, 폴메디슨 1.077L×2 −1,410원. 1~3위 유지, 밀크바오밥 4위 등장.</span></div>
+<div class="tr-log-row"><b>2026.11.25</b><span>5회차. 쿠팡 ‘아기 탑투토’·‘아기 바디워시’ 수집. 일리윤 −950원, 폴메디슨 −3,340원. 순위 변동 없음.</span></div>
+<div class="tr-log-row"><b>2026.11.18</b><span>4회차. 네이버 가격비교를 빼고 쿠팡 단독·2개 키워드 가중치 기준으로 전환.</span></div>
+<div class="tr-log-row"><b>2026.10.28</b><span>3회차. 쿠팡+네이버 병행, 3개 키워드 가중치.</span></div>
+</div>
+</details>
+<div class="tr-note">
+<div class="tr-note-title">관련 랭킹</div>
+<div class="tr-link-row"><a class="tr-link-chip" href="https://true-rank.tistory.com/15">아기로션·크림 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/20">아기욕조 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/11">아기물티슈 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/9">아기세제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/19">아기 섬유유연제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/16">TRUE GUIDE — 신생아 준비물 총정리</a></div>
+</div>
+<p class="tr-note" data-ke-size="size16">▶ 다음 갱신: 2026-12-09(수). 목욕 후 보습(로션·크림)은 <a href="https://true-rank.tistory.com/15"><b>아기로션·크림 랭킹</b></a>에서 같은 날 조사합니다.</p>
+<p class="tr-note" data-ke-size="size16" style="margin-top: 34px;">가격·리뷰수는 조사 시점 쿠팡 검색 화면 기준이며, 쿠팡쿠폰·와우할인·카드할인에 따라 결제 금액은 달라질 수 있습니다. 이 페이지의 순위는 리뷰수(와 노출 가중치)만으로 계산했고, 제휴 수수료 여부는 순위에 반영하지 않았습니다.</p>
+</div>
