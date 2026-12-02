@@ -1,0 +1,483 @@
+<div style="max-width: 1120px; margin: 20px auto; padding: 0 24px; box-sizing: border-box;">
+<div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: #F3EFE6; border: 1px solid #E3DCCF; border-radius: 12px; font-family: 'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;"><span style="flex: none; padding: 3px 8px; color: #fff; background: #1F4A42; border-radius: 20px; font-size: 9px; font-weight: 800; letter-spacing: .06em; white-space: nowrap;">AD</span>
+<p data-ke-size="size16" style="margin: 0; color: #77736d; font-size: 11.5px; line-height: 1.6;">이 콘텐츠에는 쿠팡 파트너스 제휴 링크가 포함되어 있으며, 링크를 통해 구매가 이루어질 경우 이에 따른 일정액의 수수료를 제공받습니다. 제휴 여부는 랭킹 산정 기준에 반영되지 않습니다.</p>
+</div>
+</div>
+<div id="truerank-ranking">
+<style>
+
+#truerank-ranking{ --tr-green:#2F6E63; --tr-green-dark:#1F4A42; --tr-tint:#EDF4F1; --tr-cream:#F8F5EE; --tr-cream2:#F3EFE6; --tr-line:#E3DCCF; --tr-text:#242322; --tr-sub:#6E6A64; --tr-white:#FFFFFF; width:100%; max-width:960px; margin:0 auto; padding:0 20px 72px; box-sizing:border-box; color:var(--tr-text); font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif; word-break:keep-all; line-height:1.65; }
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:24px; padding:28px 26px 20px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:18px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:800; letter-spacing:.1em; }
+.tr-updated{ flex:none; color:var(--tr-green); font-size:12.5px; line-height:1.4; text-align:right; font-weight:800; letter-spacing:.06em; }
+.tr-intro h1{ margin:0 0 8px; color:var(--tr-green-dark); font-size:38px; line-height:1.18; letter-spacing:-.04em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 !important; color:var(--tr-sub); font-size:15px; line-height:1.6; font-weight:600; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:18px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:13px 6px 12px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat b{ display:block; color:var(--tr-green); font-size:22px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:3px; color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:600; }
+.tr-note{ margin-top:14px; padding:16px 16px 14px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:14px; }
+.tr-note-title{ margin-bottom:8px; color:var(--tr-green); font-size:13px; font-weight:900; letter-spacing:.06em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-text); font-size:14.5px; line-height:1.65; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-bullets{ margin:0; padding:0; list-style:none !important; }
+.tr-bullets li{ list-style:none !important; }
+.tr-bullets li{ position:relative; margin-bottom:6px; padding-left:13px; color:var(--tr-text); font-size:14.5px; line-height:1.62; }
+.tr-bullets li:last-child{ margin-bottom:0; }
+.tr-bullets li::before{ content:""; position:absolute; left:2px; top:.6em; width:4px; height:4px; border-radius:50%; background:var(--tr-green); }
+.tr-bullets b{ color:var(--tr-green-dark); font-weight:800; }
+.tr-section{ padding-top:40px; }
+.tr-section-head{ margin-bottom:12px; }
+.tr-section-no{ margin-bottom:5px; color:var(--tr-green); font-size:13px; font-weight:800; letter-spacing:.12em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:24px; line-height:1.25; letter-spacing:-.03em; font-weight:850; }
+.tr-section-desc{ margin:6px 0 0 !important; color:var(--tr-sub); font-size:14px; line-height:1.6; }
+.tr-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.tr-rank-card{ position:relative; display:flex; flex-direction:column; padding:20px 15px 15px; background:var(--tr-white); border:1px solid var(--tr-line); border-radius:16px; overflow:hidden; }
+.tr-rank-1{ padding-top:44px; background:var(--tr-tint); border:2px solid var(--tr-green); box-shadow:0 8px 20px rgba(31,74,66,.10); }
+.tr-best{ position:absolute; top:0; left:0; padding:6px 12px 6px 11px; color:#fff; background:var(--tr-green-dark); border-bottom-right-radius:12px; font-size:12.5px; line-height:1.4; font-weight:900; letter-spacing:.02em; }
+.tr-card-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
+.tr-rank-number{ color:var(--tr-green); font-size:13px; font-weight:900; letter-spacing:.08em; }
+.tr-channel-badge{ padding:3px 8px; color:var(--tr-green); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:800; }
+.tr-rank-1 .tr-channel-badge{ background:#fff; }
+.tr-brand{ color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:700; }
+.tr-product-name{ margin:2px 0 0 !important; color:var(--tr-text); font-size:17px; line-height:1.4; letter-spacing:-.02em; font-weight:850; }
+#truerank-ranking .tr-ad{ color:#8A5A00; font-weight:800; }
+.tr-product-spec{ margin:6px 0 0 !important; color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:700; }
+.tr-card-data{ display:grid; grid-template-columns:1fr 1fr; margin-top:auto; background:#fff; border:1px solid var(--tr-line); border-radius:12px; overflow:hidden; }
+.tr-data{ padding:9px 10px 8px; border-right:1px solid var(--tr-line); }
+.tr-data:last-child{ border-right:0; }
+.tr-data span{ display:block; color:var(--tr-sub); font-size:12.5px; line-height:1.3; font-weight:700; }
+.tr-data b{ display:block; margin-top:2px; color:var(--tr-text); font-size:14.5px; line-height:1.3; font-weight:800; }
+.tr-data-price b{ color:var(--tr-green-dark); font-size:20px; letter-spacing:-.03em; }
+.tr-cta{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:48px; margin-top:12px; padding:12px 14px; color:#fff !important; background:#E61E2A; border-radius:10px; text-decoration:none !important; font-size:15px; line-height:1.3; font-weight:800; letter-spacing:-.01em; transition:background .15s ease, transform .1s ease; }
+.tr-cta:hover{ background:#C81420; color:#fff !important; }
+.tr-cta:active{ background:#C81420; transform:translateY(1px); }
+.tr-cta-sub{ color:var(--tr-green) !important; background:#fff; border:1px solid var(--tr-green); }
+.tr-cta-sub:hover, .tr-cta-sub:active{ color:#fff !important; background:var(--tr-green); }
+.tr-cta em{ font-style:normal; }
+.tr-mini{ display:grid; gap:10px; margin-top:12px; }
+.tr-mini-card{ background:#fff; border:1px solid var(--tr-line); border-radius:14px; padding:13px 14px 13px; }
+.tr-mini-head{ display:flex; align-items:flex-start; gap:10px; }
+.tr-mini-rank{ flex:none; width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:var(--tr-cream2); border-radius:9px; color:var(--tr-green); font-size:13px; font-weight:900; }
+.tr-mini-body{ flex:1 1 auto; min-width:0; }
+.tr-mini-body b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-mini-body span{ display:block; margin-top:3px; color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:600; }
+.tr-mini-fig{ display:flex; align-items:baseline; gap:8px; margin-top:9px; }
+.tr-mini-fig b{ color:var(--tr-green-dark); font-size:19px; line-height:1.2; font-weight:900; letter-spacing:-.03em; }
+.tr-mini-fig span{ color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:600; }
+.tr-mini .tr-cta{ margin-top:9px; font-size:14px; }
+.tr-subhead{ margin:22px 0 8px; color:var(--tr-green-dark); font-size:16px; font-weight:850; letter-spacing:-.02em; }
+.tr-baby{ background:#fff; border:1px solid var(--tr-line); border-radius:14px; overflow:hidden; }
+.tr-baby-row{ display:grid; grid-template-columns:22px minmax(0,1fr) auto; align-items:center; gap:10px; padding:11px 13px; border-bottom:1px solid var(--tr-line); }
+.tr-baby-row:last-child{ border-bottom:0; }
+.tr-baby-rank{ color:var(--tr-green); font-size:13px; font-weight:900; }
+.tr-baby-name b{ display:block; color:var(--tr-text); font-size:14.5px; line-height:1.4; font-weight:800; }
+.tr-baby-name span{ display:block; margin-top:2px; color:var(--tr-sub); font-size:12.5px; line-height:1.45; }
+.tr-baby-price{ color:var(--tr-green-dark); font-size:15px; font-weight:900; white-space:nowrap; }
+.tr-table-scroll{ margin-top:10px; overflow-x:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; border:1px solid var(--tr-line); border-radius:12px; }
+.tr-note-table{ width:100%; margin:0; border-collapse:collapse; }
+.tr-note-table th, .tr-note-table td{ padding:10px 8px; border-bottom:1px solid var(--tr-line); text-align:left; font-size:13.5px; line-height:1.45; vertical-align:middle; }
+.tr-note-table th{ color:var(--tr-green); background:var(--tr-cream2); font-size:12.5px; font-weight:800; letter-spacing:.02em; }
+.tr-note-table td b{ color:var(--tr-text); font-weight:800; }
+.tr-note-table tr:last-child td{ border-bottom:0; }
+.tr-cell-name b{ display:block; font-size:13.5px; line-height:1.4; }
+.tr-cell-name span{ display:block; margin-top:2px; color:var(--tr-sub); font-size:12.5px; line-height:1.4; }
+.tr-cell-unit b{ color:var(--tr-green-dark); font-size:15px; }
+.tr-cell-price{ color:var(--tr-green-dark); font-weight:800; white-space:nowrap; }
+.tr-details{ margin-top:12px; background:#fff; border:1px solid var(--tr-line); border-radius:14px; overflow:hidden; }
+.tr-details summary{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 16px; cursor:pointer; list-style:none; color:var(--tr-green-dark); font-size:15px; line-height:1.4; font-weight:800; letter-spacing:-.01em; }
+.tr-details summary::-webkit-details-marker{ display:none; }
+.tr-details summary::after{ content:""; flex:none; width:8px; height:8px; margin-top:-3px; border-right:2px solid var(--tr-green); border-bottom:2px solid var(--tr-green); transform:rotate(45deg); transition:transform .2s ease; }
+.tr-details[open] summary::after{ margin-top:3px; transform:rotate(-135deg); }
+.tr-details[open] summary{ border-bottom:1px solid var(--tr-line); }
+.tr-details-no{ margin-right:8px; color:var(--tr-green); font-size:12.5px; letter-spacing:.1em; }
+.tr-details-body{ padding:12px 16px 16px; }
+.tr-method-sub{ margin:16px 0 2px; color:var(--tr-green-dark); font-size:13.5px; font-weight:800; }
+.tr-method-item{ padding:9px 0; border-bottom:1px solid var(--tr-line); color:var(--tr-sub); font-size:13.5px; line-height:1.65; }
+.tr-method-item:last-child{ border-bottom:0; }
+.tr-method-item b{ display:block; margin-bottom:2px; color:var(--tr-green); font-size:12.5px; font-weight:800; letter-spacing:.02em; }
+.tr-faq-item{ padding:12px 0; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ margin:0 0 4px !important; color:var(--tr-green-dark); font-size:14px; line-height:1.45; font-weight:800; }
+.tr-faq-a{ margin:0 !important; color:var(--tr-sub); font-size:13.5px; line-height:1.65; }
+.tr-log-row{ display:grid; grid-template-columns:100px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid var(--tr-line); color:var(--tr-sub); font-size:13px; line-height:1.6; }
+.tr-log-row:last-child{ border-bottom:0; }
+.tr-log-row b{ color:var(--tr-green); font-weight:800; }
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.tr-link-chip{ padding:8px 13px; color:var(--tr-green) !important; background:#fff; border:1px solid var(--tr-line); border-radius:30px; font-size:13px; font-weight:700; text-decoration:none !important; }
+.tr-disclosure{ margin-top:36px; padding-top:18px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:9px; color:var(--tr-green); font-size:12.5px; font-weight:900; letter-spacing:.1em; }
+.tr-disclosure p{ margin:0 0 7px !important; color:var(--tr-sub); font-size:12.5px; line-height:1.75; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+/* v3.2 — 우리 집 기준 3초 추천 */
+.tr-pick{ margin-top:14px; padding:20px 18px 18px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-pick-title{ color:var(--tr-green-dark); font-size:19px; line-height:1.3; font-weight:900; letter-spacing:-.02em; }
+.tr-pick-lead{ margin:5px 0 0 !important; color:var(--tr-sub); font-size:13.5px; line-height:1.55; }
+.tr-pick-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
+.tr-pick-card{ display:flex; flex-direction:column; padding:14px 13px 13px; background:#fff; border:1px solid var(--tr-line); border-radius:14px; }
+.tr-pick-when{ color:var(--tr-green); font-size:12.5px; line-height:1.4; font-weight:900; letter-spacing:-.01em; }
+.tr-pick-name{ margin:7px 0 0 !important; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:850; letter-spacing:-.02em; }
+.tr-pick-fig{ display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.tr-pick-fig b{ color:var(--tr-green-dark); font-size:20px; line-height:1.2; font-weight:900; letter-spacing:-.03em; }
+.tr-pick-fig span{ color:var(--tr-sub); font-size:11.5px; line-height:1.4; font-weight:700; }
+.tr-pick-warn{ margin:8px 0 10px !important; padding-top:8px; border-top:1px dashed var(--tr-line); color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-pick-warn b{ color:#8A5A00; font-weight:800; }
+.tr-pick-card .tr-cta{ margin-top:auto; min-height:46px; padding:11px 10px; font-size:14px; }
+.tr-pick-foot{ margin:12px 0 0 !important; color:var(--tr-sub); font-size:11.5px; line-height:1.6; }
+.tr-pick-foot b{ color:var(--tr-green); font-weight:800; }
+.tr-card-warn{ margin:8px 0 0 !important; padding-top:7px; border-top:1px dashed var(--tr-line); color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-card-warn b{ color:#8A5A00; font-weight:800; }
+.tr-mini-warn{ display:block; margin-top:6px; color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-mini-warn b{ color:#8A5A00; font-weight:800; }
+@media(max-width:760px){
+#truerank-ranking{ padding:0 15px 56px; }
+.tr-intro{ margin-top:14px; padding:18px 16px 14px; border-radius:14px; }
+.tr-intro-meta{ margin-bottom:10px; gap:8px; }
+.tr-eyebrow, .tr-updated{ font-size:12.5px; letter-spacing:.04em; }
+.tr-intro h1{ margin-bottom:6px; font-size:25px; line-height:1.28; letter-spacing:-.03em; }
+.tr-intro-subtitle{ font-size:14.5px; line-height:1.55; }
+.tr-stats{ margin-top:14px; }
+.tr-stat{ padding:11px 3px 10px; }
+.tr-stat b{ font-size:19px; }
+.tr-stat span{ margin-top:2px; font-size:12.5px; }
+.tr-note{ margin-top:12px; padding:14px 14px 12px; border-radius:12px; }
+.tr-note-title{ margin-bottom:6px; font-size:12.5px; }
+.tr-note p, .tr-bullets li{ font-size:14.5px; line-height:1.6; }
+.tr-section{ padding-top:30px; }
+.tr-section-head{ margin-bottom:10px; }
+.tr-section-no{ font-size:12.5px; }
+.tr-section-title{ font-size:21px; }
+.tr-section-desc{ margin-top:4px !important; font-size:14px; line-height:1.6; }
+.tr-cards{ grid-template-columns:1fr; gap:10px; }
+.tr-rank-card{ padding:15px 14px 14px; border-radius:14px; }
+.tr-rank-1{ padding-top:42px; }
+.tr-product-name{ font-size:16.5px; }
+.tr-product-spec{ font-size:12.5px; }
+.tr-data b{ font-size:14.5px; }
+.tr-data-price b{ font-size:19px; }
+.tr-cta{ margin-top:11px; font-size:15px; }
+.tr-mini-card{ padding:12px 13px; }
+.tr-mini-body b{ font-size:15px; }
+.tr-subhead{ margin:18px 0 7px; font-size:15px; }
+.tr-baby-row{ padding:10px 12px; gap:8px; }
+.tr-baby-name b{ font-size:14.5px; }
+.tr-note-table th, .tr-note-table td{ padding:9px 7px; font-size:13.5px; }
+.tr-details{ margin-top:10px; border-radius:12px; }
+.tr-details summary{ padding:13px 14px; font-size:14.5px; }
+.tr-details-body{ padding:10px 14px 14px; }
+.tr-method-item, .tr-faq-a{ font-size:13.5px; }
+.tr-log-row{ grid-template-columns:78px 1fr; gap:8px; font-size:12.5px; }
+.tr-link-chip{ padding:7px 11px; font-size:12.5px; }
+.tr-disclosure{ margin-top:24px; padding-top:14px; }
+.tr-pick{ margin-top:12px; padding:16px 14px 14px; border-radius:14px; }
+.tr-pick-title{ font-size:17px; }
+.tr-pick-lead{ font-size:13px; line-height:1.5; }
+.tr-pick-grid{ grid-template-columns:1fr; gap:9px; margin-top:12px; }
+.tr-pick-card{ padding:13px 12px 12px; }
+.tr-pick-name{ font-size:15px; }
+.tr-pick-fig b{ font-size:19px; }
+.tr-pick-card .tr-cta{ font-size:14.5px; }
+.tr-pick-warn{ font-size:12.5px; }
+.tr-card-warn, .tr-mini-warn{ font-size:12.5px; }
+}
+
+</style>
+<section class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">BABY DETERGENT · TRUE RANK</div>
+<div class="tr-updated">UPDATED<br/>2026.12.02</div>
+</div>
+<h1>아기세제 랭킹</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">쿠팡 3개 키워드 · 110개 상품 · 같은 기준으로 매주 갱신. ‘아기 세탁세제’·‘유아 세탁세제’로 찾으셨다면 같은 제품군입니다.</p>
+<div class="tr-stats">
+<div class="tr-stat"><b>110개</b> <span>세제 3개 키워드</span></div>
+<div class="tr-stat"><b>8회차</b> <span>누적 조사 회차</span></div>
+<div class="tr-stat"><b>주 1회</b> <span>갱신 주기</span></div>
+</div>
+</section>
+<section class="tr-pick">
+<div class="tr-pick-title">우리 집 기준 3초 추천</div>
+<p class="tr-pick-lead" data-ke-size="size16">세 갈래 중 하나만 고르면 됩니다. 쿠팡 3개 키워드 · 110개 상품 · 리뷰수 × 노출 가중치 순위(2026.12.02 조사).</p>
+<div class="tr-pick-grid">
+<div class="tr-pick-card">
+<div class="tr-pick-when">① 아기 옷만 따로 빨래한다 · 유아 전용 1위</div>
+<div class="tr-pick-name">비앤비 유아 섬유 세제 알러젠프리향 캡리필형 1.5L</div>
+<div class="tr-pick-fig"><b>6,990원</b> <span>100ml당 466원 · 리뷰 63,929</span></div>
+<div class="tr-pick-warn"><b>고려할 점</b> 세 키워드 모두 비광고 노출로 가중 73,518. 3·4개 묶음은 100ml당 461원으로 조금 내려갑니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/i9Go62hpwi" rel="nofollow sponsored noopener" target="_blank">리뷰 6만 건 실제 사용기 보기 <i>→</i></a></div>
+<div class="tr-pick-card">
+<div class="tr-pick-when">② 묶음으로 단가를 낮춘다 · 100ml당 275원</div>
+<div class="tr-pick-name">네이처러브메레 유아 오리지널 세제 리필형 허브가든향 1.3L·4개</div>
+<div class="tr-pick-fig"><b>14,300원</b> <span>100ml당 275원 · 리뷰 29,922</span></div>
+<div class="tr-pick-warn"><b>고려할 점</b> 지난 회차 16,340원(314원)에서 2,040원 내렸습니다. 반대로 2개 구성은 8,360원→10,470원(403원)으로 올라 4개 구성이 유리합니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/i9Gqzki0K4" rel="nofollow sponsored noopener" target="_blank">4개 묶음 현재가 보기 <i>→</i></a></div>
+<div class="tr-pick-card">
+<div class="tr-pick-when">③ 캡슐로 계량 없이 쓴다 · 1개입당 135원</div>
+<div class="tr-pick-name">허글리 8IN1 딥클린 캡슐 세탁세제 코튼캔디향 100개입·2개 <b>[광고]</b></div>
+<div class="tr-pick-fig"><b>27,080원</b> <span>1개입당 135원 · 리뷰 35,544</span></div>
+<div class="tr-pick-warn"><b>고려할 점</b> 범용(온가족) 캡슐이고 광고 카드로만 노출됐습니다. 신생아 전용 세제를 찾는다면 ①이 맞습니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/i9Gqt3ZFeu" rel="nofollow sponsored noopener" target="_blank">캡슐 1개입 단가·옵션 보기 <i>→</i></a></div>
+</div>
+<p class="tr-pick-foot" data-ke-size="size16">100ml당 최저 단가는 ②번 <b>네이처러브메레 4개 14,300원(275원)</b>입니다. 지난 회차 99원이었던 어린숨 알랑 드 베베는 이번 3개 키워드 1페이지 카드에 노출되지 않았습니다.</p>
+<figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-width="1680" data-origin-height="896"><img src="https://raw.githubusercontent.com/hhukis/truerank-assets/main/2026-12/detergent-chart-20261202.png" alt="아기세제 랭킹 TOP 3 — 2026.12.02 쿠팡 조사" width="1680" height="896" loading="lazy" style="max-width:100%;height:auto;"/></figure>
+</section>
+<!-- CHART_INSERT_HERE -->
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">01 · DETERGENT TOP 3</div>
+<h2 class="tr-section-title" data-ke-size="size26">아기세제 TOP 3</h2>
+<p class="tr-section-desc" data-ke-size="size16">리뷰수 × 검색 노출률 가중치 환산 순위 · 2026.12.02 조사</p>
+</div>
+<div class="tr-cards">
+<article class="tr-rank-card tr-rank-1"><span class="tr-best">BEST 1위</span>
+<div class="tr-card-top"><span class="tr-rank-number">RANK 01</span> <span class="tr-channel-badge">COUPANG</span></div>
+<div class="tr-brand">비앤비 · 유아 전용</div>
+<h3 class="tr-product-name" data-ke-size="size23">유아 섬유 세제 알러젠프리향 캡리필형</h3>
+<p class="tr-product-spec" data-ke-size="size16">1.5L · 1개 · 100ml당 466원 · 3개 키워드 +15% · 1~4개 구성 리뷰 통합</p>
+<div class="tr-card-data">
+<div class="tr-data"><span>리뷰수</span> <b>63,929<br/><span style="font-size: 12.5px; color: #6e6a64; font-weight: bold;">가중 73,518</span></b></div>
+<div class="tr-data tr-data-price"><span>가격</span> <b>6,990원</b></div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> 캡리필형이라 집에 맞는 용기가 있는지 확인이 필요합니다. 지난 회차 2위에서 1위로 올라섰습니다.</p>
+<a class="tr-cta" href="https://link.coupang.com/a/i9Go62hpwi" rel="nofollow sponsored noopener" target="_blank">1~4개 구성·최종 결제가 보기 <i>→</i></a></article>
+<article class="tr-rank-card">
+<div class="tr-card-top"><span class="tr-rank-number">RANK 02</span> <span class="tr-channel-badge">COUPANG</span></div>
+<div class="tr-brand">허글리 · 범용(온가족)</div>
+<h3 class="tr-product-name" data-ke-size="size23">8IN1 딥클린 초고농축 캡슐 세탁세제 코튼캔디향 <b>[광고]</b></h3>
+<p class="tr-product-spec" data-ke-size="size16">100개입 · 2개 · 1개입당 135원 · 광고 단독 노출(가중치 없음)</p>
+<div class="tr-card-data">
+<div class="tr-data"><span>리뷰수</span> <b>35,544</b></div>
+<div class="tr-data tr-data-price"><span>가격</span> <b>27,080원</b></div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> 광고 카드로만 노출돼 가중치가 없습니다. 1개입 단위 제품이라 100ml당 가성비 표에서는 빠집니다.</p>
+<a class="tr-cta" href="https://link.coupang.com/a/i9Gqt3ZFeu" rel="nofollow sponsored noopener" target="_blank">캡슐 100개입·2개 가격 보기 <i>→</i></a></article>
+<article class="tr-rank-card">
+<div class="tr-card-top"><span class="tr-rank-number">RANK 03</span> <span class="tr-channel-badge">COUPANG</span></div>
+<div class="tr-brand">네이처러브메레 · 유아 전용</div>
+<h3 class="tr-product-name" data-ke-size="size23">유아 오리지널 세제 리필형 허브가든향</h3>
+<p class="tr-product-spec" data-ke-size="size16">1.3L · 2개 · 100ml당 403원 · 2개 키워드 +10% · 2·4개 구성 리뷰 통합</p>
+<div class="tr-card-data">
+<div class="tr-data"><span>리뷰수</span> <b>29,922<br/><span style="font-size: 12.5px; color: #6e6a64; font-weight: bold;">가중 32,914</span></b></div>
+<div class="tr-data tr-data-price"><span>가격</span> <b>10,470원</b></div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> 2개 구성이 지난 회차 8,360원에서 10,470원으로 올랐습니다. 4개 구성(14,300원·275원)이 이번 조사 100ml당 최저입니다.</p>
+<a class="tr-cta" href="https://link.coupang.com/a/i9GqwIlpxQ" rel="nofollow sponsored noopener" target="_blank">2개·4개 묶음 단가 비교 <i>→</i></a></article>
+</div>
+<div class="tr-note">
+<div class="tr-note-title">지난 회차(11.26) 대비</div>
+<ul class="tr-bullets" data-ke-list-type="disc" style="list-style-type: disc;">
+<li>1위 <b>비앤비 알러젠프리향</b>: 2위 → 1위(▲1). 리뷰 63,709 → 63,929, 가격 6,990원 그대로.</li>
+<li>2위 <b>허글리 8IN1 캡슐</b> [광고]: 4위 → 2위(▲2). 리뷰 34,757 → 35,544, 가격 27,080원 그대로.</li>
+<li>3위 <b>네이처러브메레 리필</b>: 5위 → 3위(▲2). 2개 구성 8,360원 → 10,470원(+2,110원), 4개 구성 16,340원 → 14,300원(−2,040원).</li>
+<li>이탈: 지난 회차 1위 액츠 퍼펙트 실내건조와 3위 퍼실 센서티브 젤은 세 키워드 1페이지 카드에서 한 번 더 열어 확인했지만 보이지 않았습니다.</li>
+</ul>
+</div>
+</section>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">02 · RANK 04–06</div>
+<h2 class="tr-section-title" data-ke-size="size26">4~6위 &amp; 유아 전용 순위</h2>
+<p class="tr-section-desc" data-ke-size="size16">4위부터는 카드 대신 한 줄 요약으로 봅니다.</p>
+</div>
+<div class="tr-mini">
+<div class="tr-mini-card">
+<div class="tr-mini-head">
+<div class="tr-mini-rank">04</div>
+<div class="tr-mini-body"><b>알로에베라 액상 세탁세제 본품</b> <span>프로쉬 · 1.5L · 1개 · 범용(온가족) · 100ml당 871원 · 단일 키워드(가중치 없음)</span></div>
+</div>
+<div class="tr-mini-fig"><b>13,060원</b> <span>리뷰 22,052</span></div>
+<span class="tr-mini-warn"><b>고려할 점</b> 판매자 요청으로 파트너스 상품 링크가 제한된 상품이라 버튼은 쿠팡 검색 결과로 연결됩니다. 지난 회차 13,350원에서 290원 내렸습니다.</span><a class="tr-cta" href="https://link.coupang.com/a/i9GrZFVNPE" rel="nofollow sponsored noopener" target="_blank">쿠팡에서 검색하기 <i>→</i></a></div>
+<div class="tr-mini-card">
+<div class="tr-mini-head">
+<div class="tr-mini-rank">05</div>
+<div class="tr-mini-body"><b>캡슐 실내건조 캡슐세제 그린 플로럴향 <b>[광고]</b></b> <span>비트 · 42개입 · 2개 · 범용(온가족) · 1개입당 321원 · 광고 단독 노출 · 이번 회차 신규</span></div>
+</div>
+<div class="tr-mini-fig"><b>27,000원</b> <span>리뷰 14,799</span></div>
+<span class="tr-mini-warn"><b>고려할 점</b> 캡슐 1개입 단가가 허글리 8IN1(135원)의 두 배를 넘습니다.</span><a class="tr-cta" href="https://link.coupang.com/a/i9GqNUEqWr" rel="nofollow sponsored noopener" target="_blank">42개입·2개 가격 보기 <i>→</i></a></div>
+<div class="tr-mini-card">
+<div class="tr-mini-head">
+<div class="tr-mini-rank">06</div>
+<div class="tr-mini-body"><b>아기 오리지널 세탁세제 용기형 허브가든향</b> <span>네이처러브메레 · 1.8L · 1개 · 유아 전용 · 100ml당 333원 · 2개 키워드 +10% · 가중 12,835</span></div>
+</div>
+<div class="tr-mini-fig"><b>6,000원</b> <span>리뷰 11,668</span></div>
+<span class="tr-mini-warn"><b>고려할 점</b> 지난 회차 6,330원에서 330원 내렸습니다. 용기형 단품 가운데 이번 조사 100ml당 단가가 가장 낮습니다.</span><a class="tr-cta" href="https://link.coupang.com/a/i9GqQMtgEC" rel="nofollow sponsored noopener" target="_blank">용기형 1.8L 가격 보기 <i>→</i></a></div>
+</div>
+<div class="tr-subhead">유아 전용만 볼 때</div>
+<div class="tr-baby">
+<div class="tr-baby-row">
+<div class="tr-baby-rank">1</div>
+<div class="tr-baby-name"><b>비앤비 유아 섬유 세제 알러젠프리향 캡리필형 1.5L</b> <span>리뷰 63,929 · 가중 73,518</span></div>
+<div class="tr-baby-price">6,990원</div>
+</div>
+<div class="tr-baby-row">
+<div class="tr-baby-rank">2</div>
+<div class="tr-baby-name"><b>네이처러브메레 오리지널 세제 리필 1.3L·2개</b> <span>리뷰 29,922 · 가중 32,914</span></div>
+<div class="tr-baby-price">10,470원</div>
+</div>
+<div class="tr-baby-row">
+<div class="tr-baby-rank">3</div>
+<div class="tr-baby-name"><b>네이처러브메레 아기 오리지널 용기형 1.8L</b> <span>리뷰 11,668 · 가중 12,835 · 100ml당 333원</span></div>
+<div class="tr-baby-price">6,000원</div>
+</div>
+<div class="tr-baby-row">
+<div class="tr-baby-rank">4</div>
+<div class="tr-baby-name"><b>블랑101 유아 세탁 세제 시그니처 1L</b> <span>리뷰 10,658 · 가중 11,724 · 100ml당 2,248원</span></div>
+<div class="tr-baby-price">22,480원</div>
+</div>
+</div>
+<div class="tr-note">
+<ul class="tr-bullets" data-ke-list-type="disc" style="list-style-type: disc;">
+<li>허글리·프로쉬·비트는 범용(온가족)이라 유아 전용 순위에서 빠집니다.</li>
+<li>지난 회차 유아 전용 2위였던 퍼실 센서티브 젤이 빠지면서 블랑101이 4위로 들어왔습니다.</li>
+</ul>
+</div>
+<a class="tr-cta" href="https://link.coupang.com/a/i9Go62hpwi" rel="nofollow sponsored noopener" target="_blank">유아 전용 1위 구성·가격 보기 <i>→</i></a></section>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">03 · VALUE PICKS</div>
+<h2 class="tr-section-title" data-ke-size="size26">100ml당 가성비 TOP 3</h2>
+<p class="tr-section-desc" data-ke-size="size16">단가 낮은 순 · 12/02 조사가 · 링크에서 현재가 확인</p>
+</div>
+<div class="tr-table-scroll">
+<table class="tr-note-table tr-table-compact" data-ke-align="alignLeft">
+<tbody>
+<tr>
+<th>순위</th>
+<th>상품</th>
+<th>100ml당</th>
+<th>가격</th>
+</tr>
+<tr>
+<td>1</td>
+<td class="tr-cell-name"><b>네이처러브메레 친환경 오리지널 유아 세제</b> <span>1.3L · 4개 · 리뷰 29,922 · 2개 구성과 리뷰 공유</span></td>
+<td class="tr-cell-unit"><b>275원</b></td>
+<td class="tr-cell-price">14,300원</td>
+</tr>
+<tr>
+<td>2</td>
+<td class="tr-cell-name"><b>네이처러브메레 무향 세탁 유아세제</b> <span>1.3L · 3개 · 리뷰 773</span></td>
+<td class="tr-cell-unit"><b>292원</b></td>
+<td class="tr-cell-price">11,400원</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="tr-cell-name"><b>허글리 초고농축 액상 세탁세제 코튼캔디 <b>[광고]</b></b> <span>3L · 3개 · 리뷰 4,003 · 범용</span></td>
+<td class="tr-cell-unit"><b>300원</b></td>
+<td class="tr-cell-price">27,040원</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tr-note">
+<ul class="tr-bullets" data-ke-list-type="disc" style="list-style-type: disc;">
+<li><b>네이처러브메레 4개</b>가 지난 회차 314원에서 275원으로 내려 1위입니다. 리뷰 29,922로 근거도 충분합니다.</li>
+<li>무향을 찾는다면 <b>네이처러브메레 무향 3개 292원</b>이 가장 쌉니다. 다만 리뷰가 773개라 검증은 얕습니다.</li>
+<li>지난 회차 가성비 1위 어린숨 알랑 드 베베(99원)와 2위 허글리 미스틱퍼퓸(299원)은 이번 1페이지 카드에 없었습니다.</li>
+</ul>
+</div>
+</section>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">04 · BUYING GUIDE</div>
+<h2 class="tr-section-title" data-ke-size="size26">아기세제 고르는 4가지</h2>
+<p class="tr-section-desc" data-ke-size="size16"> </p>
+</div>
+<div class="tr-note" style="margin-top: 0;">
+<ul class="tr-bullets" data-ke-list-type="disc" style="list-style-type: disc;">
+<li><b>단가부터</b> — 유아 전용은 100ml당 275원(네이처러브메레 4개)부터, 용기형 단품은 333원(네이처러브메레 1.8L).</li>
+<li><b>무향·저자극 먼저</b> — 신생아 초기엔 무향 표기부터. ‘무향세제’ 검색엔 캡슐·주방세제도 섞입니다.</li>
+<li><b>캡슐 vs 액상</b> — 캡슐은 1회당 단가가 명확(허글리 1개입당 135원, 비트 321원), 액상은 묶음이 더 쌉니다.</li>
+<li><b>리뷰수까지</b> — 초저가보다 검증된 단가. 유아 전용 1위 비앤비는 리뷰 63,929개입니다.</li>
+</ul>
+</div>
+</section>
+<details class="tr-details" open="open">
+<summary><span><span class="tr-details-no">00</span>랭킹 선정 기준 &amp; 키워드 현황</span></summary>
+<div class="tr-details-body">
+<div class="tr-method-sub">세제 3개 키워드 수집 현황</div>
+<div class="tr-table-scroll" style="margin-top: 6px;">
+<table class="tr-note-table tr-table-compact" data-ke-align="alignLeft">
+<tbody>
+<tr>
+<th>키워드</th>
+<th>수집 상품 카드</th>
+<th>광고</th>
+</tr>
+<tr>
+<td><b>아기세제</b></td>
+<td>38개</td>
+<td>10개</td>
+</tr>
+<tr>
+<td><b>저자극세제</b></td>
+<td>36개</td>
+<td>10개</td>
+</tr>
+<tr>
+<td><b>무향세제</b></td>
+<td>36개</td>
+<td>10개</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tr-method-item" style="margin-top: 10px;"><b>수집 범위</b>쿠팡에서 세제 3개 키워드 검색 노출 상품을 광고 포함 수집. 같은 계열의 다른 제품군(젖병세정제·주방세제·세제+유연제 세트 등)과 추천 위젯은 제외. 키워드마다 1페이지(36개 카드, 이번 회차 ‘아기세제’는 38개 노출).</div>
+<div class="tr-method-item"><b>검색 가중치</b>3개 중 2개 비광고 노출 +10%, 3개 모두 +15%. 1개 단독 노출·광고 상품은 가중치 없음.</div>
+<div class="tr-method-item"><b>가중치 산식</b>가중 점수 = 리뷰수 × (1 + 0.15 × 노출 키워드 비율). 2개 이상 키워드에서 비광고 노출된 상품에만 적용.</div>
+<div class="tr-method-item"><b>동일 제품 처리</b>용량·구성만 다른 동일 제품이 리뷰를 공유하면 하나로 통합하고, 공유 리뷰는 중복 합산하지 않습니다. 이번 회차 통합: 비앤비 알러젠프리향 캡리필형(1·2·3·4개 구성 — 리뷰 63,929 공유), 네이처러브메레 오리지널 리필형(2개 10,470원 / 친환경 4개 14,300원), 마더케이 디아 무향(본품 1L / 리필 1.7L), 블랑101(유아 시그니처 1L / 본품 1.6L), 퍼실 딥클린 베이비젤(1·2개), 프로쉬 제로(1·2개), 네이처러브메레 무향(1·2·3개).</div>
+<div class="tr-method-item"><b>표기 변동</b>쿠팡은 네이처러브메레를 ‘네이쳐러브메레’로 표기합니다. 본문은 브랜드 표기로 통일. 같은 상품 카드가 키워드마다 다른 리뷰수로 보이면(이번 회차: 네이처러브메레 용기형 1.8L 11,668 / 1,029) 더 여러 번 나온 값을 씁니다.</div>
+<div class="tr-method-item"><b>광고 표기</b>광고 노출 상품도 순위에 포함하되 상품명 옆에 <b>[광고]</b>로 표기합니다. 순위 산정은 광고 여부와 무관하게 동일. 이번 회차 2위 허글리 8IN1과 5위 비트 캡슐은 광고 카드로만 노출돼 가중치가 없습니다.</div>
+<div class="tr-method-item" style="border-bottom: 0;"><b>조사 기준</b>2026.12.02 · 쿠팡 단독 (12월 첫째 주 · 8회차)</div>
+</div>
+</details><details class="tr-details" open="open">
+<summary><span><span class="tr-details-no">05</span>자주 묻는 질문</span></summary>
+<div class="tr-details-body">
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 100ml당 가장 싼 아기세제는 무엇인가요?</p>
+<p class="tr-faq-a" data-ke-size="size16">이번 조사(12.02)에서는 네이처러브메레 친환경 오리지널 유아 세제 1.3L·4개 14,300원, 100ml당 275원이 가장 낮습니다. 무향 제품만 보면 네이처러브메레 무향 1.3L·3개 11,400원(292원)이 가장 낮지만 리뷰가 773개입니다. 가격은 쿠폰·할인에 따라 달라지니 링크에서 현재가를 확인하세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. ‘아기 세탁세제’·‘유아 세탁세제’로 찾아도 같은 순위인가요?</p>
+<p class="tr-faq-a" data-ke-size="size16">같은 제품군입니다. 쿠팡 ‘아기세제’ 검색 1페이지 카드의 상품명도 상당수가 ‘유아 세탁세제’·‘아기 세탁세제’로 적혀 있습니다. 이 글은 ‘아기세제’·‘저자극세제’·‘무향세제’ 3개 키워드로 조사하며, 유아 전용 1위는 비앤비 알러젠프리향 캡리필형(리뷰 63,929)입니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 지난주 1위 액츠는 왜 빠졌나요?</p>
+<p class="tr-faq-a" data-ke-size="size16">액츠 퍼펙트 실내건조(지난 회차 리뷰 119,172)는 이번 회차 세 키워드 1페이지 카드에 노출되지 않았습니다. 한 번 더 열어 확인했지만 같았습니다. 지난 회차 3위 퍼실 센서티브 젤도 같은 이유로 빠졌습니다. 랭킹은 매주 같은 시점에 수집된 카드만으로 다시 계산합니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 캡슐세제와 액상세제 중 어느 쪽이 싼가요?</p>
+<p class="tr-faq-a" data-ke-size="size16">단위가 달라 직접 비교는 어렵습니다. 캡슐은 1개입당 허글리 8IN1 135원, 비트 그린 플로럴 321원이고, 액상은 100ml당 275원(네이처러브메레 4개)~466원(비앤비 단품)입니다. 1회 사용량은 제품마다 달라 표기를 확인하셔야 하며, 1회당 비용 비교는 근거 부족입니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 리뷰수가 많은데 순위가 낮은 제품이 있습니다.</p>
+<p class="tr-faq-a" data-ke-size="size16">검색 노출률 가중치 때문입니다. 가중 점수 = 리뷰수 × (1 + 0.15 × 노출 키워드 비율)이며 2개 +10% · 3개 +15%, 1개 단독은 0%입니다. 이번 회차엔 프로쉬 알로에베라(리뷰 22,052)가 ‘저자극세제’ 단독 노출이라 네이처러브메레 리필(가중 32,914) 아래 4위에 섰습니다.</p>
+</div>
+</div>
+</details><details class="tr-details" open="open">
+<summary><span>업데이트 로그</span></summary>
+<div class="tr-details-body">
+<div class="tr-log-row"><b>2026.08.13</b><span>[세제] 2주차 조사 발행 (비광고 수집)</span></div>
+<div class="tr-log-row"><b>2026.09.23</b><span>[세제] 쿠팡 단독 조사로 재편 — 아기세제·저자극세제·무향세제 3개 키워드 체계 확립</span></div>
+<div class="tr-log-row"><b>2026.10.01</b><span>[세제] 10월 첫째 주 갱신 — 단가 1위 상품 브랜드 표기 변동 확인</span></div>
+<div class="tr-log-row"><b>2026.10.29</b><span>[세제] 10월 다섯째 주 갱신 — 비앤비 알러젠프리향 세제 통합 1위 수성</span></div>
+<div class="tr-log-row"><b>2026.11.19</b><span>[세제] 11월 셋째 주 갱신 — 비앤비 알러젠프리향 리뷰 풀 전 구성 통합(57,592→63,481)으로 1위 격차 확대, 2위에 퍼실 엑스퍼트 베이비젤 신규 진입</span></div>
+<div class="tr-log-row"><b>2026.11.26</b><span>[세제] 11월 넷째 주 갱신 — 액츠 퍼펙트 실내건조(리뷰 119,172) 광고 단독 노출로 1위, 비앤비 알러젠프리향은 3개 키워드 가중 73,265로 2위 수성. 어린숨 알랑 드 베베 100ml당 99원 신규 진입, 비지엔젤은 1페이지 미노출</span></div>
+<div class="tr-log-row"><b>2026.12.02</b><span>[세제] 12월 첫째 주 갱신 — 비앤비 알러젠프리향(가중 73,518) 1위 복귀, 허글리 8IN1 캡슐(광고) 2위, 네이처러브메레 리필 3위. 액츠·퍼실 센서티브 1페이지 미노출로 이탈, 네이처러브메레 4개 100ml당 275원으로 가성비 1위</span></div>
+</div>
+</details>
+<div class="tr-note">
+<div class="tr-note-title">관련 랭킹</div>
+<div class="tr-link-row"><a class="tr-link-chip" href="https://true-rank.tistory.com/11">아기물티슈 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/12">아기기저귀 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/19">아기 섬유유연제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/15">아기로션·크림 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/17">젖병세정제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/18">비앤비 vs 네이처러브메레 세제 비교</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/14">TRUE GUIDE — 임신박스·출산박스 총정리</a></div>
+</div>
+<p class="tr-note" data-ke-size="size16">▶ 다음 갱신: 2026-12-10(목). 같은 날 <a href="https://true-rank.tistory.com/19"><b>아기 섬유유연제 랭킹</b></a>도 함께 조사합니다.</p>
+<section class="tr-disclosure">
+<div class="tr-disclosure-title">DATA &amp; AFFILIATE DISCLOSURE</div>
+<p data-ke-size="size16">본 콘텐츠는 2026년 12월 2일 조사 시점의 쿠팡 검색결과 화면(세제 3개 키워드: 아기세제·저자극세제·무향세제)에서 노출된 상품 카드의 상품명·가격·리뷰수·광고 표기를 기준으로 작성했습니다. 네이버 검색결과는 조사 범위에서 제외됐으므로 네이버 순위와 직접 비교하지 마세요.</p>
+<p data-ke-size="size16">순위는 리뷰수에 검색 노출률 가중치를 적용한 ‘가중 점수’로 산정했습니다. 가중 점수 = 리뷰수 × (1 + 0.15 × 노출 키워드 비율)이며, 2개 이상 키워드에서 비광고 노출된 상품에만 적용합니다. 용량·구성만 다르고 리뷰를 공유하는 동일 제품은 하나로 통합했으며(이번 회차: 비앤비 알러젠프리향 캡리필형, 네이처러브메레 오리지널 리필형, 마더케이 디아 무향, 블랑101, 퍼실 딥클린 베이비젤, 프로쉬 제로, 네이처러브메레 무향), 공유 리뷰는 중복 합산하지 않았습니다.</p>
+<p data-ke-size="size16">검색 결과, 판매 가격, 리뷰수 및 평점은 조사 이후 변경될 수 있습니다. 동일 상품이 키워드별로 용량·브랜드명이 다르게 표기되는 경우가 있습니다.<br/><br/>이 콘텐츠에는 쿠팡 파트너스 제휴 링크가 포함되어 있으며, 링크를 통한 구매 발생 시 일정액의 수수료를 제공받을 수 있습니다. 제휴 여부는 랭킹 산정 기준에 반영되지 않습니다.</p>
+</section>
+</div>
