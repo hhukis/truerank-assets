@@ -19,10 +19,10 @@
 - 카드뉴스: 2026-12/guide-winter-moisture-01~05.jpg (⑤ 주소 true-rank.tistory.com/23 반영 완료)
 
 ### 2. 아기로션 성분표 읽는 법 (성분·안전 01)
-- 상태: 대기
+- 상태: 발행됨 https://true-rank.tistory.com/24 (2026-12-06 23:10)
 - 방식: 즉시
 - 본문: https://raw.githubusercontent.com/hhukis/truerank-assets/main/html/2026-12/guide-lotion-ingredients_20261204.html
 - 제목: 아기로션 성분표 읽는 법 | 베이비로션·유아크림 전성분·보존제·향료 확인 (2026)
 - 태그: 아기로션성분, 아기로션, 베이비로션, 유아크림, 전성분, 화장품성분표, 보존제, 알레르기유발성분, 영유아화장품, 아기스킨케어
 - UPDATED 바꿀 곳: `UPDATED<br />2026.12.04`
-- 카드뉴스: 2026-12/guide-lotion-ingredients-01~05.jpg (⑤ 주소를 발행 주소로 바꿔 다시 렌더링)
+- 카드뉴스: 2026-12/guide-lotion-ingredients-01~05.jpg (⑤ 주소 true-rank.tistory.com/24 반영 완료)
