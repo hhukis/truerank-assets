@@ -1,0 +1,462 @@
+<div id="truerank-ranking">
+<style>
+#truerank-ranking{
+  --tr-green:#2F6E63;
+  --tr-green-dark:#1F4A42;
+  --tr-cream:#F8F5EE;
+  --tr-cream2:#F3EFE6;
+  --tr-line:#E3DCCF;
+  --tr-text:#242322;
+  --tr-sub:#77736D;
+  --tr-white:#FFFFFF;
+  --tr-warn:#8A5A00;
+  --tr-warn-bg:#FDF1D6;
+  --tr-warn-line:#EBD9A6;
+  width:100%; max-width:1120px; margin:0 auto; padding:0 24px 80px;
+  box-sizing:border-box; color:var(--tr-text);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  word-break:keep-all; line-height:1.6;
+}
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:40px; padding:58px 54px 42px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:24px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:42px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:13px; line-height:1.5; font-weight:800; letter-spacing:.12em; }
+.tr-updated{ color:var(--tr-green); font-size:12px; line-height:1.5; text-align:right; font-weight:800; letter-spacing:.1em; }
+.tr-intro h1{ max-width:650px; margin:0 0 22px; color:var(--tr-green); font-size:54px; line-height:1.08; letter-spacing:-.045em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 0 14px !important; color:var(--tr-text); font-size:21px; line-height:1.5; font-weight:800; letter-spacing:-.025em; }
+.tr-intro-desc{ max-width:790px; margin:0 !important; color:var(--tr-sub); font-size:16px; line-height:1.8; font-weight:400; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:38px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:21px 10px 19px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat strong, .tr-stat b{ display:block; color:var(--tr-green); font-size:26px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11px; font-weight:700; letter-spacing:.08em; }
+.tr-section{ padding-top:72px; }
+.tr-section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:26px; }
+.tr-section-no{ margin-bottom:10px; color:var(--tr-green); font-size:12px; font-weight:800; letter-spacing:.15em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:34px; line-height:1.2; letter-spacing:-.04em; font-weight:850; }
+.tr-section-desc{ max-width:620px; margin:8px 0 0 !important; color:var(--tr-sub); font-size:15px; line-height:1.7; }
+
+/* 결론 콜아웃 */
+.tr-callout{ padding:32px 34px; background:var(--tr-green); border-radius:20px; color:#fff; }
+.tr-callout-title{ margin-bottom:16px; font-size:12px; font-weight:900; letter-spacing:.12em; color:rgba(255,255,255,.75); }
+.tr-callout ul{ margin:0; padding-left:0; list-style:none; }
+.tr-callout li{ position:relative; margin-bottom:12px; padding-left:20px; font-size:15px; line-height:1.7; }
+.tr-callout li:last-child{ margin-bottom:0; }
+.tr-callout li::before{ content:"·"; position:absolute; left:0; color:rgba(255,255,255,.6); font-weight:900; }
+.tr-callout li strong{ font-weight:800; }
+.tr-callout-tip{ margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.2); font-size:13px; line-height:1.7; color:rgba(255,255,255,.85); }
+
+/* 비교표 */
+.tr-compare-wrap{ overflow-x:auto; border:1px solid var(--tr-line); border-radius:16px; background:#fff; -webkit-overflow-scrolling:touch; }
+.tr-compare-table{ width:100%; min-width:820px; border-collapse:collapse; font-size:13px; }
+.tr-compare-table th{ position:sticky; top:0; padding:14px 14px; color:#fff; background:var(--tr-green); font-size:11.5px; font-weight:800; letter-spacing:.03em; text-align:left; white-space:nowrap; }
+.tr-compare-table td{ padding:14px 14px; border-bottom:1px solid var(--tr-line); color:var(--tr-text); vertical-align:top; }
+.tr-compare-table tr:last-child td{ border-bottom:0; }
+.tr-compare-table tr:nth-child(even){ background:var(--tr-cream); }
+.tr-compare-table td.tr-box-name{ font-weight:800; color:var(--tr-green-dark); white-space:nowrap; }
+.tr-compare-table td.tr-fee-free{ color:var(--tr-green); font-weight:700; }
+.tr-compare-note{ margin-top:14px; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+
+/* 당첨방식 뱃지 */
+.tr-badge{ display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+.tr-badge-100{ color:var(--tr-green-dark); background:#EAF1EE; }
+.tr-badge-draw{ color:var(--tr-warn); background:var(--tr-warn-bg); }
+.tr-badge-fcfs{ color:#8A3B2E; background:#FBE7E2; }
+
+/* 당첨방식 그룹 */
+.tr-method-group{ margin-bottom:44px; }
+.tr-method-group:last-child{ margin-bottom:0; }
+.tr-method-group-head{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.tr-method-group-title{ font-size:18px; font-weight:850; color:var(--tr-text); letter-spacing:-.02em; }
+.tr-method-group-desc{ margin:4px 0 0; color:var(--tr-sub); font-size:13px; line-height:1.7; }
+.tr-guide-list{ overflow:hidden; background:#fff; border:1px solid var(--tr-line); border-radius:15px; }
+.tr-guide-row{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(90px,.7fr) minmax(120px,.85fr) minmax(90px,.6fr) 132px; align-items:center; min-height:88px; border-bottom:1px solid var(--tr-line); gap:8px; }
+.tr-guide-row:last-child{ border-bottom:0; }
+.tr-guide-name{ padding:16px 12px 16px 22px; }
+.tr-guide-name strong{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-name span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11.5px; line-height:1.5; font-weight:500; }
+.tr-guide-data{ padding:16px 8px; }
+.tr-guide-data span{ display:block; margin-bottom:3px; color:var(--tr-sub); font-size:9px; font-weight:700; letter-spacing:.06em; }
+.tr-guide-data strong{ display:block; color:var(--tr-text); font-size:13px; font-weight:700; line-height:1.4; }
+.tr-guide-action{ padding:16px 20px 16px 8px; }
+.tr-guide-cta{ display:flex; align-items:center; justify-content:center; width:100%; padding:11px 10px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:8px; text-decoration:none !important; font-size:11.5px; font-weight:800; transition:opacity .2s ease; }
+.tr-guide-cta:hover{ opacity:.75; }
+
+/* 꿀팁 노트 */
+.tr-note{ margin-top:0; padding:26px 30px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-note-title{ margin-bottom:10px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.1em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-note ol, .tr-note ul{ margin:0; padding-left:18px; }
+.tr-note li{ margin-bottom:10px; color:var(--tr-text); font-size:13.5px; line-height:1.8; }
+.tr-note li:last-child{ margin-bottom:0; }
+.tr-note li strong{ color:var(--tr-green-dark); font-weight:800; }
+
+/* FAQ */
+.tr-faq{ border-top:1px solid var(--tr-line); }
+.tr-faq-item{ padding:22px 4px; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ display:flex; gap:10px; margin-bottom:10px; color:var(--tr-green-dark); font-size:15px; font-weight:800; line-height:1.5; }
+.tr-faq-q span{ flex:none; color:var(--tr-green); font-weight:900; }
+.tr-faq-a{ display:flex; gap:10px; color:var(--tr-sub); font-size:14px; line-height:1.8; }
+.tr-faq-a span{ flex:none; color:var(--tr-sub); font-weight:900; }
+
+/* 경고 박스 */
+.tr-warning{ padding:30px 32px; background:var(--tr-warn-bg); border:1px solid var(--tr-warn-line); border-radius:18px; }
+.tr-warning-title{ display:flex; align-items:center; gap:8px; margin-bottom:14px; color:var(--tr-warn); font-size:15px; font-weight:850; }
+.tr-warning p{ margin:0 0 12px !important; color:#6B5233; font-size:13.5px; line-height:1.85; }
+.tr-warning p:last-child{ margin-bottom:0 !important; }
+.tr-warning-law{ margin-top:16px; padding:18px 20px; background:#fff; border:1px solid var(--tr-warn-line); border-radius:12px; }
+.tr-warning-law p{ color:var(--tr-sub); font-size:12.5px; margin-bottom:8px !important; }
+.tr-warning-steps{ margin-top:16px; padding-left:20px; }
+.tr-warning-steps li{ margin-bottom:8px; color:#6B5233; font-size:13.5px; line-height:1.8; }
+
+/* 관련 랭킹 (내부링크) */
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.tr-link-chip{ padding:9px 16px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:30px; font-size:12.5px; font-weight:700; text-decoration:none !important; }
+
+/* 해시태그 */
+.tr-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.tr-tag{ padding:7px 14px; color:var(--tr-green-dark); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:700; }
+
+.tr-disclosure{ margin-top:70px; padding-top:26px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:12px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.12em; }
+.tr-disclosure p{ margin:0 0 8px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+
+@media(max-width:760px){
+  #truerank-ranking{ padding:0 18px 60px; }
+  .tr-intro{ margin-top:28px; padding:32px 26px 28px; border-radius:18px; }
+  .tr-intro-meta{ margin-bottom:34px; }
+  .tr-eyebrow, .tr-updated{ font-size:10px; }
+  .tr-intro h1{ max-width:100%; margin-bottom:20px; font-size:34px; line-height:1.16; letter-spacing:-.04em; }
+  .tr-intro-subtitle{ margin-bottom:12px !important; font-size:17px; line-height:1.55; }
+  .tr-intro-desc{ font-size:14px; line-height:1.8; }
+  .tr-stats{ margin-top:30px; }
+  .tr-stat{ padding:17px 4px; }
+  .tr-stat strong, .tr-stat b{ font-size:19px; }
+  .tr-stat span{ font-size:9px; }
+  .tr-section{ padding-top:52px; }
+  .tr-section-head{ display:block; margin-bottom:18px; }
+  .tr-section-title{ font-size:26px; }
+  .tr-section-desc{ font-size:13px; }
+  .tr-callout{ padding:26px 22px; border-radius:16px; }
+  .tr-callout li{ font-size:14px; }
+  .tr-guide-row{ grid-template-columns:1fr; padding:18px 16px; gap:10px; }
+  .tr-guide-name{ padding:0; }
+  .tr-guide-data{ padding:0; display:inline-block; width:47%; vertical-align:top; }
+  .tr-guide-action{ padding:6px 0 0; }
+  .tr-warning{ padding:24px 22px; border-radius:14px; }
+  .tr-faq-q, .tr-faq-a{ font-size:13.5px; }
+}
+
+/* v2 · 2026.11.27 가독성 보정 */
+.tr-callout ul, .tr-callout li{ list-style:none !important; }
+.tr-callout ul{ padding-left:0 !important; margin-left:0 !important; }
+.tr-guide-name b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-data b{ display:block; color:var(--tr-text); font-size:13.5px; font-weight:700; line-height:1.45; }
+.tr-guide-cta{ white-space:nowrap; }
+.tr-guide-row{ grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.7fr) 104px; }
+.tr-guide-action{ padding:16px 18px 16px 4px; }
+.tr-compare-table{ min-width:0; font-size:12.5px; }
+.tr-compare-table th{ padding:12px 10px; }
+.tr-compare-table td{ padding:12px 10px; line-height:1.55; }
+.tr-compare-table td.tr-box-name{ white-space:normal; min-width:118px; }
+.tr-compare-table td.tr-box-name a{ display:block; }
+.tr-verify{ display:inline-block; margin-top:5px; padding:2px 8px; border-radius:20px; font-size:10.5px; line-height:1.6; font-weight:800; letter-spacing:0; white-space:nowrap; vertical-align:middle; }
+.tr-verify-ok{ color:var(--tr-green-dark); background:#EAF1EE; border:1px solid #CFE0D9; }
+.tr-verify-na{ color:#7A746C; background:#F1EEE8; border:1px dashed #CFC7B8; }
+.tr-guide-name span.tr-verify{ display:inline-block; width:auto; margin:6px 0 2px; font-size:10.5px; font-weight:800; }
+.tr-verify-legend{ margin:0 0 14px; padding:14px 16px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:12px; color:var(--tr-sub); font-size:12.5px; line-height:2; }
+.tr-verify-legend .tr-verify{ margin:0 6px 0 0; }
+@media(max-width:760px){
+  .tr-intro-meta{ flex-direction:column; gap:6px; margin-bottom:26px; }
+  .tr-updated{ text-align:left; }
+  .tr-updated br{ display:none; }
+  .tr-guide-row{ grid-template-columns:1fr 1fr; padding:16px; gap:10px 12px; min-height:0; }
+  .tr-guide-name{ grid-column:1 / -1; }
+  .tr-guide-data{ display:block; width:auto; }
+  .tr-guide-action{ grid-column:1 / -1; padding:2px 0 0; }
+  .tr-guide-cta{ padding:9px 10px; }
+  .tr-compare-wrap{ overflow:visible; border:0; border-radius:0; background:transparent; }
+  .tr-compare-table, .tr-compare-table tbody{ display:block; width:100%; }
+  .tr-compare-table thead{ display:none; }
+  .tr-compare-table tr{ display:block; margin-bottom:10px; padding:14px 16px 12px; background:#fff !important; border:1px solid var(--tr-line); border-radius:14px; }
+  .tr-compare-table td{ display:flex; gap:12px; padding:3px 0; border:0; font-size:13px; }
+  .tr-compare-table td::before{ content:attr(data-label); flex:0 0 58px; color:var(--tr-sub); font-size:11.5px; font-weight:700; }
+  .tr-compare-table td.tr-box-name{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-bottom:6px; padding-bottom:8px; border-bottom:1px solid var(--tr-line); font-size:15px; }
+  .tr-compare-table td.tr-box-name::before{ content:none; }
+  .tr-compare-table td.tr-box-name a{ display:inline; }
+  .tr-compare-table td.tr-box-name .tr-verify{ margin:0; }
+}
+#truerank-ranking .tr-note a, #truerank-ranking .tr-faq-a a, #truerank-ranking .tr-section-desc a{ color:var(--tr-green-dark); font-weight:800; text-decoration:underline; }
+</style>
+<!-- ============ INTRO ============ -->
+<div class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">TRUE GUIDE &middot; 겨울 시즌</div>
+<div class="tr-updated">✅ 최종 업데이트 &middot; 2026.12.06<br />(공식 자료 기준 정리)</div>
+</div>
+<h1>겨울 아기방<br />습도&middot;보습 가이드</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">아기방 적정 온도&middot;습도부터 목욕 후 보습 3분 루틴, 가습기 관리까지</p>
+<p class="tr-intro-desc" data-ke-size="size16">난방을 시작하면 집 안이 빠르게 건조해집니다. 보건복지부, 질병관리청 국가건강정보포털, 한국소비자원, 대학병원 신생아 퇴원 안내에 나온 숫자만 모아 비교했습니다. 기관마다 숫자가 조금씩 다른 이유와, 그중 공통으로 권하는 것을 정리했어요. &lsquo;신생아 적정 습도&rsquo;&middot;&lsquo;아기 겨울 보습&rsquo;으로 찾으셨다면 같은 내용입니다. 이 글은 순위를 매기는 랭킹 글이 아니라 정보성 가이드이며, 피부 증상에 대한 판단은 소아청소년과&middot;피부과 전문의와 상담하세요.</p>
+<div class="tr-stats">
+<div class="tr-stat"><b>50% 안팎</b><span>기관 권장 습도의 공통 구간</span></div>
+<div class="tr-stat"><b>3분</b><span>목욕 후 보습제 바르는 시점</span></div>
+<div class="tr-stat"><b>매일</b><span>가습기 물 교체</span></div>
+</div>
+</div>
+<!-- ============ SECTION 01 : 결론 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 01</div>
+<h2 class="tr-section-title" data-ke-size="size26">한눈에 보는 결론</h2>
+<p class="tr-section-desc" data-ke-size="size16">바쁘시면 이 다섯 줄만 기억하세요.</p>
+</div>
+</div>
+<div class="tr-callout">
+<div class="tr-callout-title">TL;DR</div>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>습도는 50% 안팎</b> &mdash; 기관별 권장 범위(40~60%)가 겹치는 구간입니다. 습도계를 하나 두고 숫자로 확인하세요.</li>
+<li><b>아기방 온도는 20~24℃ 안팎</b> &mdash; 영아 가정 기준(보건복지부 20~24℃, 서울아산병원 신생아 퇴원 안내 약 24℃). 너무 덥게 하면 오히려 더 건조해집니다.</li>
+<li><b>목욕은 짧게, 미지근하게</b> &mdash; 물기를 가볍게 두드려 닦고 <b>3분 이내</b>에 보습제를 바릅니다(질병관리청 아토피피부염 관리 안내).</li>
+<li><b>겨울엔 로션보다 크림 쪽</b> &mdash; 국가건강정보포털은 가을&middot;겨울에 크림이나 연고 제형을 권합니다.</li>
+<li><b>가습기는 매일 물 교체</b> &mdash; 남은 물에 새 물을 더하지 말고 비우고 헹군 뒤 채웁니다. 살균제나 락스는 넣지 않습니다.</li>
+</ul>
+<div class="tr-callout-tip">▶ 숫자는 &lsquo;정답&rsquo;이 아니라 출발점입니다. 아이가 땀을 흘리거나 피부가 붉어지면 온도&middot;습도를 조금씩 조정하고, 증상이 계속되면 진료를 받으세요.</div>
+</div>
+</div>
+<!-- ============ SECTION 02 : 비교표 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 02</div>
+<h2 class="tr-section-title" data-ke-size="size26">아기방 적정 온도&middot;습도, 기관별 비교</h2>
+<p class="tr-section-desc" data-ke-size="size16">숫자가 서로 다른 건 기준 대상(일반 가정 / 영아 가정 / 아토피피부염 관리 / 신생아 퇴원 후)이 다르기 때문입니다.</p>
+</div>
+</div>
+<div class="tr-verify-legend"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span> 2026.12.06 기관 공식 페이지(또는 정책브리핑 게재본)에서 숫자를 직접 확인한 항목 <br /><span class="tr-verify tr-verify-na">근거 부족</span> 기관 자료이지만 발행일이 표시돼 있지 않거나, 원문에서 해당 항목을 찾지 못한 경우</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>출처</th>
+<th>기준 대상</th>
+<th>실내 온도</th>
+<th>실내 습도</th>
+<th>목욕 물&middot;시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="출처"><a style="color: inherit; text-decoration: none;" href="https://www.korea.kr/news/policyNewsView.do?newsId=148923959">보건복지부 (2023.12.20)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기준 대상">아기가 있는 가정</td>
+<td data-label="실내 온도">20~24℃</td>
+<td data-label="실내 습도">50~60%</td>
+<td data-label="목욕">&mdash;</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="출처"><a style="color: inherit; text-decoration: none;" href="https://www.korea.kr/news/policyNewsView.do?newsId=148923959">보건복지부 (2023.12.20)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기준 대상">일반 실내</td>
+<td data-label="실내 온도">18~20℃</td>
+<td data-label="실내 습도">40~60%</td>
+<td data-label="목욕">&mdash;</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="출처"><a style="color: inherit; text-decoration: none;" href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6582">질병관리청 국가건강정보포털 (아토피피부염)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기준 대상">아토피피부염 관리</td>
+<td data-label="실내 온도">20~22℃</td>
+<td data-label="실내 습도">45~55%</td>
+<td data-label="목욕">27~30℃ 미지근한 물, 하루 1회 10~20분 이내</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="출처"><a style="color: inherit; text-decoration: none;" href="https://neo.amc.seoul.kr/asan/depts/neo/K/content.do?menuId=1745">서울아산병원 신생아과 퇴원 안내</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기준 대상">신생아 퇴원 후</td>
+<td data-label="실내 온도">약 24℃</td>
+<td data-label="실내 습도">50~60%</td>
+<td data-label="목욕">38~40℃(팔꿈치로 따뜻한 정도), 하루 한 번 정도</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="출처"><a style="color: inherit; text-decoration: none;" href="https://www.nhis.or.kr/magazin/165/html/sub2.html">국민건강보험공단 건강 매거진</a><span class="tr-verify tr-verify-na">근거 부족</span></td>
+<td data-label="기준 대상">겨울철 일반 실내</td>
+<td data-label="실내 온도">18~20℃</td>
+<td data-label="실내 습도">40~50%</td>
+<td data-label="목욕">&mdash;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 국민건강보험공단 매거진은 페이지에 발행일이 표시돼 있지 않아 &lsquo;근거 부족&rsquo;으로 표시했습니다. 목욕 물 온도는 신생아 일반 목욕(38~40℃)과 아토피피부염 관리(27~30℃) 기준이 크게 다릅니다. 아이 피부 상태에 맞는 기준은 소아청소년과에서 확인하세요.</p>
+<p class="tr-compare-note">※ 너무 높은 실내 온도는 습도를 떨어뜨려 감염에 취약해질 수 있고, 반대로 습도가 지나치게 높으면 땀이 잘 증발하지 않는다고 보건복지부 자료는 설명합니다. 너무 습하면 곰팡이&middot;미생물 번식 우려도 있습니다(국민건강보험공단 매거진).</p>
+</div>
+<!-- ============ SECTION 03 : 보습 루틴 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 03</div>
+<h2 class="tr-section-title" data-ke-size="size26">목욕 후 보습 3분 루틴</h2>
+<p class="tr-section-desc" data-ke-size="size16">질병관리청 국가건강정보포털의 아토피피부염 관리 안내를 기준으로 정리했습니다. 건조한 겨울 피부 관리에도 참고할 수 있지만, 모든 아기에게 같은 기준이 필요한지는 근거 부족입니다.</p>
+</div>
+</div>
+<div class="tr-note">
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>짧게, 뜨겁지 않게</b> &mdash; 뜨거운 물은 피부 보호막(지질층)을 더 쉽게 손상시킨다고 안내합니다. 욕조에 담근다면 피부가 살짝 불 정도로만 합니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>문지르지 말고 두드려 닦기</b> &mdash; 수건으로 가볍게 두드려 물기를 닦고, 때는 밀지 않습니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>물기가 마르기 전 3분 이내 보습제</b> &mdash; 목욕 직후 바로 바를 수 있게 보습제를 미리 열어 두세요. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>겨울엔 크림&middot;연고 제형</b> &mdash; 여름엔 로션, 가을&middot;겨울엔 크림이나 연고가 좋다고 봅니다. 제품별 리뷰수&middot;단가는 <a href="https://true-rank.tistory.com/15">아기로션&middot;크림 랭킹</a>에서 매주 정리하고 있습니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>하루 여러 번, 좋아져도 계속</b> &mdash; 피부염이 없을 때도 하루 2~3회 이상, 건조하거나 피부염이 있을 때는 하루 4~5회 충분히 바르라고 안내합니다. 아기 기준의 적정 사용량(g)은 근거 부족입니다. <span class="tr-verify tr-verify-na">근거 부족</span></li>
+<li><b>옷은 면 소재, 새 옷은 빨아서</b> &mdash; 세제가 남지 않도록 여러 번 헹굽니다. 세제 고르는 기준은 <a href="https://true-rank.tistory.com/9">아기세제 순위</a>를 참고하세요. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+</ol>
+</div>
+<p class="tr-section-desc" style="margin-top: 16px;" data-ke-size="size16">목욕 제품은 <a href="https://true-rank.tistory.com/13">아기 올인원워시&middot;바디워시 랭킹</a>에서 비교할 수 있습니다. 바른 뒤 가렵거나 빨개지거나 진물이 나면 제품을 바꾸기 전에 먼저 진료를 받으세요.</p>
+</div>
+<!-- ============ SECTION 04 : 가습기 관리 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 04</div>
+<h2 class="tr-section-title" data-ke-size="size26">가습기, 이렇게 관리하세요</h2>
+<p class="tr-section-desc" data-ke-size="size16">한국소비자원 안내(서울시 미디어허브 게재)와 서울아산병원 신생아 퇴원 안내를 기준으로 정리했습니다.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>할 일</th>
+<th>주기</th>
+<th>방법</th>
+<th>확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="할 일">물 교체</td>
+<td data-label="주기">매일</td>
+<td data-label="방법">물통에 물을 1/5쯤 넣고 흔들어 2회 이상 헹군 뒤 새 물을 채움. 하루 지난 물은 남아 있어도 교체</td>
+<td data-label="확인"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="할 일">물통&middot;진동자 닦기</td>
+<td data-label="주기">이틀마다</td>
+<td data-label="방법">부드러운 스펀지나 천으로 닦기</td>
+<td data-label="확인"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="할 일">중성세제 세척</td>
+<td data-label="주기">주 1회</td>
+<td data-label="방법">중성세제로 씻고 3회 이상 헹굼. 분무관&middot;분출구도 솔이나 천으로 닦기</td>
+<td data-label="확인"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="할 일">쓰지 않을 때</td>
+<td data-label="주기">사용 중단 시</td>
+<td data-label="방법">물을 모두 빼고 말려서 보관. 2~3일 이상 쉬었다면 쓰기 전에 세척</td>
+<td data-label="확인"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="할 일">넣는 물</td>
+<td data-label="주기">&mdash;</td>
+<td data-label="방법">수돗물을 끓여 식혀 쓰거나 가열식 가습기 사용 권장(서울아산병원 신생아 퇴원 안내)</td>
+<td data-label="확인"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="할 일">아기와의 거리</td>
+<td data-label="주기">&mdash;</td>
+<td data-label="방법">확인한 공식 자료에 구체적인 거리 기준이 없음. 분무가 아기 얼굴에 직접 닿지 않게 두는 정도로만 안내</td>
+<td data-label="확인"><span class="tr-verify tr-verify-na">근거 부족</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 락스, 비누, 알칼리성&middot;산성 세제, 기름 성분이 있는 세제는 가습기 세척에 쓰지 않습니다(한국소비자원). 물통에 살균제&middot;세정제를 넣는 방식은 피하세요. 가습기 없이도 젖은 빨래를 실내에 널어 습도를 올릴 수 있습니다(보건복지부).</p>
+</div>
+<!-- ============ SECTION 05 : FAQ ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 05</div>
+<h2 class="tr-section-title" data-ke-size="size26">자주 묻는 질문</h2>
+</div>
+</div>
+<div class="tr-faq">
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>신생아 아기방 적정 습도는 몇 %인가요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>기관마다 40~60% 사이에서 조금씩 다릅니다. 보건복지부(아기가 있는 가정)와 서울아산병원 신생아 퇴원 안내는 50~60%, 국가건강정보포털 아토피피부염 안내는 45~55%입니다. 겹치는 50% 안팎을 출발점으로 잡고, 창에 물방울이 맺히거나 곰팡이가 보이면 낮추세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>겨울에는 아기로션과 아기크림 중 무엇을 써야 하나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>국가건강정보포털 아토피피부염 안내는 가을&middot;겨울에 크림이나 연고 제형을 권합니다. 다만 아이 피부에 맞는지는 직접 써 보며 판단해야 하고, 피부염이 있다면 전문의와 상담하세요. 많이 선택받는 제품은 <a href="https://true-rank.tistory.com/15">아기로션&middot;크림 랭킹</a>에서 볼 수 있습니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>겨울에도 아기 목욕을 매일 해도 되나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>이번에 확인한 자료(서울아산병원 신생아 퇴원 안내, 국가건강정보포털)는 모두 &lsquo;하루 1회 정도&rsquo;를 안내합니다. 횟수보다 물 온도를 너무 뜨겁지 않게, 시간을 짧게 하고 바로 보습하는 것이 핵심입니다. 피부가 많이 건조하거나 붉다면 진료 때 횟수를 상담하세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>가습기가 없으면 어떻게 습도를 올리나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>보건복지부 자료는 가습기 외에 젖은 빨래를 실내에 너는 방법을 안내합니다. 국민건강보험공단 매거진은 실내 식물도 언급합니다. 어떤 방법이든 습도계로 숫자를 확인하는 편이 정확합니다.</p>
+</div>
+</div>
+</div>
+<!-- ============ SECTION 06 : 경고 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 06</div>
+<h2 class="tr-section-title" data-ke-size="size26">겨울철 꼭 확인 &mdash; 전기장판 저온화상</h2>
+</div>
+</div>
+<div class="tr-warning">
+<div class="tr-warning-title">⚠️ 따뜻하게 해 주려다 생기는 사고</div>
+<p data-ke-size="size16">한국소비자원에 접수된 전기장판 화상 사례(2017~2019년) 902건 중 <b>48.5%가 겨울철(12~2월)</b>에 발생했고, 화상 정도를 확인할 수 있는 사례의 <b>63.1%가 2도 화상</b>이었습니다. 저온화상은 뜨겁다고 느끼기 어려운 온도에서 오래 닿아 생깁니다.</p>
+<div class="tr-warning-law">
+<p data-ke-size="size16"><b>영유아 사례 비율은?</b></p>
+<p style="margin-bottom: 0 !important;" data-ke-size="size16">소비자원 자료에는 연령대별로 20대&middot;30대&middot;60세 이상만 나와 있어, 영유아 비율은 근거 부족입니다. 다만 아기는 스스로 자세를 바꾸거나 뜨겁다고 말하기 어려우므로 더 조심하는 편이 안전합니다.</p>
+</div>
+<p style="margin-top: 18px;" data-ke-size="size16"><b>한국소비자원이 권하는 사용 수칙</b></p>
+<ol class="tr-warning-steps" style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li>얇은 이불을 덧깔거나 긴소매 옷&middot;양말을 입혀 피부가 장판에 직접 닿지 않게 합니다.</li>
+<li>온도를 지나치게 높이지 않고, 반드시 시간 예약 기능을 씁니다.</li>
+<li>같은 자세로 오래 사용하지 않습니다.</li>
+<li>피부에 상처나 변색이 보이면 지체 없이 병원 진료를 받습니다.</li>
+</ol>
+</div>
+</div>
+<!-- ============ RELATED : 관련 랭킹 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">RELATED</div>
+<h2 class="tr-section-title" data-ke-size="size26">관련 랭킹</h2>
+</div>
+</div>
+<div class="tr-link-row"><a class="tr-link-chip" href="https://true-rank.tistory.com/15">아기로션&middot;크림 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/13">아기 올인원워시&middot;바디워시 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/20">아기욕조 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/16">TRUE GUIDE &mdash; 신생아 준비물 총정리</a></div>
+</div>
+<!-- ============ 해시태그 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">TAGS</div>
+</div>
+</div>
+<div class="tr-tags"><span class="tr-tag">#아기방습도</span> <span class="tr-tag">#신생아적정습도</span> <span class="tr-tag">#아기방온도</span> <span class="tr-tag">#아기보습</span> <span class="tr-tag">#겨울아기보습</span> <span class="tr-tag">#아기목욕후보습</span> <span class="tr-tag">#가습기세척</span> <span class="tr-tag">#아기크림</span> <span class="tr-tag">#저온화상</span> <span class="tr-tag">#신생아케어</span></div>
+</div>
+<!-- ============ 출처 및 면책 고지 ============ -->
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">출처 (2026.12.06 확인)</div>
+<p data-ke-size="size16">보건복지부, 「겨울철 질병으로부터 우리아기 지키는 법」(2023.12.20, 정책브리핑 korea.kr 게재) &mdash; 아기가 있는 가정 20~24℃&middot;50~60%, 일반 18~20℃&middot;40~60%, 환기&middot;젖은 빨래&middot;가습기 필터 확인</p>
+<p data-ke-size="size16">질병관리청 국가건강정보포털, 「아토피피부염」(최종 업데이트 2026.05.06) &mdash; 목욕 27~30℃&middot;하루 1회 10~20분, 3분 이내 보습, 가을&middot;겨울 크림&middot;연고, 20~22℃&middot;45~55%, 면 소재 의복</p>
+<p data-ke-size="size16">서울아산병원 신생아과, 「퇴원안내」 &mdash; 목욕 38~40℃&middot;하루 한 번 정도, 방 온도 약 24℃&middot;습도 50~60%, 끓여 식힌 수돗물 또는 가열식 가습기</p>
+<p data-ke-size="size16">한국소비자원 가습기 관리 안내(서울시 미디어허브 「가습기 안심하고 사용하는 법」, 2011.11.11 게재) &mdash; 매일 물 교체, 이틀마다 닦기, 주 1회 중성세제 세척, 사용 금지 세제</p>
+<p data-ke-size="size16">한국소비자원 소비자안전주의보, 「겨울철 전기장판 사용 시 저온화상 주의」(2020.12.14) &mdash; 902건, 겨울철 48.5%, 2도 화상 63.1%, 사용 수칙</p>
+<p data-ke-size="size16">국민건강보험공단 건강 매거진 「작은 습관 큰 건강」(발행일 미표시) &mdash; 겨울철 18~20℃&middot;40~50%, 가습기 청결</p>
+</div>
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">제휴 및 면책 고지</div>
+<p data-ke-size="size16">본 콘텐츠는 2026년 12월 6일 기준 공개된 공공기관&middot;병원 자료를 정리한 정보성 콘텐츠이며, 제휴 링크를 포함하지 않습니다. 의학적 진단&middot;치료를 대신하지 않으며, 아이 피부나 건강에 이상이 있으면 소아청소년과&middot;피부과 전문의 또는 약사와 상담하세요.</p>
+<p data-ke-size="size16">본문의 랭킹 링크는 트루랭크의 다른 게시물(내부 링크)로 이동하며, 해당 게시물에는 쿠팡 파트너스&middot;네이버 쇼핑 제휴 링크가 포함될 수 있습니다. 구매 시 일정 수수료가 발생할 수 있으나, 제휴 여부는 본문의 정보와 무관합니다.</p>
+</div>
+<p data-ke-size="size16">&nbsp;</p>
+</div>
