@@ -1,0 +1,28 @@
+# TrueRank 정보성 글 발행 대기열
+
+일요일 작업이 준비한 TRUE GUIDE 글을 여기에 올린다. 팀장님이 Mac에서 "발행해줘"라고 하면, 아래 `상태: 대기` 항목을 위에서부터 처리한다.
+- `방식: 즉시` → 바로 공개 발행
+- `방식: 예약 YYYY-MM-DD HH:MM` → 티스토리 예약 발행(Asia/Seoul)
+처리가 끝나면 `상태`를 `발행됨 https://true-rank.tistory.com/{번호} (YYYY-MM-DD HH:MM)` 또는 `예약됨 … (YYYY-MM-DD HH:MM 공개 예정)`으로 바꾸고 push한다.
+
+공통: 카테고리 `TRUE GUIDE`, 공개, 본문은 raw 주소의 HTML 전체. 발행 직전 본문의 UPDATED 날짜를 공개일로 바꾼다.
+
+## 2026-12-06 일요일 작업분 (팀장님 지시: 이번 2건은 즉시 발행)
+
+### 1. 겨울 아기방 습도·보습 가이드
+- 상태: 대기
+- 방식: 즉시
+- 본문: https://raw.githubusercontent.com/hhukis/truerank-assets/main/html/2026-12/guide-winter-moisture_20261206.html
+- 제목: 아기방 적정 습도·온도 겨울 기준 | 신생아 목욕 후 보습 3분 루틴 (2026)
+- 태그: 아기방습도, 신생아적정습도, 아기방온도, 아기보습, 겨울아기보습, 아기목욕후보습, 가습기세척, 아기크림, 저온화상, 신생아케어
+- UPDATED 바꿀 곳: `✅ 최종 업데이트 &middot; 2026.12.06`, 하단 고지 `2026년 12월 6일 기준`은 자료 확인일이라 그대로 둔다
+- 카드뉴스: 2026-12/guide-winter-moisture-01~05.jpg (⑤ 주소를 발행 주소로 바꿔 다시 렌더링)
+
+### 2. 아기로션 성분표 읽는 법 (성분·안전 01)
+- 상태: 대기
+- 방식: 즉시
+- 본문: https://raw.githubusercontent.com/hhukis/truerank-assets/main/html/2026-12/guide-lotion-ingredients_20261204.html
+- 제목: 아기로션 성분표 읽는 법 | 베이비로션·유아크림 전성분·보존제·향료 확인 (2026)
+- 태그: 아기로션성분, 아기로션, 베이비로션, 유아크림, 전성분, 화장품성분표, 보존제, 알레르기유발성분, 영유아화장품, 아기스킨케어
+- UPDATED 바꿀 곳: `UPDATED<br />2026.12.04`
+- 카드뉴스: 2026-12/guide-lotion-ingredients-01~05.jpg (⑤ 주소를 발행 주소로 바꿔 다시 렌더링)
