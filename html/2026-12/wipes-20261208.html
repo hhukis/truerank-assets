@@ -1,0 +1,566 @@
+<div style="max-width: 1120px; margin: 20px auto; padding: 0 24px; box-sizing: border-box;">
+<div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: #F3EFE6; border: 1px solid #E3DCCF; border-radius: 12px; font-family: 'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;"><span style="flex: none; padding: 3px 8px; color: #fff; background: #1F4A42; border-radius: 20px; font-size: 9px; font-weight: 800; letter-spacing: .06em; white-space: nowrap;">AD</span>
+<p style="margin: 0; color: #77736d; font-size: 11.5px; line-height: 1.6;" data-ke-size="size16">이 콘텐츠에는 쿠팡 파트너스 제휴 링크가 포함되어 있으며, 링크를 통해 구매가 이루어질 경우 이에 따른 일정액의 수수료를 제공받습니다. 제휴 여부는 랭킹 산정 기준에 반영되지 않습니다.</p>
+</div>
+</div>
+<div id="truerank-ranking">
+<style>
+#truerank-ranking{ --tr-green:#2F6E63; --tr-green-dark:#1F4A42; --tr-tint:#EDF4F1; --tr-cream:#F8F5EE; --tr-cream2:#F3EFE6; --tr-line:#E3DCCF; --tr-text:#242322; --tr-sub:#6E6A64; --tr-white:#FFFFFF; width:100%; max-width:960px; margin:0 auto; padding:0 20px 72px; box-sizing:border-box; color:var(--tr-text); font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif; word-break:keep-all; line-height:1.65; }
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:24px; padding:28px 26px 20px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:18px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:800; letter-spacing:.1em; }
+.tr-updated{ flex:none; color:var(--tr-green); font-size:12.5px; line-height:1.4; text-align:right; font-weight:800; letter-spacing:.06em; }
+.tr-intro h1{ margin:0 0 8px; color:var(--tr-green-dark); font-size:38px; line-height:1.18; letter-spacing:-.04em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 !important; color:var(--tr-sub); font-size:15px; line-height:1.6; font-weight:600; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:18px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:13px 6px 12px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat b{ display:block; color:var(--tr-green); font-size:22px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:3px; color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:600; }
+.tr-note{ margin-top:14px; padding:16px 16px 14px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:14px; }
+.tr-note-title{ margin-bottom:8px; color:var(--tr-green); font-size:13px; font-weight:900; letter-spacing:.06em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-text); font-size:14.5px; line-height:1.65; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-bullets{ margin:0; padding:0; list-style:none !important; }
+.tr-bullets li{ list-style:none !important; }
+.tr-bullets li{ position:relative; margin-bottom:6px; padding-left:13px; color:var(--tr-text); font-size:14.5px; line-height:1.62; }
+.tr-bullets li:last-child{ margin-bottom:0; }
+.tr-bullets li::before{ content:""; position:absolute; left:2px; top:.6em; width:4px; height:4px; border-radius:50%; background:var(--tr-green); }
+.tr-bullets b{ color:var(--tr-green-dark); font-weight:800; }
+.tr-section{ padding-top:40px; }
+.tr-section-head{ margin-bottom:12px; }
+.tr-section-no{ margin-bottom:5px; color:var(--tr-green); font-size:13px; font-weight:800; letter-spacing:.12em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:24px; line-height:1.25; letter-spacing:-.03em; font-weight:850; }
+.tr-section-desc{ margin:6px 0 0 !important; color:var(--tr-sub); font-size:14px; line-height:1.6; }
+.tr-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.tr-rank-card{ position:relative; display:flex; flex-direction:column; padding:20px 15px 15px; background:var(--tr-white); border:1px solid var(--tr-line); border-radius:16px; overflow:hidden; }
+.tr-rank-1{ padding-top:44px; background:var(--tr-tint); border:2px solid var(--tr-green); box-shadow:0 8px 20px rgba(31,74,66,.10); }
+.tr-best{ position:absolute; top:0; left:0; padding:6px 12px 6px 11px; color:#fff; background:var(--tr-green-dark); border-bottom-right-radius:12px; font-size:12.5px; line-height:1.4; font-weight:900; letter-spacing:.02em; }
+.tr-card-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
+.tr-rank-number{ color:var(--tr-green); font-size:13px; font-weight:900; letter-spacing:.08em; }
+.tr-channel-badge{ padding:3px 8px; color:var(--tr-green); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:800; }
+.tr-rank-1 .tr-channel-badge{ background:#fff; }
+.tr-brand{ color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:700; }
+.tr-product-name{ margin:2px 0 0 !important; color:var(--tr-text); font-size:17px; line-height:1.4; letter-spacing:-.02em; font-weight:850; }
+#truerank-ranking .tr-ad{ color:#8A5A00; font-weight:800; }
+.tr-product-spec{ margin:6px 0 0 !important; color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:700; }
+.tr-card-data{ display:grid; grid-template-columns:1fr 1fr; margin-top:auto; background:#fff; border:1px solid var(--tr-line); border-radius:12px; overflow:hidden; }
+.tr-data{ padding:9px 10px 8px; border-right:1px solid var(--tr-line); }
+.tr-data:last-child{ border-right:0; }
+.tr-data span{ display:block; color:var(--tr-sub); font-size:12.5px; line-height:1.3; font-weight:700; }
+.tr-data b{ display:block; margin-top:2px; color:var(--tr-text); font-size:14.5px; line-height:1.3; font-weight:800; }
+.tr-data-price b{ color:var(--tr-green-dark); font-size:20px; letter-spacing:-.03em; }
+.tr-cta{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:48px; margin-top:12px; padding:12px 14px; color:#fff !important; background:#E61E2A; border-radius:10px; text-decoration:none !important; font-size:15px; line-height:1.3; font-weight:800; letter-spacing:-.01em; transition:background .15s ease, transform .1s ease; }
+.tr-cta:hover{ background:#C81420; color:#fff !important; }
+.tr-cta:active{ background:#C81420; transform:translateY(1px); }
+.tr-cta-sub{ color:var(--tr-green) !important; background:#fff; border:1px solid var(--tr-green); }
+.tr-cta-sub:hover, .tr-cta-sub:active{ color:#fff !important; background:var(--tr-green); }
+.tr-cta em{ font-style:normal; }
+.tr-mini{ display:grid; gap:10px; margin-top:12px; }
+.tr-mini-card{ background:#fff; border:1px solid var(--tr-line); border-radius:14px; padding:13px 14px 13px; }
+.tr-mini-head{ display:flex; align-items:flex-start; gap:10px; }
+.tr-mini-rank{ flex:none; width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:var(--tr-cream2); border-radius:9px; color:var(--tr-green); font-size:13px; font-weight:900; }
+.tr-mini-body{ flex:1 1 auto; min-width:0; }
+.tr-mini-body b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-mini-body span{ display:block; margin-top:3px; color:var(--tr-green); font-size:12.5px; line-height:1.5; font-weight:600; }
+.tr-mini-fig{ display:flex; align-items:baseline; gap:8px; margin-top:9px; }
+.tr-mini-fig b{ color:var(--tr-green-dark); font-size:19px; line-height:1.2; font-weight:900; letter-spacing:-.03em; }
+.tr-mini-fig span{ color:var(--tr-sub); font-size:12.5px; line-height:1.4; font-weight:600; }
+.tr-mini .tr-cta{ margin-top:9px; font-size:14px; }
+.tr-subhead{ margin:22px 0 8px; color:var(--tr-green-dark); font-size:16px; font-weight:850; letter-spacing:-.02em; }
+.tr-baby{ background:#fff; border:1px solid var(--tr-line); border-radius:14px; overflow:hidden; }
+.tr-baby-row{ display:grid; grid-template-columns:22px minmax(0,1fr) auto; align-items:center; gap:10px; padding:11px 13px; border-bottom:1px solid var(--tr-line); }
+.tr-baby-row:last-child{ border-bottom:0; }
+.tr-baby-rank{ color:var(--tr-green); font-size:13px; font-weight:900; }
+.tr-baby-name b{ display:block; color:var(--tr-text); font-size:14.5px; line-height:1.4; font-weight:800; }
+.tr-baby-name span{ display:block; margin-top:2px; color:var(--tr-sub); font-size:12.5px; line-height:1.45; }
+.tr-baby-price{ color:var(--tr-green-dark); font-size:15px; font-weight:900; white-space:nowrap; }
+.tr-table-scroll{ margin-top:10px; overflow-x:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; border:1px solid var(--tr-line); border-radius:12px; }
+.tr-note-table{ width:100%; margin:0; border-collapse:collapse; }
+.tr-note-table th, .tr-note-table td{ padding:10px 8px; border-bottom:1px solid var(--tr-line); text-align:left; font-size:13.5px; line-height:1.45; vertical-align:middle; }
+.tr-note-table th{ color:var(--tr-green); background:var(--tr-cream2); font-size:12.5px; font-weight:800; letter-spacing:.02em; }
+.tr-note-table td b{ color:var(--tr-text); font-weight:800; }
+.tr-note-table tr:last-child td{ border-bottom:0; }
+.tr-cell-name b{ display:block; font-size:13.5px; line-height:1.4; }
+.tr-cell-name span{ display:block; margin-top:2px; color:var(--tr-sub); font-size:12.5px; line-height:1.4; }
+.tr-cell-unit b{ color:var(--tr-green-dark); font-size:15px; }
+.tr-cell-price{ color:var(--tr-green-dark); font-weight:800; white-space:nowrap; }
+.tr-details{ margin-top:12px; background:#fff; border:1px solid var(--tr-line); border-radius:14px; overflow:hidden; }
+.tr-details summary{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 16px; cursor:pointer; list-style:none; color:var(--tr-green-dark); font-size:15px; line-height:1.4; font-weight:800; letter-spacing:-.01em; }
+.tr-details summary::-webkit-details-marker{ display:none; }
+.tr-details summary::after{ content:""; flex:none; width:8px; height:8px; margin-top:-3px; border-right:2px solid var(--tr-green); border-bottom:2px solid var(--tr-green); transform:rotate(45deg); transition:transform .2s ease; }
+.tr-details[open] summary::after{ margin-top:3px; transform:rotate(-135deg); }
+.tr-details[open] summary{ border-bottom:1px solid var(--tr-line); }
+.tr-details-no{ margin-right:8px; color:var(--tr-green); font-size:12.5px; letter-spacing:.1em; }
+.tr-details-body{ padding:12px 16px 16px; }
+.tr-method-sub{ margin:16px 0 2px; color:var(--tr-green-dark); font-size:13.5px; font-weight:800; }
+.tr-method-item{ padding:9px 0; border-bottom:1px solid var(--tr-line); color:var(--tr-sub); font-size:13.5px; line-height:1.65; }
+.tr-method-item:last-child{ border-bottom:0; }
+.tr-method-item b{ display:block; margin-bottom:2px; color:var(--tr-green); font-size:12.5px; font-weight:800; letter-spacing:.02em; }
+.tr-faq-item{ padding:12px 0; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ margin:0 0 4px !important; color:var(--tr-green-dark); font-size:14px; line-height:1.45; font-weight:800; }
+.tr-faq-a{ margin:0 !important; color:var(--tr-sub); font-size:13.5px; line-height:1.65; }
+.tr-log-row{ display:grid; grid-template-columns:100px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid var(--tr-line); color:var(--tr-sub); font-size:13px; line-height:1.6; }
+.tr-log-row:last-child{ border-bottom:0; }
+.tr-log-row b{ color:var(--tr-green); font-weight:800; }
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.tr-link-chip{ padding:8px 13px; color:var(--tr-green) !important; background:#fff; border:1px solid var(--tr-line); border-radius:30px; font-size:13px; font-weight:700; text-decoration:none !important; }
+.tr-disclosure{ margin-top:36px; padding-top:18px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:9px; color:var(--tr-green); font-size:12.5px; font-weight:900; letter-spacing:.1em; }
+.tr-disclosure p{ margin:0 0 7px !important; color:var(--tr-sub); font-size:12.5px; line-height:1.75; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+/* v3.2 — 우리 집 기준 3초 추천 */
+.tr-pick{ margin-top:14px; padding:20px 18px 18px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-pick-title{ color:var(--tr-green-dark); font-size:19px; line-height:1.3; font-weight:900; letter-spacing:-.02em; }
+.tr-pick-lead{ margin:5px 0 0 !important; color:var(--tr-sub); font-size:13.5px; line-height:1.55; }
+.tr-pick-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
+.tr-pick-card{ display:flex; flex-direction:column; padding:14px 13px 13px; background:#fff; border:1px solid var(--tr-line); border-radius:14px; }
+.tr-pick-when{ color:var(--tr-green); font-size:12.5px; line-height:1.4; font-weight:900; letter-spacing:-.01em; }
+.tr-pick-name{ margin:7px 0 0 !important; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:850; letter-spacing:-.02em; }
+.tr-pick-fig{ display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.tr-pick-fig b{ color:var(--tr-green-dark); font-size:20px; line-height:1.2; font-weight:900; letter-spacing:-.03em; }
+.tr-pick-fig span{ color:var(--tr-sub); font-size:11.5px; line-height:1.4; font-weight:700; }
+.tr-pick-warn{ margin:8px 0 10px !important; padding-top:8px; border-top:1px dashed var(--tr-line); color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-pick-warn b{ color:#8A5A00; font-weight:800; }
+.tr-pick-card .tr-cta{ margin-top:auto; min-height:46px; padding:11px 10px; font-size:14px; }
+.tr-pick-foot{ margin:12px 0 0 !important; color:var(--tr-sub); font-size:11.5px; line-height:1.6; }
+.tr-pick-foot b{ color:var(--tr-green); font-weight:800; }
+.tr-card-warn{ margin:8px 0 0 !important; padding-top:7px; border-top:1px dashed var(--tr-line); color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-card-warn b{ color:#8A5A00; font-weight:800; }
+.tr-mini-warn{ display:block; margin-top:6px; color:var(--tr-sub); font-size:12px; line-height:1.5; }
+.tr-mini-warn b{ color:#8A5A00; font-weight:800; }
+@media(max-width:760px){
+#truerank-ranking{ padding:0 15px 56px; }
+.tr-intro{ margin-top:14px; padding:18px 16px 14px; border-radius:14px; }
+.tr-intro-meta{ margin-bottom:10px; gap:8px; }
+.tr-eyebrow, .tr-updated{ font-size:12.5px; letter-spacing:.04em; }
+.tr-intro h1{ margin-bottom:6px; font-size:25px; line-height:1.28; letter-spacing:-.03em; }
+.tr-intro-subtitle{ font-size:14.5px; line-height:1.55; }
+.tr-stats{ margin-top:14px; }
+.tr-stat{ padding:11px 3px 10px; }
+.tr-stat b{ font-size:19px; }
+.tr-stat span{ margin-top:2px; font-size:12.5px; }
+.tr-note{ margin-top:12px; padding:14px 14px 12px; border-radius:12px; }
+.tr-note-title{ margin-bottom:6px; font-size:12.5px; }
+.tr-note p, .tr-bullets li{ font-size:14.5px; line-height:1.6; }
+.tr-section{ padding-top:30px; }
+.tr-section-head{ margin-bottom:10px; }
+.tr-section-no{ font-size:12.5px; }
+.tr-section-title{ font-size:21px; }
+.tr-section-desc{ margin-top:4px !important; font-size:14px; line-height:1.6; }
+.tr-cards{ grid-template-columns:1fr; gap:10px; }
+.tr-rank-card{ padding:15px 14px 14px; border-radius:14px; }
+.tr-rank-1{ padding-top:42px; }
+.tr-product-name{ font-size:16.5px; }
+.tr-product-spec{ font-size:12.5px; }
+.tr-data b{ font-size:14.5px; }
+.tr-data-price b{ font-size:19px; }
+.tr-cta{ margin-top:11px; font-size:15px; }
+.tr-mini-card{ padding:12px 13px; }
+.tr-mini-body b{ font-size:15px; }
+.tr-subhead{ margin:18px 0 7px; font-size:15px; }
+.tr-baby-row{ padding:10px 12px; gap:8px; }
+.tr-baby-name b{ font-size:14.5px; }
+.tr-note-table th, .tr-note-table td{ padding:9px 7px; font-size:13.5px; }
+.tr-details{ margin-top:10px; border-radius:12px; }
+.tr-details summary{ padding:13px 14px; font-size:14.5px; }
+.tr-details-body{ padding:10px 14px 14px; }
+.tr-method-item, .tr-faq-a{ font-size:13.5px; }
+.tr-log-row{ grid-template-columns:78px 1fr; gap:8px; font-size:12.5px; }
+.tr-link-chip{ padding:7px 11px; font-size:12.5px; }
+.tr-disclosure{ margin-top:24px; padding-top:14px; }
+.tr-pick{ margin-top:12px; padding:16px 14px 14px; border-radius:14px; }
+.tr-pick-title{ font-size:17px; }
+.tr-pick-lead{ font-size:13px; line-height:1.5; }
+.tr-pick-grid{ grid-template-columns:1fr; gap:9px; margin-top:12px; }
+.tr-pick-card{ padding:13px 12px 12px; }
+.tr-pick-name{ font-size:15px; }
+.tr-pick-fig b{ font-size:19px; }
+.tr-pick-card .tr-cta{ font-size:14.5px; }
+.tr-pick-warn{ font-size:12.5px; }
+.tr-card-warn, .tr-mini-warn{ font-size:12.5px; }
+}
+</style>
+<section class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">BABY WIPES &middot; TRUE RANK</div>
+<div class="tr-updated">UPDATED<br />2026.12.07</div>
+</div>
+<h1>아기물티슈 랭킹 TOP 3</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">&lsquo;물티슈&rsquo;&middot;&lsquo;아기물티슈&rsquo; 2개 키워드 &middot; 72개 카드 &middot; 리뷰수 &times; 노출 가중치 &middot; 매주 화요일 갱신. &lsquo;도톰한 아기물티슈&rsquo;&middot;&lsquo;휴대용 아기물티슈&rsquo;로 찾으셨다면 같은 제품군입니다.</p>
+<div class="tr-stats">
+<div class="tr-stat">
+<b>72개</b>
+<span>2개 키워드 수집 카드</span>
+</div>
+<div class="tr-stat">
+<b>9회차</b>
+<span>누적 조사 회차</span>
+</div>
+<div class="tr-stat">
+<b>주 1회</b>
+<span>갱신 주기</span>
+</div>
+</div>
+</section>
+<section class="tr-pick">
+<div class="tr-pick-title">우리 집 기준 3초 추천</div>
+<p class="tr-pick-lead" data-ke-size="size16">물티슈는 결국 <b>쓸 양(매수)</b>과 <b>한 장 단가</b>로 갈립니다. 세 갈래 중 하나만 고르면 됩니다 &mdash; 쿠팡 2개 키워드 72개 카드, 2026.12.07 조사.</p>
+<div class="tr-pick-grid">
+<div class="tr-pick-card">
+<div class="tr-pick-when">① 리뷰 가장 많은 통합 1위 &middot; 100매 10팩</div>
+<div class="tr-pick-name">코멧 오리지널 유아용 아기물티슈 캡형 &middot; 100매 10개</div>
+<div class="tr-pick-fig">
+<b>10,890원</b>
+<span>1매당 11원 &middot; 리뷰 496,554</span>
+</div>
+<div class="tr-pick-warn">
+<b>고려할 점</b> 50g 얇은 편이라 배변 처리엔 65~80g대가 낫습니다. 가격은 3주째 10,890원 그대로이고, 5회차부터 5회 연속 1위입니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/jh3lm3LPr2" target="_blank" rel="nofollow sponsored noopener">리뷰 49만 건 &middot; 1매당 11원 확인하기 <i>&rarr;</i></a>
+</div>
+<div class="tr-pick-card">
+<div class="tr-pick-when">② 한 장 단가 최저 &middot; 리뷰 2만 기준</div>
+<div class="tr-pick-name">블루나 본 퓨어 저자극 물티슈 캡형 &middot; 100매 10개</div>
+<div class="tr-pick-fig">
+<b>6,980원</b>
+<span>1매당 7원 &middot; 리뷰 28,635</span>
+</div>
+<div class="tr-pick-warn">
+<b>고려할 점</b> 40g 얇은 평직이라 엠보싱 도톰형보다 물기 &middot; 밀착감이 가볍습니다. 맘스럽 아토 클래식(5,990원 &middot; 1매당 6원)이 더 싸지만 리뷰가 10,528건이라 3선 기준(2만)에서 뺐습니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/jh3m0psXW8" target="_blank" rel="nofollow sponsored noopener">1매당 7원 &middot; 10팩 현재가 보기 <i>&rarr;</i></a>
+</div>
+<div class="tr-pick-card">
+<div class="tr-pick-when">③ 도톰한 저자극 &middot; 5위</div>
+<div class="tr-pick-name">베베숲 센시티브 엠보싱 물티슈 캡형 &middot; 80매 10개</div>
+<div class="tr-pick-fig">
+<b>17,990원</b>
+<span>1매당 22원 &middot; 리뷰 174,825</span>
+</div>
+<div class="tr-pick-warn">
+<b>고려할 점</b> 23,490원에서 와우할인 23%가 붙은 가격입니다. 조사 시점 카드에 할인 남은 시간이 표시돼 있었고, 끝나면 1매당 29원으로 돌아갑니다. 65g 두께라 신생아 &middot; 민감 피부일 때 고려할 만합니다.</div>
+<a class="tr-cta" href="https://link.coupang.com/a/iJQ5WujpZY" target="_blank" rel="nofollow sponsored noopener">80매 10팩 &middot; 할인가 확인하기 <i>&rarr;</i></a>
+</div>
+</div>
+<p class="tr-pick-foot" data-ke-size="size16">이번 72개 카드 중 <b>광고 20개(27.8%)</b>. 1&middot;2위는 그대로지만 <b>&lsquo;물티슈&rsquo; 첫 화면에 탐사 클래식&middot;코멧 시그니처가 새로 잡히면서</b> 지난주 3위 센시티브가 5위로 내려갔습니다. 센시티브 가격은 오히려 <b>23,490 &rarr; 17,990원(&minus;23.4%)</b>으로 내렸습니다.</p>
+</section>
+<figure class="imageblock alignCenter" data-ke-mobilestyle="widthOrigin" data-origin-width="1680" data-origin-height="896"><img src="https://raw.githubusercontent.com/hhukis/truerank-assets/main/2026-12/wipes-chart-20261207.png" alt="아기물티슈 랭킹 TOP 3 — 2026.12.07 쿠팡 조사" width="1680" height="896" loading="lazy" style="max-width:100%;height:auto;"/></figure>
+<!-- CHART_INSERT_HERE -->
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">01 &middot; WIPES TOP 3</div>
+<h2 class="tr-section-title" data-ke-size="size26">아기물티슈 TOP 3</h2>
+<p class="tr-section-desc" data-ke-size="size16">리뷰수 &times; 비광고 노출 가중치 &middot; 2026.12.07 조사</p>
+</div>
+<div class="tr-cards">
+<article class="tr-rank-card tr-rank-1">
+<span class="tr-best">BEST 1위</span>
+<div class="tr-card-top">
+<span class="tr-rank-number">RANK 01</span>
+<span class="tr-channel-badge">COUPANG</span>
+</div>
+<div class="tr-brand">코멧 &middot; 오리지널 유아용</div>
+<h3 class="tr-product-name" data-ke-size="size23">오리지널 유아용 아기물티슈 캡형 100매 10개</h3>
+<p class="tr-product-spec" data-ke-size="size16">2개 키워드 노출(+10%) &middot; 1매당 11원 &middot; 8회차 10,890원 유지</p>
+<div class="tr-card-data">
+<div class="tr-data">
+<span>가중 점수</span>
+<b>546,209<br /><span style="font-size: 12.5px; color: #6e6a64; font-weight: bold;">리뷰 496,554 &middot; &times;1.10</span></b>
+</div>
+<div class="tr-data tr-data-price">
+<span>가격</span>
+<b>10,890원</b>
+</div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> 리뷰가 8회차 494,623 &rarr; 496,554로 1,931건 늘었고 가격은 10,890원 그대로입니다. 2위와 14만 점 차라 이번 주 1위는 흔들리지 않았습니다.</p>
+<a class="tr-cta" href="https://link.coupang.com/a/jh3lm3LPr2" target="_blank" rel="nofollow sponsored noopener">1위 최저가 &middot; 100매 10팩 확인하기 <i>&rarr;</i></a>
+</article>
+<article class="tr-rank-card">
+<div class="tr-card-top">
+<span class="tr-rank-number">RANK 02</span>
+<span class="tr-channel-badge">COUPANG</span>
+</div>
+<div class="tr-brand">베베앙 &middot; 오리지널 플러스</div>
+<h3 class="tr-product-name" data-ke-size="size23">오리지널 플러스 유아물티슈 캡형 100매 10개</h3>
+<p class="tr-product-spec" data-ke-size="size16">2개 키워드 노출(+10%) &middot; 1매당 13원 &middot; 8회차 12,900원 유지</p>
+<div class="tr-card-data">
+<div class="tr-data">
+<span>가중 점수</span>
+<b>402,064<br /><span style="font-size: 12.5px; color: #6e6a64; font-weight: bold;">리뷰 365,513 &middot; &times;1.10</span></b>
+</div>
+<div class="tr-data tr-data-price">
+<span>가격</span>
+<b>12,900원</b>
+</div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> 24,900원에서 48% 와우할인이 붙은 가격이라 할인 기간이 끝나면 원가로 돌아갑니다. 파트너스 상품 링크 생성이 제한된 상품이라 버튼이 검색 결과로 연결됩니다.</p>
+<a class="tr-cta tr-cta-sub" href="https://link.coupang.com/a/iJQ3w0tR4C" target="_blank" rel="nofollow noopener">100매 10팩 현재가 확인하기 <i>&rarr;</i></a>
+</article>
+<article class="tr-rank-card">
+<div class="tr-card-top">
+<span class="tr-rank-number">RANK 03</span>
+<span class="tr-channel-badge">COUPANG</span>
+</div>
+<div class="tr-brand">탐사 &middot; 클래식</div>
+<h3 class="tr-product-name" data-ke-size="size23">클래식 물티슈 캡형 100매 10개</h3>
+<p class="tr-product-spec" data-ke-size="size16">&lsquo;물티슈&rsquo; 1개 키워드 노출(가중 없음) &middot; 1매당 8원 &middot; 신규 진입</p>
+<div class="tr-card-data">
+<div class="tr-data">
+<span>가중 점수</span>
+<b>334,695<br /><span style="font-size: 12.5px; color: #6e6a64; font-weight: bold;">리뷰 334,695 &middot; &times;1.00</span></b>
+</div>
+<div class="tr-data tr-data-price">
+<span>가격</span>
+<b>7,890원</b>
+</div>
+</div>
+<p class="tr-card-warn" data-ke-size="size16"><b>고려할 점</b> &lsquo;아기물티슈&rsquo; 화면에는 없고 &lsquo;물티슈&rsquo; 25번째 카드로만 잡혀 가중 없이 리뷰만으로 3위입니다. 상품명에 평량(g) 표기가 없어 두께 비교는 근거 부족입니다. 10,400원에서 24% 할인된 가격입니다.</p>
+<a class="tr-cta" href="https://link.coupang.com/a/jh3msWi0zI" target="_blank" rel="nofollow sponsored noopener">1매당 8원 &middot; 100매 10팩 확인하기 <i>&rarr;</i></a>
+</article>
+</div>
+</section>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">02 &middot; RANK 04&ndash;05</div>
+<h2 class="tr-section-title" data-ke-size="size26">4~5위 &amp; 키워드별 TOP 5</h2>
+<p class="tr-section-desc" data-ke-size="size16">4위부터는 한 줄 요약, 키워드별 순위는 접어서 봅니다.</p>
+</div>
+<div class="tr-mini">
+<div class="tr-mini-card">
+<div class="tr-mini-head">
+<div class="tr-mini-rank">04</div>
+<div class="tr-mini-body">
+<b>코멧 시그니처 아기물티슈 엠보싱 캡형 55g 100매 10개</b>
+<span>코멧 &middot; &lsquo;물티슈&rsquo; 1개 키워드 노출(가중 없음) &middot; 11,690원 &middot; 1매당 12원</span>
+</div>
+</div>
+<div class="tr-mini-fig">
+<b>300,590점</b>
+<span>리뷰 300,590</span>
+</div>
+<span class="tr-mini-warn"><b>고려할 점</b> 1위 코멧 오리지널(50g)보다 5g 두꺼운 엠보싱인데 1매당 차이는 1원입니다. 23,900원에서 51% 할인된 표시가라 할인이 끝나면 차이가 커질 수 있습니다. 신규 진입.</span>
+<a class="tr-cta tr-cta-sub" href="https://link.coupang.com/a/jh3mvwjnlQ" target="_blank" rel="nofollow sponsored noopener">100매 10팩 현재가 확인 <i>&rarr;</i></a>
+</div>
+<div class="tr-mini-card">
+<div class="tr-mini-head">
+<div class="tr-mini-rank">05</div>
+<div class="tr-mini-body">
+<b>베베숲 센시티브 엠보싱 물티슈 캡형 80매 10개</b>
+<span>베베숲 &middot; 2개 키워드 노출(+10%) &middot; 17,990원 &middot; 1매당 22원</span>
+</div>
+</div>
+<div class="tr-mini-fig">
+<b>192,308점</b>
+<span>리뷰 174,825</span>
+</div>
+<span class="tr-mini-warn"><b>고려할 점</b> 지난주 3위. 리뷰는 +266건으로 거의 그대로이고, 위 두 제품이 새로 노출되면서 밀렸습니다. 같은 리뷰를 36매 12개(17,900원 &middot; 41원)와 휴대캡 20매 24개(22,800원 &middot; 48원)가 함께 씁니다.</span>
+<a class="tr-cta tr-cta-sub" href="https://link.coupang.com/a/iJQ5WujpZY" target="_blank" rel="nofollow noopener">80매 10팩 현재가 확인 <i>&rarr;</i></a>
+</div>
+</div>
+<details class="tr-details" open="open">
+<summary>
+<span><span class="tr-details-no">A</span>&lsquo;아기물티슈&rsquo; 쿠팡 랭킹 TOP 5</span>
+</summary>
+<div class="tr-details-body">
+<div class="tr-table-scroll">
+<table class="tr-note-table tr-table-compact" data-ke-align="alignLeft">
+<tbody>
+<tr><th>순위</th><th>상품</th><th>리뷰수</th><th>가격</th><th>1매당</th></tr>
+<tr><td>1</td><td class="tr-cell-name"><b>코멧 오리지널 유아용 아기물티슈 캡형 100매 10개</b></td><td class="tr-cell-unit"><b>496,554</b></td><td class="tr-cell-price">10,890원</td><td class="tr-cell-price">11원</td></tr>
+<tr><td>2</td><td class="tr-cell-name"><b>베베앙 오리지널 플러스 유아물티슈 캡형 100매 10개</b></td><td class="tr-cell-unit"><b>365,513</b></td><td class="tr-cell-price">12,900원</td><td class="tr-cell-price">13원</td></tr>
+<tr><td>3</td><td class="tr-cell-name"><b>베베숲 센시티브 엠보싱 물티슈 캡형 80매 10개</b></td><td class="tr-cell-unit"><b>174,825</b></td><td class="tr-cell-price">17,990원</td><td class="tr-cell-price">22원</td></tr>
+<tr><td>4</td><td class="tr-cell-name"><b>베베숲 시그니처 블루 유아물티슈 캡형 70매 10개</b></td><td class="tr-cell-unit"><b>119,379</b></td><td class="tr-cell-price">24,490원</td><td class="tr-cell-price">35원</td></tr>
+<tr><td>5</td><td class="tr-cell-name"><b>베베숲 오리진 유아물티슈 캡형 100매 10개</b></td><td class="tr-cell-unit"><b>107,635</b></td><td class="tr-cell-price">13,400원</td><td class="tr-cell-price">13원</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tr-note">
+<ul class="tr-bullets" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>상위 5개는 8회차와 같은 코멧&middot;베베앙&middot;베베숲 3종입니다. 탐사 클래식&middot;코멧 시그니처는 이 화면에는 나오지 않았습니다.</li>
+<li>검색 상단 1&middot;2번째는 센시티브&middot;시그니처 블루 광고 카드, 3번째 베베앙, 4번째 코멧, 5번째 브라운 프리미엄 옐로우(리뷰 66,022)입니다. 쿠팡 노출 순서와 리뷰 기준 순위는 다릅니다.</li>
+<li>36개 중 광고 10개(27.8%) &mdash; 센시티브&middot;시그니처 블루&middot;베베숲 오리지널&middot;프랑프랑 3종&middot;아이수&middot;시치미 그린&middot;앙블랑 인디핑크&middot;소중한습관 휴대용이 광고 카드였습니다.</li>
+</ul>
+</div>
+</div>
+</details>
+<details class="tr-details" open="open">
+<summary>
+<span><span class="tr-details-no">B</span>&lsquo;물티슈&rsquo; 쿠팡 랭킹 TOP 5</span>
+</summary>
+<div class="tr-details-body">
+<div class="tr-table-scroll">
+<table class="tr-note-table tr-table-compact" data-ke-align="alignLeft">
+<tbody>
+<tr><th>순위</th><th>상품</th><th>리뷰수</th><th>가격</th><th>1매당</th></tr>
+<tr><td>1</td><td class="tr-cell-name"><b>코멧 오리지널 유아용 아기물티슈 캡형 100매 10개</b></td><td class="tr-cell-unit"><b>496,554</b></td><td class="tr-cell-price">10,890원</td><td class="tr-cell-price">11원</td></tr>
+<tr><td>2</td><td class="tr-cell-name"><b>베베앙 오리지널 플러스 유아물티슈 캡형 100매 10개</b></td><td class="tr-cell-unit"><b>365,513</b></td><td class="tr-cell-price">12,900원</td><td class="tr-cell-price">13원</td></tr>
+<tr><td>3</td><td class="tr-cell-name"><b>탐사 클래식 물티슈 캡형 100매 10개</b></td><td class="tr-cell-unit"><b>334,695</b></td><td class="tr-cell-price">7,890원</td><td class="tr-cell-price">8원</td></tr>
+<tr><td>4</td><td class="tr-cell-name"><b>코멧 시그니처 아기물티슈 엠보싱 캡형 55g 100매 10개</b></td><td class="tr-cell-unit"><b>300,590</b></td><td class="tr-cell-price">11,690원</td><td class="tr-cell-price">12원</td></tr>
+<tr><td>5</td><td class="tr-cell-name"><b>베베숲 센시티브 엠보싱 물티슈 캡형 80매 10개</b></td><td class="tr-cell-unit"><b>174,825</b></td><td class="tr-cell-price">17,990원</td><td class="tr-cell-price">22원</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tr-note">
+<ul class="tr-bullets" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>7&middot;8회차에는 두 키워드 상위 5개가 완전히 겹쳤지만, 이번에는 탐사 클래식(25번째 카드)&middot;코멧 시그니처(34번째 카드)가 &lsquo;물티슈&rsquo; 첫 화면에 새로 들어와 3&middot;4위를 차지했습니다.</li>
+<li>6위부터는 시그니처 블루(119,378)&middot;오리진(107,635)&middot;깨끗한나라 페퍼민트 70매 10개 11,400원(88,593)&middot;Bebeen 120매 10개 11,600원(84,984 &middot; 1매당 10원) 순입니다.</li>
+<li>청소용&middot;비데용&middot;손소독&middot;클렌징&middot;행주 티슈와 반려동물용은 방법론상 집계에서 제외했습니다 &mdash; 이번 회차 제외 카드는 2건(청소용 1 &middot; 클린비데 1)입니다.</li>
+</ul>
+</div>
+</div>
+</details>
+</section>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">03 &middot; VALUE PICKS</div>
+<h2 class="tr-section-title" data-ke-size="size26">이번 회차 가성비 3선</h2>
+<p class="tr-section-desc" data-ke-size="size16">리뷰 2만 건 이상 &middot; 1매당 단가 낮은 순 &mdash; 대용량으로 오래 쓰는 픽</p>
+</div>
+<div class="tr-table-scroll">
+<table class="tr-note-table tr-table-compact" data-ke-align="alignLeft">
+<tbody>
+<tr><th>순위</th><th>상품</th><th>리뷰</th><th>가격</th><th>1매당</th></tr>
+<tr><td>1</td><td class="tr-cell-name"><b>블루나 본 퓨어 저자극 물티슈 캡형 40g &middot; 100매 10개</b></td><td class="tr-cell-unit"><b>28,635</b></td><td class="tr-cell-price">6,980원</td><td class="tr-cell-price">7원</td></tr>
+<tr><td>2</td><td class="tr-cell-name"><b>탐사 클래식 물티슈 캡형 100매 10개</b></td><td class="tr-cell-unit"><b>334,695</b></td><td class="tr-cell-price">7,890원</td><td class="tr-cell-price">8원</td></tr>
+<tr><td>3</td><td class="tr-cell-name"><b>탐사 클린 도톰한 물티슈 캡형 100매 10개</b></td><td class="tr-cell-unit"><b>30,418</b></td><td class="tr-cell-price">8,490원</td><td class="tr-cell-price">8원</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tr-note">
+<ul class="tr-bullets" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>2&middot;3위는 같은 8원대지만 정확히는 탐사 클래식 7.89원, 탐사 클린 8.49원입니다. 탐사 클래식이 새로 노출되면서 지난주 3위 <b>리벤스 블랙라벨(10,980원 &middot; 1매당 16원)</b>은 3선 밖으로 밀렸습니다.</li>
+<li>1매당 최저는 블루나 본 퓨어 7원(6.98원)으로 가격 6,980원은 지난주와 같습니다. 40g 얇은 평직이라 도톰한 엠보싱(65~80g)을 쓰던 집에는 얇게 느껴질 수 있습니다.</li>
+<li>4~5번째 후보는 Bebeen 120매 10개(11,600원 &middot; 1매당 10원 &middot; 리뷰 84,984)와 리벤스 퓨어워터 100매 10개(9,870원 &middot; 1매당 10원 &middot; 리뷰 44,746)입니다.</li>
+</ul>
+</div>
+<div style="margin-top: 12px; display: grid; gap: 8px;">
+<a class="tr-cta tr-cta-sub" href="https://link.coupang.com/a/jh3m0psXW8" target="_blank" rel="nofollow sponsored noopener">1매당 7원 &middot; 블루나 본 퓨어 100매 10팩 확인하기 <i>&rarr;</i></a>
+<a class="tr-cta tr-cta-sub" href="https://link.coupang.com/a/jh3msWi0zI" target="_blank" rel="nofollow sponsored noopener">1매당 8원 &middot; 탐사 클래식 100매 10팩 확인하기 <i>&rarr;</i></a>
+<a class="tr-cta tr-cta-sub" href="https://link.coupang.com/a/jh3m4A81Tg" target="_blank" rel="nofollow sponsored noopener">1매당 8원 &middot; 탐사 클린 100매 10팩 확인하기 <i>&rarr;</i></a>
+</div>
+</section>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">04 &middot; BUYING GUIDE</div>
+<h2 class="tr-section-title" data-ke-size="size26">아기물티슈 고르는 4가지</h2>
+</div>
+<div class="tr-note" style="margin-top: 0;">
+<ul class="tr-bullets" style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>두께(평량)</b> &mdash; 40~50g대는 얇고 저렴, 65~85g대는 도톰해 배변 처리&middot;신생아 피부에 선호됩니다. 이번 1위 코멧 오리지널은 50g, 4위 코멧 시그니처는 55g, 5위 센시티브는 65g, 시그니처 블루는 75g입니다. 3위 탐사 클래식은 상품명에 평량 표기가 없습니다.</li>
+<li><b>평직 vs 엠보싱</b> &mdash; 평직은 매끄럽고, 엠보싱은 요철로 오염 제거력이 좋다는 평가. 가성비 1위 블루나 본 퓨어(40g)는 평직, 4위 코멧 시그니처와 5위 센시티브는 엠보싱입니다.</li>
+<li><b>1매당 단가로 비교</b> &mdash; 100매 10개 10,890원(11원)과 80매 10개 17,990원(22원)은 총액이 1.7배 차이지만 매당은 2.1배 차이입니다. 팩 수&middot;매수가 다르면 총액 비교가 어긋납니다.</li>
+<li><b>리뷰가 공유되는 구성</b> &mdash; 센시티브(80매 10개&middot;36매 12개&middot;휴대캡 20매 24개)는 리뷰 174,825건을 함께 씁니다. 1매당 22원&middot;41원&middot;48원으로 차이가 크니, 같은 리뷰라면 1매당이 가장 낮은 구성을 고르면 됩니다.</li>
+</ul>
+</div>
+</section>
+<details class="tr-details" open="open">
+<summary>
+<span><span class="tr-details-no">00</span>랭킹 선정 기준 &amp; 키워드 현황</span>
+</summary>
+<div class="tr-details-body">
+<div class="tr-method-sub">키워드별 수집 현황 (2026.12.07)</div>
+<div class="tr-table-scroll" style="margin-top: 6px;">
+<table class="tr-note-table tr-table-compact" data-ke-align="alignLeft">
+<tbody>
+<tr><th>키워드</th><th>수집 카드</th><th>광고</th></tr>
+<tr><td><b>물티슈</b></td><td>36개</td><td>10개</td></tr>
+<tr><td><b>아기물티슈</b></td><td>36개</td><td>10개</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tr-method-item" style="margin-top: 10px;"><b>수집 범위</b>쿠팡 &lsquo;물티슈&rsquo;&middot;&lsquo;아기물티슈&rsquo; 검색 1페이지(각 36개 카드, 쿠팡 랭킹순)를 광고 포함 그대로 수집. 청소용&middot;비데용&middot;손소독&middot;클렌징&middot;행주 티슈와 반려동물용, &lsquo;최근 다른 고객이 많이 구매한 상품&rsquo;&middot;&lsquo;같이 보면 좋은 상품&rsquo; 묶음 카드는 제외했습니다.</div>
+<div class="tr-method-item"><b>가중 점수</b>리뷰수 &times; 노출 가중치. 2개 키워드 모두에 비광고 카드로 노출되면 &times;1.10, 1개 키워드에만 노출되면 가중 없이(&times;1.00) 리뷰수 그대로 계산합니다. 광고 카드 노출은 가중치에서 제외합니다.</div>
+<div class="tr-method-item"><b>동일 제품 처리</b>매수&middot;팩 수만 다르고 쿠팡에서 리뷰를 공유하는 구성은 같은 리뷰로 표기하고 중복 합산하지 않았습니다. 이번 회차 72개 카드에서 제외분 2개를 뺀 70개 유효 카드, 44개 상품(광고로만 노출된 12개 포함)을 같은 산식으로 계산했습니다.</div>
+<div class="tr-method-item"><b>광고 표기</b>광고 노출 상품도 표본에는 포함하되 [광고]로 표기하고 가중치를 주지 않습니다. 이번 회차 72개 카드 중 광고 20개(27.8%). TOP 5 중 광고로만 노출된 상품은 없습니다.</div>
+<div class="tr-method-item" style="border-bottom: 0;"><b>조사 기준</b>2026.12.07 22:50 &middot; 쿠팡 단독 (12월 둘째 주 &middot; 9회차)</div>
+</div>
+</details>
+<details class="tr-details" open="open">
+<summary>
+<span>업데이트 로그</span>
+</summary>
+<div class="tr-details-body">
+<div class="tr-log-row"><b>2026.12.07</b><span>[9회차] 쿠팡 2개 키워드 72개 카드(광고 20개) 재조사. 1위 코멧 오리지널 100매 10개 리뷰 496,554(가중 546,209) &middot; 2위 베베앙 오리지널 플러스 365,513(402,064) &middot; 3위 탐사 클래식 334,695(&lsquo;물티슈&rsquo;만 노출, 가중 없음 &middot; 신규 진입). 4위 코멧 시그니처 300,590 신규, 지난주 3위 센시티브는 5위(192,308). 센시티브 23,490 &rarr; 17,990원(와우할인), 시그니처 블루 23,990 &rarr; 24,490원, 코멧&middot;베베앙&middot;오리진 가격 유지. 가성비 3선은 블루나 본 퓨어 7원 &middot; 탐사 클래식 8원 &middot; 탐사 클린 8원(리벤스 블랙라벨 제외). 가중 점수 설명을 실제 적용값(&times;1.10)에 맞게 정리.</span></div>
+<div class="tr-log-row"><b>2026.12.01</b><span>[8회차] 쿠팡 2개 키워드 72개 카드(광고 20개) 재조사. 1위 코멧 오리지널 100매 10개 리뷰 494,623(가중 544,085) &middot; 2위 베베앙 오리지널 플러스 364,479(400,927) &middot; 3위 베베숲 센시티브 174,559(192,015). TOP 3 순서 유지. 코멧 10,890원 유지, 베베앙 12,510 &rarr; 12,900원, 센시티브 23,250 &rarr; 23,490원, 4위 시그니처 블루 24,240 &rarr; 23,990원, 5위 오리진 10,900 &rarr; 13,400원(+22.9%). 가성비 3선은 블루나 본 퓨어 7원 &middot; 탐사 클린 8원 &middot; 리벤스 블랙라벨 16원, 지난주 1위 땡큐 20팩은 36개 카드에서 이탈.</span></div>
+<div class="tr-log-row"><b>2026.11.24</b><span>[7회차] 쿠팡 2개 키워드 72개 카드(광고 20개) 재조사. 1위 코멧 오리지널 100매 10개 리뷰 492,637(가중 541,901) &middot; 2위 베베앙 오리지널 플러스 363,445(399,790) &middot; 3위 베베숲 센시티브 174,295(191,725). TOP 3 순서 유지. 베베앙 12,900 &rarr; 12,510원, 센시티브 23,490 &rarr; 23,250원, 코멧 10,890원 유지. 가성비 3선에 탐사 클린 100매 10개(1매당 8원) 신규 진입. v3.2 전환 구조(3초 추천&middot;고려할 점&middot;레드 CTA&middot;접힘)를 이 글에 처음 적용.</span></div>
+<div class="tr-log-row"><b>2026.11.17</b><span>[6회차] 72개 카드에서 37개 상품. 1위 코멧 오리지널 490,223(539,245) &middot; 2위 베베앙 오리지널 플러스 362,349(398,584) &middot; 3위 베베숲 센시티브 174,037(191,441). 매주 화요일 주간 갱신으로 전환.</span></div>
+<div class="tr-log-row"><b>2026.10.26</b><span>[5회차] 쿠팡 단일 채널 조사로 정리. 1위 코멧 오리지널 484,119 &middot; 2위 베베앙 359,426 &middot; 3위 센시티브 173,213.</span></div>
+<div class="tr-log-row"><b>2026.08.25</b><span>[4회차] 1위 베베앙 오리지널 플러스(광고) &middot; 2위 센시티브 &middot; 3위 시그니처 블루.</span></div>
+<div class="tr-log-row"><b>2026.08.18</b><span>[3회차] 광고 포함 수집으로 기준 전환. 1위 코멧 오리지널(464,864).</span></div>
+<div class="tr-log-row"><b>2026.08.11</b><span>[1회차] 비광고만 &middot; 1위 베베숲 시그니처 블루(111,964) &middot; 2위 오리진 &middot; 3위 미엘 클래식.</span></div>
+</div>
+</details>
+<section class="tr-section">
+<div class="tr-section-head">
+<div class="tr-section-no">05 &middot; TREND</div>
+<h2 class="tr-section-title" data-ke-size="size26">최근 순위 변동</h2>
+<p class="tr-section-desc" data-ke-size="size16">8/11~12/07 누적 &middot; 괄호는 조사일 리뷰수</p>
+</div>
+<div class="tr-table-scroll">
+<table class="tr-note-table tr-table-compact" data-ke-align="alignLeft">
+<tbody>
+<tr><th>조사일</th><th>1위</th><th>2위</th><th>3위</th></tr>
+<tr><td>8/11 (1회차)</td><td>베베숲 시그니처 블루 (111,964)</td><td>베베숲 오리진 (87,170)</td><td>미엘 클래식 (82,000)</td></tr>
+<tr><td>8/18 (3회차)</td><td>코멧 오리지널 (464,864)</td><td>탐사 클래식 (320,141)</td><td>코멧 시그니처 엠보싱 (289,523)</td></tr>
+<tr><td>8/25 (4회차)</td><td>베베앙 오리지널 플러스 (351,217)</td><td>베베숲 센시티브 (171,495)</td><td>베베숲 시그니처 블루 (112,719)</td></tr>
+<tr><td>10/26 (5회차)</td><td>코멧 오리지널 (484,119)</td><td>베베앙 오리지널 플러스 (359,426)</td><td>베베숲 센시티브 (173,213)</td></tr>
+<tr><td>11/17 (6회차)</td><td>코멧 오리지널 (490,223)</td><td>베베앙 오리지널 플러스 (362,349)</td><td>베베숲 센시티브 (174,037)</td></tr>
+<tr><td>11/24 (7회차)</td><td>코멧 오리지널 (492,637)</td><td>베베앙 오리지널 플러스 (363,445)</td><td>베베숲 센시티브 (174,295)</td></tr>
+<tr><td>12/1 (8회차)</td><td>코멧 오리지널 (494,623)</td><td>베베앙 오리지널 플러스 (364,479)</td><td>베베숲 센시티브 (174,559)</td></tr>
+<tr><td>12/7 (9회차)</td><td>코멧 오리지널 (496,554)</td><td>베베앙 오리지널 플러스 (365,513)</td><td>탐사 클래식 (334,695)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="tr-note">
+<ul class="tr-bullets" style="list-style-type: disc;" data-ke-list-type="disc">
+<li>키워드와 조사 조건은 5회차 이후 같습니다. 회차 간 숫자는 같은 방식으로 뽑은 리뷰수라 직접 비교할 수 있습니다.</li>
+<li>코멧 오리지널은 5~9회차 5회 연속 1위입니다. 리뷰는 484,119 &rarr; 490,223 &rarr; 492,637 &rarr; 494,623 &rarr; 496,554로 최근 3주는 주 2천 건 안팎씩 늘었습니다.</li>
+<li>이번 3위 교체는 리뷰가 아니라 노출 변화 때문입니다. 탐사 클래식&middot;코멧 시그니처는 3회차(8/18) 2&middot;3위였다가 5~8회차 조사 화면에는 없었고, 이번에 &lsquo;물티슈&rsquo; 첫 화면에 다시 잡혔습니다. 다음 회차에도 남는지 지켜볼 대목입니다.</li>
+<li>가격은 센시티브 &minus;5,500원(와우할인), 시그니처 블루 +500원, 코멧&middot;베베앙&middot;오리진은 그대로입니다.</li>
+</ul>
+</div>
+</section>
+<details class="tr-details" open="open">
+<summary>
+<span><span class="tr-details-no">06</span>자주 묻는 질문</span>
+</summary>
+<div class="tr-details-body">
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 지난주 3위 센시티브는 왜 5위로 내려갔나요?</p>
+<p class="tr-faq-a" data-ke-size="size16">센시티브 자체는 리뷰 174,825건(+266)에 두 키워드 비광고 노출로 &times;1.10을 받아 192,308점입니다. 이번 주 &lsquo;물티슈&rsquo; 첫 화면에 탐사 클래식(리뷰 334,695)과 코멧 시그니처(300,590)가 새로 들어왔고, 두 제품은 한 키워드뿐이라 가중이 없어도 리뷰 총량이 더 많아 3&middot;4위가 됐습니다. 제품이 나빠졌다는 뜻은 아닙니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 1매당 가장 싼 물티슈는 뭔가요?</p>
+<p class="tr-faq-a" data-ke-size="size16">리뷰 2만 건 이상 기준 최저는 블루나 본 퓨어 100매 10개(6,980원 &middot; 1매당 7원)입니다. 리뷰 조건을 빼면 맘스럽 아토 클래식 100매 10개가 5,990원(1매당 6원)으로 더 싸지만 후기가 10,528건으로 적습니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 도톰한 아기물티슈나 휴대용은 뭘 보면 되나요?</p>
+<p class="tr-faq-a" data-ke-size="size16">65g 이상&middot;리뷰 2만 건 이상 중 1매당 최저는 리벤스 시그니처 블랙라벨 70g 70매 10개(10,980원 &middot; 16원)와 블루나 본 프리미엄 고평량 75g 70매 10개(11,510원 &middot; 16원)입니다. 휴대용은 리뷰가 큰 캡형 본품과 리뷰를 공유하는 구성이 많습니다 &mdash; 센시티브 휴대캡 20매 24개 22,800원(48원), 시그니처 블루 휴대캡 20매 12개 12,900원(54원)으로 본품보다 매당 2배 이상 비쌉니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 가격이 갑자기 내려간 상품이 있는데 왜인가요?</p>
+<p class="tr-faq-a" data-ke-size="size16">와우할인&middot;쿠폰 적용가가 화면에 표시되기 때문입니다. 센시티브 80매 10개는 이번 회차 23,490원에서 23% 할인된 17,990원으로 찍혔고, 조사 시점 카드에 할인 남은 시간이 표시돼 있었습니다. 베베앙 오리지널 플러스 12,900원도 24,900원의 48% 할인가입니다. 구매 전 버튼에서 현재가와 할인 종료 여부를 확인하세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16">Q. 일부 버튼이 왜 검색 결과로 연결되나요?</p>
+<p class="tr-faq-a" data-ke-size="size16">2위 베베앙 오리지널 플러스와 5위 베베숲 센시티브는 쿠팡 파트너스 상품 링크 생성이 제한된 상품입니다. 같은 상품명&middot;매수로 검색되는 쿠팡 결과로 연결되며, 랭킹 산정에는 영향이 없습니다.</p>
+</div>
+</div>
+</details>
+<div class="tr-note">
+<div class="tr-note-title">관련 랭킹</div>
+<div class="tr-link-row">
+<a class="tr-link-chip" href="https://true-rank.tistory.com/12">아기기저귀 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/9">아기세제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/19">섬유유연제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/17">젖병세정제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/21">분유포트 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/22">하기스 5단계 비교</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/10">TRUE GUIDE &mdash; 소듐벤조에이트 팩트체크</a>
+</div>
+</div>
+<p class="tr-note" data-ke-size="size16">▶ 물티슈를 몇 팩부터 준비할지는 <a href="https://true-rank.tistory.com/16"><b>신생아 준비물 총정리</b></a>에서, 출산 전 물티슈&middot;기저귀 샘플 받는 방법은 <a href="https://true-rank.tistory.com/14"><b>임신박스 신청 가이드</b></a>에서 정리했습니다.</p>
+<p class="tr-note" data-ke-size="size16">▶ 다음 갱신: 2026-12-15(화).</p>
+<section class="tr-disclosure">
+<div class="tr-disclosure-title">DATA &amp; AFFILIATE DISCLOSURE</div>
+<p data-ke-size="size16">본 콘텐츠는 2026년 12월 7일 조사 시점의 쿠팡 검색결과 화면(키워드: 물티슈&middot;아기물티슈)에서 노출된 상품 카드 72개의 상품명&middot;가격&middot;리뷰수&middot;광고 표기를 기준으로 작성했습니다. 네이버 검색결과는 조사 범위에서 제외됐으므로 네이버 순위와 직접 비교할 수 없습니다.</p>
+<p data-ke-size="size16">가중 점수는 리뷰수 &times; 노출 가중치(2개 키워드 모두 비광고 노출 시 &times;1.10, 1개 키워드만이면 &times;1.00)로 계산했습니다. 매수&middot;팩 수만 다르고 리뷰를 공유하는 동일 제품은 하나로 통합했으며, 공유 리뷰는 중복 합산하지 않았습니다.</p>
+<p data-ke-size="size16">검색 결과, 판매 가격, 리뷰수 및 평점은 조사 이후 변경될 수 있습니다. 1&middot;3&middot;4위와 가성비 상품은 쿠팡 파트너스 제휴 단축 링크로, 파트너스 링크 생성이 제한된 상품(베베앙 오리지널 플러스, 베베숲 센시티브)은 같은 상품명으로 검색되는 쿠팡 결과로 연결됩니다. 랭킹 산정에는 영향이 없습니다.<br /><br />이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</section>
+</div>
