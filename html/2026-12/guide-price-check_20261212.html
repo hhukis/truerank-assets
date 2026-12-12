@@ -1,0 +1,489 @@
+<div id="truerank-ranking">
+<style>
+#truerank-ranking{
+  --tr-green:#2F6E63;
+  --tr-green-dark:#1F4A42;
+  --tr-cream:#F8F5EE;
+  --tr-cream2:#F3EFE6;
+  --tr-line:#E3DCCF;
+  --tr-text:#242322;
+  --tr-sub:#77736D;
+  --tr-white:#FFFFFF;
+  --tr-warn:#8A5A00;
+  --tr-warn-bg:#FDF1D6;
+  --tr-warn-line:#EBD9A6;
+  width:100%; max-width:1120px; margin:0 auto; padding:0 24px 80px;
+  box-sizing:border-box; color:var(--tr-text);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  word-break:keep-all; line-height:1.6;
+}
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:40px; padding:58px 54px 42px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:24px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:42px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:13px; line-height:1.5; font-weight:800; letter-spacing:.12em; }
+.tr-updated{ color:var(--tr-green); font-size:12px; line-height:1.5; text-align:right; font-weight:800; letter-spacing:.1em; }
+.tr-intro h1{ max-width:650px; margin:0 0 22px; color:var(--tr-green); font-size:54px; line-height:1.08; letter-spacing:-.045em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 0 14px !important; color:var(--tr-text); font-size:21px; line-height:1.5; font-weight:800; letter-spacing:-.025em; }
+.tr-intro-desc{ max-width:790px; margin:0 !important; color:var(--tr-sub); font-size:16px; line-height:1.8; font-weight:400; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:38px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:21px 10px 19px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat strong, .tr-stat b{ display:block; color:var(--tr-green); font-size:26px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11px; font-weight:700; letter-spacing:.08em; }
+.tr-section{ padding-top:72px; }
+.tr-section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:26px; }
+.tr-section-no{ margin-bottom:10px; color:var(--tr-green); font-size:12px; font-weight:800; letter-spacing:.15em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:34px; line-height:1.2; letter-spacing:-.04em; font-weight:850; }
+.tr-section-desc{ max-width:620px; margin:8px 0 0 !important; color:var(--tr-sub); font-size:15px; line-height:1.7; }
+
+/* 결론 콜아웃 */
+.tr-callout{ padding:32px 34px; background:var(--tr-green); border-radius:20px; color:#fff; }
+.tr-callout-title{ margin-bottom:16px; font-size:12px; font-weight:900; letter-spacing:.12em; color:rgba(255,255,255,.75); }
+.tr-callout ul{ margin:0; padding-left:0; list-style:none; }
+.tr-callout li{ position:relative; margin-bottom:12px; padding-left:20px; font-size:15px; line-height:1.7; }
+.tr-callout li:last-child{ margin-bottom:0; }
+.tr-callout li::before{ content:"·"; position:absolute; left:0; color:rgba(255,255,255,.6); font-weight:900; }
+.tr-callout li strong{ font-weight:800; }
+.tr-callout-tip{ margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.2); font-size:13px; line-height:1.7; color:rgba(255,255,255,.85); }
+
+/* 비교표 */
+.tr-compare-wrap{ overflow-x:auto; border:1px solid var(--tr-line); border-radius:16px; background:#fff; -webkit-overflow-scrolling:touch; }
+.tr-compare-table{ width:100%; min-width:820px; border-collapse:collapse; font-size:13px; }
+.tr-compare-table th{ position:sticky; top:0; padding:14px 14px; color:#fff; background:var(--tr-green); font-size:11.5px; font-weight:800; letter-spacing:.03em; text-align:left; white-space:nowrap; }
+.tr-compare-table td{ padding:14px 14px; border-bottom:1px solid var(--tr-line); color:var(--tr-text); vertical-align:top; }
+.tr-compare-table tr:last-child td{ border-bottom:0; }
+.tr-compare-table tr:nth-child(even){ background:var(--tr-cream); }
+.tr-compare-table td.tr-box-name{ font-weight:800; color:var(--tr-green-dark); white-space:nowrap; }
+.tr-compare-table td.tr-fee-free{ color:var(--tr-green); font-weight:700; }
+.tr-compare-note{ margin-top:14px; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+
+/* 당첨방식 뱃지 */
+.tr-badge{ display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+.tr-badge-100{ color:var(--tr-green-dark); background:#EAF1EE; }
+.tr-badge-draw{ color:var(--tr-warn); background:var(--tr-warn-bg); }
+.tr-badge-fcfs{ color:#8A3B2E; background:#FBE7E2; }
+
+/* 당첨방식 그룹 */
+.tr-method-group{ margin-bottom:44px; }
+.tr-method-group:last-child{ margin-bottom:0; }
+.tr-method-group-head{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.tr-method-group-title{ font-size:18px; font-weight:850; color:var(--tr-text); letter-spacing:-.02em; }
+.tr-method-group-desc{ margin:4px 0 0; color:var(--tr-sub); font-size:13px; line-height:1.7; }
+.tr-guide-list{ overflow:hidden; background:#fff; border:1px solid var(--tr-line); border-radius:15px; }
+.tr-guide-row{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(90px,.7fr) minmax(120px,.85fr) minmax(90px,.6fr) 132px; align-items:center; min-height:88px; border-bottom:1px solid var(--tr-line); gap:8px; }
+.tr-guide-row:last-child{ border-bottom:0; }
+.tr-guide-name{ padding:16px 12px 16px 22px; }
+.tr-guide-name strong{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-name span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11.5px; line-height:1.5; font-weight:500; }
+.tr-guide-data{ padding:16px 8px; }
+.tr-guide-data span{ display:block; margin-bottom:3px; color:var(--tr-sub); font-size:9px; font-weight:700; letter-spacing:.06em; }
+.tr-guide-data strong{ display:block; color:var(--tr-text); font-size:13px; font-weight:700; line-height:1.4; }
+.tr-guide-action{ padding:16px 20px 16px 8px; }
+.tr-guide-cta{ display:flex; align-items:center; justify-content:center; width:100%; padding:11px 10px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:8px; text-decoration:none !important; font-size:11.5px; font-weight:800; transition:opacity .2s ease; }
+.tr-guide-cta:hover{ opacity:.75; }
+
+/* 꿀팁 노트 */
+.tr-note{ margin-top:0; padding:26px 30px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-note-title{ margin-bottom:10px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.1em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-note ol, .tr-note ul{ margin:0; padding-left:18px; }
+.tr-note li{ margin-bottom:10px; color:var(--tr-text); font-size:13.5px; line-height:1.8; }
+.tr-note li:last-child{ margin-bottom:0; }
+.tr-note li strong{ color:var(--tr-green-dark); font-weight:800; }
+
+/* FAQ */
+.tr-faq{ border-top:1px solid var(--tr-line); }
+.tr-faq-item{ padding:22px 4px; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ display:flex; gap:10px; margin-bottom:10px; color:var(--tr-green-dark); font-size:15px; font-weight:800; line-height:1.5; }
+.tr-faq-q span{ flex:none; color:var(--tr-green); font-weight:900; }
+.tr-faq-a{ display:flex; gap:10px; color:var(--tr-sub); font-size:14px; line-height:1.8; }
+.tr-faq-a span{ flex:none; color:var(--tr-sub); font-weight:900; }
+
+/* 경고 박스 */
+.tr-warning{ padding:30px 32px; background:var(--tr-warn-bg); border:1px solid var(--tr-warn-line); border-radius:18px; }
+.tr-warning-title{ display:flex; align-items:center; gap:8px; margin-bottom:14px; color:var(--tr-warn); font-size:15px; font-weight:850; }
+.tr-warning p{ margin:0 0 12px !important; color:#6B5233; font-size:13.5px; line-height:1.85; }
+.tr-warning p:last-child{ margin-bottom:0 !important; }
+.tr-warning-law{ margin-top:16px; padding:18px 20px; background:#fff; border:1px solid var(--tr-warn-line); border-radius:12px; }
+.tr-warning-law p{ color:var(--tr-sub); font-size:12.5px; margin-bottom:8px !important; }
+.tr-warning-steps{ margin-top:16px; padding-left:20px; }
+.tr-warning-steps li{ margin-bottom:8px; color:#6B5233; font-size:13.5px; line-height:1.8; }
+
+/* 관련 랭킹 (내부링크) */
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.tr-link-chip{ padding:9px 16px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:30px; font-size:12.5px; font-weight:700; text-decoration:none !important; }
+
+/* 해시태그 */
+.tr-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.tr-tag{ padding:7px 14px; color:var(--tr-green-dark); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:700; }
+
+.tr-disclosure{ margin-top:70px; padding-top:26px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:12px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.12em; }
+.tr-disclosure p{ margin:0 0 8px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+
+@media(max-width:760px){
+  #truerank-ranking{ padding:0 18px 60px; }
+  .tr-intro{ margin-top:28px; padding:32px 26px 28px; border-radius:18px; }
+  .tr-intro-meta{ margin-bottom:34px; }
+  .tr-eyebrow, .tr-updated{ font-size:10px; }
+  .tr-intro h1{ max-width:100%; margin-bottom:20px; font-size:34px; line-height:1.16; letter-spacing:-.04em; }
+  .tr-intro-subtitle{ margin-bottom:12px !important; font-size:17px; line-height:1.55; }
+  .tr-intro-desc{ font-size:14px; line-height:1.8; }
+  .tr-stats{ margin-top:30px; }
+  .tr-stat{ padding:17px 4px; }
+  .tr-stat strong, .tr-stat b{ font-size:19px; }
+  .tr-stat span{ font-size:9px; }
+  .tr-section{ padding-top:52px; }
+  .tr-section-head{ display:block; margin-bottom:18px; }
+  .tr-section-title{ font-size:26px; }
+  .tr-section-desc{ font-size:13px; }
+  .tr-callout{ padding:26px 22px; border-radius:16px; }
+  .tr-callout li{ font-size:14px; }
+  .tr-guide-row{ grid-template-columns:1fr; padding:18px 16px; gap:10px; }
+  .tr-guide-name{ padding:0; }
+  .tr-guide-data{ padding:0; display:inline-block; width:47%; vertical-align:top; }
+  .tr-guide-action{ padding:6px 0 0; }
+  .tr-warning{ padding:24px 22px; border-radius:14px; }
+  .tr-faq-q, .tr-faq-a{ font-size:13.5px; }
+}
+
+/* v2 · 2026.11.27 가독성 보정 */
+.tr-callout ul, .tr-callout li{ list-style:none !important; }
+.tr-callout ul{ padding-left:0 !important; margin-left:0 !important; }
+.tr-guide-name b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-data b{ display:block; color:var(--tr-text); font-size:13.5px; font-weight:700; line-height:1.45; }
+.tr-guide-cta{ white-space:nowrap; }
+.tr-guide-row{ grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.7fr) 104px; }
+.tr-guide-action{ padding:16px 18px 16px 4px; }
+.tr-compare-table{ min-width:0; font-size:12.5px; }
+.tr-compare-table th{ padding:12px 10px; }
+.tr-compare-table td{ padding:12px 10px; line-height:1.55; }
+.tr-compare-table td.tr-box-name{ white-space:normal; min-width:118px; }
+.tr-compare-table td.tr-box-name a{ display:block; }
+.tr-verify{ display:inline-block; margin-top:5px; padding:2px 8px; border-radius:20px; font-size:10.5px; line-height:1.6; font-weight:800; letter-spacing:0; white-space:nowrap; vertical-align:middle; }
+.tr-verify-ok{ color:var(--tr-green-dark); background:#EAF1EE; border:1px solid #CFE0D9; }
+.tr-verify-na{ color:#7A746C; background:#F1EEE8; border:1px dashed #CFC7B8; }
+.tr-guide-name span.tr-verify{ display:inline-block; width:auto; margin:6px 0 2px; font-size:10.5px; font-weight:800; }
+.tr-verify-legend{ margin:0 0 14px; padding:14px 16px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:12px; color:var(--tr-sub); font-size:12.5px; line-height:2; }
+.tr-verify-legend .tr-verify{ margin:0 6px 0 0; }
+@media(max-width:760px){
+  .tr-intro-meta{ flex-direction:column; gap:6px; margin-bottom:26px; }
+  .tr-updated{ text-align:left; }
+  .tr-updated br{ display:none; }
+  .tr-guide-row{ grid-template-columns:1fr 1fr; padding:16px; gap:10px 12px; min-height:0; }
+  .tr-guide-name{ grid-column:1 / -1; }
+  .tr-guide-data{ display:block; width:auto; }
+  .tr-guide-action{ grid-column:1 / -1; padding:2px 0 0; }
+  .tr-guide-cta{ padding:9px 10px; }
+  .tr-compare-wrap{ overflow:visible; border:0; border-radius:0; background:transparent; }
+  .tr-compare-table, .tr-compare-table tbody{ display:block; width:100%; }
+  .tr-compare-table thead{ display:none; }
+  .tr-compare-table tr{ display:block; margin-bottom:10px; padding:14px 16px 12px; background:#fff !important; border:1px solid var(--tr-line); border-radius:14px; }
+  .tr-compare-table td{ display:flex; gap:12px; padding:3px 0; border:0; font-size:13px; }
+  .tr-compare-table td::before{ content:attr(data-label); flex:0 0 58px; color:var(--tr-sub); font-size:11.5px; font-weight:700; }
+  .tr-compare-table td.tr-box-name{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-bottom:6px; padding-bottom:8px; border-bottom:1px solid var(--tr-line); font-size:15px; }
+  .tr-compare-table td.tr-box-name::before{ content:none; }
+  .tr-compare-table td.tr-box-name a{ display:inline; }
+  .tr-compare-table td.tr-box-name .tr-verify{ margin:0; }
+}
+#truerank-ranking .tr-note a, #truerank-ranking .tr-faq-a a, #truerank-ranking .tr-section-desc a{ color:var(--tr-green-dark); font-weight:800; text-decoration:underline; }
+</style>
+<!-- ============ INTRO ============ -->
+<div class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">TRUE GUIDE &middot; 연말 시즌</div>
+<div class="tr-updated">✅ 최종 업데이트 &middot; 2026.12.12<br />(TrueRank 조사 기록 + 공식 자료)</div>
+</div>
+<h1>연말 아기용품 할인,<br />진짜 싼지 확인하는 법</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">&lsquo;정가 대비 몇 %&rsquo;보다 지난주 가격과 100ml당 단가를 먼저 보세요</p>
+<p class="tr-intro-desc" data-ke-size="size16">TrueRank는 매주 쿠팡 검색 화면에서 아기물티슈&middot;기저귀&middot;세제&middot;섬유유연제&middot;로션&middot;워시&middot;젖병세정제 가격을 다시 기록합니다. 12월 3일~10일 조사에서 가격이 움직인 사례를 다시 모아 보니, 대부분에 와우할인&middot;쿠폰할인&middot;카드가 같은 <b>조건</b>이 붙어 있었습니다. &lsquo;아기용품 최저가&rsquo;&middot;&lsquo;쿠팡 와우할인&rsquo;으로 찾으셨다면 같은 내용입니다. 이 글은 순위를 매기는 랭킹 글이 아니라, 할인 표시를 읽는 방법을 정리한 정보성 가이드입니다.</p>
+<div class="tr-stats">
+<div class="tr-stat"><b>9 / 10</b><span>조건 할인이 붙은 변동 사례</span></div>
+<div class="tr-stat"><b>1.46배</b><span>같은 젖병세정제 묶음별 단가 차</span></div>
+<div class="tr-stat"><b>114개</b><span>온라인 단위가격 표시 품목</span></div>
+</div>
+</div>
+<!-- ============ SECTION 01 : 결론 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 01</div>
+<h2 class="tr-section-title" data-ke-size="size26">한눈에 보는 결론</h2>
+<p class="tr-section-desc" data-ke-size="size16">장바구니에 담기 전에 이 다섯 줄만 확인하세요.</p>
+</div>
+</div>
+<div class="tr-callout">
+<div class="tr-callout-title">TL;DR</div>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>&lsquo;정가 대비 48%&rsquo;는 참고만</b> &mdash; 정가가 실제로 그 값에 팔리던 가격인지 화면만으로는 알 수 없습니다. <b>지난주 가격</b>과 비교하는 편이 정확합니다.</li>
+<li><b>조건 라벨부터 보기</b> &mdash; 와우할인&middot;쿠폰할인&middot;카드가는 회원 여부, 결제수단, 남은 기간에 따라 달라집니다. &lsquo;○일 남음&rsquo;이 붙어 있으면 곧 값이 바뀔 수 있습니다.</li>
+<li><b>단가로 비교하기</b> &mdash; 물티슈는 1매당, 세제&middot;로션은 100ml당. 2026년 4월 7일부터 쿠팡&middot;네이버플러스스토어는 생활필수품 114개 품목의 단위가격을 표시해야 합니다.</li>
+<li><b>묶음은 계단식</b> &mdash; 보통 클수록 싸지만, 쿠폰이 붙은 중간 구성이 큰 묶음과 거의 같아지는 주도 있었습니다.</li>
+<li><b>마지막은 결제 화면</b> &mdash; 카드&middot;멤버십 조건이 빠진 최종 금액은 결제 화면에서만 확인됩니다.</li>
+</ul>
+<div class="tr-callout-tip">▶ 이번 기록(12.03~12.10)만으로 &lsquo;연말이라 전반적으로 싸졌다&rsquo;고 말할 근거는 찾지 못했습니다. 오른 제품과 내린 제품이 섞여 있었습니다.</div>
+</div>
+</div>
+<!-- ============ SECTION 02 : 기록 비교표 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 02</div>
+<h2 class="tr-section-title" data-ke-size="size26">TrueRank 기록: 가격이 움직인 10가지 사례</h2>
+<p class="tr-section-desc" data-ke-size="size16">각 랭킹 글의 12월 3일~10일 조사 기록에서 변동 폭이 크거나 조건 표시가 분명한 사례를 골랐습니다. 전체 상품을 대표하는 통계는 아닙니다.</p>
+</div>
+</div>
+<div class="tr-verify-legend"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span> 조사일 쿠팡 판매 화면에 조건 라벨(와우할인&middot;쿠폰&middot;카드가 등)이 표시돼 있던 항목 <br /><span class="tr-verify tr-verify-na">근거 부족</span> 화면에 조건 표시가 없어 가격이 바뀐 이유를 확인하지 못한 항목</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>제품 (카테고리)</th>
+<th>조사일</th>
+<th>표시 가격</th>
+<th>비교 기준</th>
+<th>붙어 있던 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/17">비앤비 액상형 리필 500ml&times;2 (젖병세정제)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.03</td>
+<td data-label="표시 가격">5,640원</td>
+<td data-label="비교 기준">지난 조사 5,350원 (+290원)</td>
+<td data-label="조건">와우가 종료</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/12">하기스 맥스드라이 밴드형 2단계 58매 (기저귀)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.06</td>
+<td data-label="표시 가격">16,360원</td>
+<td data-label="비교 기준">일반가 18,000원 (&minus;1,640원)</td>
+<td data-label="조건">특정 카드 결제가</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/12">하기스 보송보송 팬티형 5단계 92매 (기저귀)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.06</td>
+<td data-label="표시 가격">41,000원</td>
+<td data-label="비교 기준">일반가 41,490원 (&minus;490원)</td>
+<td data-label="조건">특정 카드 결제가</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/11">베베앙 오리지널 플러스 100매&times;10 (물티슈)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.07</td>
+<td data-label="표시 가격">12,900원</td>
+<td data-label="비교 기준">정가 24,900원 (48% 할인 표시)</td>
+<td data-label="조건">와우할인</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/15">그린핑거 베이비 로션 500ml (로션)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.08</td>
+<td data-label="표시 가격">15,410원</td>
+<td data-label="비교 기준">정가 33,500원</td>
+<td data-label="조건">와우할인 &lsquo;5일 남음&rsquo;</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/13">아토팜 탑투토 워시 460ml (워시)</a><span class="tr-verify tr-verify-na">근거 부족</span></td>
+<td data-label="조사일">12.08</td>
+<td data-label="표시 가격">17,800원</td>
+<td data-label="비교 기준">지난 조사 16,420원 (+8.4%)</td>
+<td data-label="조건">표시 없음 (원인 미확인)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/9">네이처러브메레 친환경 세제 1.3L&times;4 (세제)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.09</td>
+<td data-label="표시 가격">15,890원</td>
+<td data-label="비교 기준">지난 조사 14,300원 (+1,590원)</td>
+<td data-label="조건">와우할인 폭 변동</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/19">베비언스 핑크퐁 유연제 리필 2.2L&times;3 (섬유유연제)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.09</td>
+<td data-label="표시 가격">16,460원</td>
+<td data-label="비교 기준">정가 25,500원</td>
+<td data-label="조건">와우할인</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/17">비앤비 거품형 리필 400ml&times;3 (젖병세정제)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.10</td>
+<td data-label="표시 가격">6,000원</td>
+<td data-label="비교 기준">지난 조사 7,050원 (&minus;14.9%)</td>
+<td data-label="조건">쿠폰할인</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/17">네이처러브메레 거품형 리필 500ml&times;3 (젖병세정제)</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사일">12.10</td>
+<td data-label="표시 가격">7,390원</td>
+<td data-label="비교 기준">지난 조사 7,830원 (&minus;5.6%)</td>
+<td data-label="조건">와우할인 &lsquo;3일 남음&rsquo;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 가격은 조사 시점 쿠팡 검색 화면의 표시가이며 지금은 다를 수 있습니다. 최신 순위&middot;가격은 각 제품명을 누르면 연결되는 TrueRank 랭킹 글에서 확인하세요. 특정 제품을 권하거나 낮추려는 표가 아니라, 할인 표시의 유형을 보여 주는 예시입니다.</p>
+<p class="tr-compare-note">※ 10개 중 9개에 조건 라벨이 붙어 있었습니다. 다만 조건이 분명한 사례 위주로 골랐기 때문에, 이 비율을 전체 상품에 그대로 적용할 수는 없습니다(근거 부족).</p>
+</div>
+<!-- ============ SECTION 03 : 라벨 읽는 법 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 03</div>
+<h2 class="tr-section-title" data-ke-size="size26">할인 라벨, 이렇게 읽으세요</h2>
+<p class="tr-section-desc" data-ke-size="size16">같은 제품이라도 누가, 어떻게, 언제 결제하느냐에 따라 값이 달라집니다.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>라벨</th>
+<th>뜻</th>
+<th>확인할 것</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="라벨">정가 (취소선 가격)</td>
+<td data-label="뜻">판매 화면에 적힌 기준 가격</td>
+<td data-label="확인할 것">그 가격에 실제로 팔렸는지는 화면만으로 확인할 수 없습니다. 할인율보다 지난주 가격과 비교하세요.</td>
+<td data-label="근거"><span class="tr-verify tr-verify-na">근거 부족</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="라벨">와우할인</td>
+<td data-label="뜻">쿠팡 와우 회원에게 붙는 할인가</td>
+<td data-label="확인할 것">&lsquo;○일 남음&rsquo; 표시가 있으면 기간이 끝난 뒤 값이 오를 수 있습니다. 회원이 아니면 결제 금액이 다를 수 있습니다.</td>
+<td data-label="근거"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="라벨">쿠폰할인</td>
+<td data-label="뜻">쿠폰이 적용된 가격</td>
+<td data-label="확인할 것">같은 제품도 묶음 구성(2개&middot;3개&middot;6개)마다 쿠폰이 따로 붙었다 빠집니다. 구성별 단가를 다시 계산하세요.</td>
+<td data-label="근거"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="라벨">카드가</td>
+<td data-label="뜻">특정 카드로 결제할 때의 가격</td>
+<td data-label="확인할 것">다른 결제수단이면 일반가가 적용됩니다. 카드가가 붙었다 빠지는 것만으로 &lsquo;가격 변동&rsquo;처럼 보일 수 있습니다.</td>
+<td data-label="근거"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="라벨">단위가격</td>
+<td data-label="뜻">100g&middot;100ml&middot;1개당 가격</td>
+<td data-label="확인할 것">용량이 다른 제품끼리 비교할 때 기준이 됩니다. 아래 SECTION 04에서 계산법을 정리했습니다.</td>
+<td data-label="근거"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 와우할인&middot;쿠폰할인&middot;카드가는 TrueRank가 조사일 판매 화면에 표시된 라벨로 확인한 내용입니다. 정가 표시의 법적 기준(종전 거래가격 표시 등)은 이번에 원문을 확인하지 못해 근거 부족으로 남깁니다.</p>
+</div>
+<!-- ============ SECTION 04 : 단위가격 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 04</div>
+<h2 class="tr-section-title" data-ke-size="size26">단위가격, 이제 화면에 나옵니다</h2>
+<p class="tr-section-desc" data-ke-size="size16">산업통상부의 가격표시제 실시요령 개정으로 대형 온라인쇼핑몰에도 단위가격 표시가 의무가 됐습니다.</p>
+</div>
+</div>
+<div class="tr-note">
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>2026년 4월 7일 시행</b> &mdash; 연간 거래금액 10조원 이상 온라인쇼핑몰이 대상이며, 현재 쿠팡과 네이버플러스스토어가 해당합니다. 처음 6개월은 시범운영&middot;계도기간이었습니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>114개 생활필수품목</b> &mdash; 가공식품 76개, 일용잡화 35개, 신선식품 등입니다. <b>물티슈</b>는 2025년 개정 때 새로 들어간 품목입니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>기저귀&middot;세탁세제&middot;로션 포함 여부</b> &mdash; 이번에 품목 목록 원문을 확인하지 못했습니다. 화면에 단위가격이 없으면 아래처럼 직접 계산하세요. <span class="tr-verify tr-verify-na">근거 부족</span></li>
+<li><b>직접 계산하는 법</b> &mdash; 100ml당 = 가격 &divide; (1개 용량 &times; 개수) &times; 100. 물티슈 1매당 = 가격 &divide; (매수 &times; 팩 수). 예: 100매 10팩 10,890원이면 10,890 &divide; 1,000 = 1매당 약 11원.</li>
+</ol>
+</div>
+<div class="tr-warning" style="margin-top: 22px;">
+<div class="tr-warning-title">💡 묶음 단가는 계단처럼 내려갑니다 (젖병세정제 예시)</div>
+<p data-ke-size="size16">비앤비 젖병세정제 거품형 리필 400ml의 100ml당 단가를 묶음별로 기록했습니다(12.03&middot;12.10 조사).</p>
+<div class="tr-warning-law">
+<p data-ke-size="size16"><b>2개 645원 &rarr; 3개 588원 &rarr; 6개 455원 &rarr; 10개 442원</b> (12.03)</p>
+<p style="margin-bottom: 0 !important;" data-ke-size="size16">가장 작은 묶음과 가장 큰 묶음의 차이는 약 1.46배입니다. 그런데 12.10에는 3개 구성에 쿠폰이 붙어 7,050원 &rarr; 6,000원(100ml당 500원)이 되면서 6개와의 차이가 133원에서 45원으로 줄었습니다.</p>
+</div>
+<p style="margin-top: 16px;" data-ke-size="size16">큰 묶음이 늘 정답은 아닙니다. <b>다 쓰기 전에 사용기한이 지나지 않는지</b>, 보관할 자리가 있는지도 함께 따져 보세요. 기저귀는 아이가 크면 단계가 바뀌므로 대량 구매 전 포장의 체중 표기를 확인하세요.</p>
+</div>
+</div>
+<!-- ============ SECTION 05 : 체크리스트 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 05</div>
+<h2 class="tr-section-title" data-ke-size="size26">결제 전 5단계 체크리스트</h2>
+</div>
+</div>
+<div class="tr-note">
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>지난주 가격</b> &mdash; TrueRank 랭킹 글마다 &lsquo;지난 회차 대비&rsquo; 가격 변동을 적어 둡니다. 정가 대비 할인율보다 이 숫자가 실제 변화에 가깝습니다.</li>
+<li><b>조건 라벨</b> &mdash; 와우할인&middot;쿠폰&middot;카드가 중 무엇이 붙었는지, &lsquo;○일 남음&rsquo;이 있는지 봅니다.</li>
+<li><b>단위가격</b> &mdash; 1매당&middot;100ml당으로 비교합니다. 화면에 없으면 직접 계산합니다.</li>
+<li><b>묶음 크기</b> &mdash; 한 단계 큰 묶음과 단가 차이가 얼마인지, 사용기한 안에 다 쓸 수 있는지 확인합니다.</li>
+<li><b>결제 화면</b> &mdash; 최종 금액을 확인합니다. 표시와 다르게 결제되는 등 피해가 생기면 거래 내역을 갖춰 1372 소비자상담센터에 상담할 수 있습니다(한국소비자원 안내). <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+</ol>
+</div>
+</div>
+<!-- ============ SECTION 06 : FAQ ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 06</div>
+<h2 class="tr-section-title" data-ke-size="size26">자주 묻는 질문</h2>
+</div>
+</div>
+<div class="tr-faq">
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>연말에 아기용품을 사면 더 싼가요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>이번 TrueRank 기록(12.03~12.10)으로는 전반적으로 내렸다는 근거를 찾지 못했습니다(근거 부족). 같은 기간에 오른 제품과 내린 제품이 섞여 있었고, 움직임 대부분에 조건 할인이 붙어 있었습니다. 시기보다 필요한 양을 단가로 비교하는 편이 확실합니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>쿠팡 단위가격 표시는 언제부터, 어떤 상품에 나오나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>산업통상부 발표에 따르면 2026년 4월 7일부터 쿠팡&middot;네이버플러스스토어에 생활필수품 114개 품목의 단위가격 표시가 적용됐습니다. 물티슈는 포함 품목입니다. 기저귀&middot;세탁세제 포함 여부는 이번에 확인하지 못했습니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>아기물티슈는 1매당 얼마면 싼 편인가요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>12.07 조사에서 리뷰 2만 건 이상 제품은 1매당 7~13원대부터 있었고, 도톰한 엠보싱 제품은 20~30원대였습니다. 두께(평량)가 달라 단가만으로 고르기는 어렵습니다. 최신 단가는 <a href="https://true-rank.tistory.com/11">아기물티슈 순위</a>에서 매주 정리합니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>기저귀 가격이 주마다 조금씩 다른 이유는요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>12.06 조사에서는 1~3위 기저귀 가격이 모두 특정 카드 결제가로 표시돼, 일반가와 최대 1,640원 차이가 났습니다. 카드가가 붙었다 빠지는 것만으로 값이 바뀐 것처럼 보일 수 있습니다. <a href="https://true-rank.tistory.com/12">아기기저귀 랭킹</a>에 일반가를 함께 적어 둡니다.</p>
+</div>
+</div>
+</div>
+<!-- ============ RELATED : 관련 랭킹 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">RELATED</div>
+<h2 class="tr-section-title" data-ke-size="size26">관련 랭킹</h2>
+</div>
+</div>
+<div class="tr-link-row"><a class="tr-link-chip" href="https://true-rank.tistory.com/11">아기물티슈 순위</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/12">아기기저귀 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/9">아기세제 순위</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/17">젖병세정제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/16">TRUE GUIDE &mdash; 신생아 준비물 총정리</a></div>
+</div>
+<!-- ============ 해시태그 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">TAGS</div>
+</div>
+</div>
+<div class="tr-tags"><span class="tr-tag">#아기용품할인</span> <span class="tr-tag">#아기용품최저가</span> <span class="tr-tag">#쿠팡와우할인</span> <span class="tr-tag">#단위가격표시제</span> <span class="tr-tag">#100ml당가격</span> <span class="tr-tag">#물티슈1매당가격</span> <span class="tr-tag">#기저귀가격비교</span> <span class="tr-tag">#아기세제가격</span> <span class="tr-tag">#연말할인</span> <span class="tr-tag">#출산준비물</span></div>
+</div>
+<!-- ============ 출처 및 면책 고지 ============ -->
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">출처 (2026.12.12 확인)</div>
+<p data-ke-size="size16">산업통상부 보도자료, 「생활필수품 114개 품목 온라인 단위가격표시제 시행」(2026.04.02, 유통물류과) &mdash; 4월 7일 시행, 연 거래금액 10조원 이상(쿠팡&middot;네이버플러스스토어), 가공식품 76&middot;일용잡화 35 등 114개 품목, 6개월 시범운영&middot;계도, 100g&middot;100ml당 표시 예시</p>
+<p data-ke-size="size16">산업통상자원부 보도자료, 「산업부, 가격표시제 실시요령 개정」(2025.04.02, 유통물류과) &mdash; 단위가격 표시품목 84개&rarr;114개 확대, 물티슈 등 추가, 온라인 의무화 1년 유예</p>
+<p data-ke-size="size16">한국소비자원 시험 결과 기사(서울시 미디어허브 「유아용 세탁세제 비교해보니」, 2020.09.16) &mdash; 피해 발생 시 1372 소비자상담센터&middot;행복드림 상담 안내</p>
+<p data-ke-size="size16">TrueRank 랭킹 조사 기록 &mdash; 젖병세정제(12.03&middot;12.10), 기저귀(12.06), 물티슈(12.07), 로션&middot;워시(12.08), 세제&middot;섬유유연제(12.09) 쿠팡 검색 화면 표시가와 조건 라벨</p>
+</div>
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">제휴 및 면책 고지</div>
+<p data-ke-size="size16">본 콘텐츠는 2026년 12월 12일 기준 공개 자료와 TrueRank 조사 기록을 정리한 정보성 콘텐츠이며, 제휴 링크를 포함하지 않습니다. 가격은 조사 시점 기준으로 실제 결제 금액과 다를 수 있습니다.</p>
+<p data-ke-size="size16">본문의 랭킹 링크는 트루랭크의 다른 게시물(내부 링크)로 이동하며, 해당 게시물에는 쿠팡 파트너스&middot;네이버 쇼핑 제휴 링크가 포함될 수 있습니다. 구매 시 일정 수수료가 발생할 수 있으나, 제휴 여부는 본문의 정보와 무관합니다.</p>
+</div>
+<p data-ke-size="size16">&nbsp;</p>
+</div>

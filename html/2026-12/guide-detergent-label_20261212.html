@@ -1,0 +1,491 @@
+<div id="truerank-ranking">
+<style>
+#truerank-ranking{
+  --tr-green:#2F6E63;
+  --tr-green-dark:#1F4A42;
+  --tr-cream:#F8F5EE;
+  --tr-cream2:#F3EFE6;
+  --tr-line:#E3DCCF;
+  --tr-text:#242322;
+  --tr-sub:#77736D;
+  --tr-white:#FFFFFF;
+  --tr-warn:#8A5A00;
+  --tr-warn-bg:#FDF1D6;
+  --tr-warn-line:#EBD9A6;
+  width:100%; max-width:1120px; margin:0 auto; padding:0 24px 80px;
+  box-sizing:border-box; color:var(--tr-text);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  word-break:keep-all; line-height:1.6;
+}
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:40px; padding:58px 54px 42px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:24px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:42px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:13px; line-height:1.5; font-weight:800; letter-spacing:.12em; }
+.tr-updated{ color:var(--tr-green); font-size:12px; line-height:1.5; text-align:right; font-weight:800; letter-spacing:.1em; }
+.tr-intro h1{ max-width:650px; margin:0 0 22px; color:var(--tr-green); font-size:54px; line-height:1.08; letter-spacing:-.045em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 0 14px !important; color:var(--tr-text); font-size:21px; line-height:1.5; font-weight:800; letter-spacing:-.025em; }
+.tr-intro-desc{ max-width:790px; margin:0 !important; color:var(--tr-sub); font-size:16px; line-height:1.8; font-weight:400; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:38px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:21px 10px 19px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat strong, .tr-stat b{ display:block; color:var(--tr-green); font-size:26px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11px; font-weight:700; letter-spacing:.08em; }
+.tr-section{ padding-top:72px; }
+.tr-section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:26px; }
+.tr-section-no{ margin-bottom:10px; color:var(--tr-green); font-size:12px; font-weight:800; letter-spacing:.15em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:34px; line-height:1.2; letter-spacing:-.04em; font-weight:850; }
+.tr-section-desc{ max-width:620px; margin:8px 0 0 !important; color:var(--tr-sub); font-size:15px; line-height:1.7; }
+
+/* 결론 콜아웃 */
+.tr-callout{ padding:32px 34px; background:var(--tr-green); border-radius:20px; color:#fff; }
+.tr-callout-title{ margin-bottom:16px; font-size:12px; font-weight:900; letter-spacing:.12em; color:rgba(255,255,255,.75); }
+.tr-callout ul{ margin:0; padding-left:0; list-style:none; }
+.tr-callout li{ position:relative; margin-bottom:12px; padding-left:20px; font-size:15px; line-height:1.7; }
+.tr-callout li:last-child{ margin-bottom:0; }
+.tr-callout li::before{ content:"·"; position:absolute; left:0; color:rgba(255,255,255,.6); font-weight:900; }
+.tr-callout li strong{ font-weight:800; }
+.tr-callout-tip{ margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.2); font-size:13px; line-height:1.7; color:rgba(255,255,255,.85); }
+
+/* 비교표 */
+.tr-compare-wrap{ overflow-x:auto; border:1px solid var(--tr-line); border-radius:16px; background:#fff; -webkit-overflow-scrolling:touch; }
+.tr-compare-table{ width:100%; min-width:820px; border-collapse:collapse; font-size:13px; }
+.tr-compare-table th{ position:sticky; top:0; padding:14px 14px; color:#fff; background:var(--tr-green); font-size:11.5px; font-weight:800; letter-spacing:.03em; text-align:left; white-space:nowrap; }
+.tr-compare-table td{ padding:14px 14px; border-bottom:1px solid var(--tr-line); color:var(--tr-text); vertical-align:top; }
+.tr-compare-table tr:last-child td{ border-bottom:0; }
+.tr-compare-table tr:nth-child(even){ background:var(--tr-cream); }
+.tr-compare-table td.tr-box-name{ font-weight:800; color:var(--tr-green-dark); white-space:nowrap; }
+.tr-compare-table td.tr-fee-free{ color:var(--tr-green); font-weight:700; }
+.tr-compare-note{ margin-top:14px; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+
+/* 당첨방식 뱃지 */
+.tr-badge{ display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+.tr-badge-100{ color:var(--tr-green-dark); background:#EAF1EE; }
+.tr-badge-draw{ color:var(--tr-warn); background:var(--tr-warn-bg); }
+.tr-badge-fcfs{ color:#8A3B2E; background:#FBE7E2; }
+
+/* 당첨방식 그룹 */
+.tr-method-group{ margin-bottom:44px; }
+.tr-method-group:last-child{ margin-bottom:0; }
+.tr-method-group-head{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.tr-method-group-title{ font-size:18px; font-weight:850; color:var(--tr-text); letter-spacing:-.02em; }
+.tr-method-group-desc{ margin:4px 0 0; color:var(--tr-sub); font-size:13px; line-height:1.7; }
+.tr-guide-list{ overflow:hidden; background:#fff; border:1px solid var(--tr-line); border-radius:15px; }
+.tr-guide-row{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(90px,.7fr) minmax(120px,.85fr) minmax(90px,.6fr) 132px; align-items:center; min-height:88px; border-bottom:1px solid var(--tr-line); gap:8px; }
+.tr-guide-row:last-child{ border-bottom:0; }
+.tr-guide-name{ padding:16px 12px 16px 22px; }
+.tr-guide-name strong{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-name span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11.5px; line-height:1.5; font-weight:500; }
+.tr-guide-data{ padding:16px 8px; }
+.tr-guide-data span{ display:block; margin-bottom:3px; color:var(--tr-sub); font-size:9px; font-weight:700; letter-spacing:.06em; }
+.tr-guide-data strong{ display:block; color:var(--tr-text); font-size:13px; font-weight:700; line-height:1.4; }
+.tr-guide-action{ padding:16px 20px 16px 8px; }
+.tr-guide-cta{ display:flex; align-items:center; justify-content:center; width:100%; padding:11px 10px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:8px; text-decoration:none !important; font-size:11.5px; font-weight:800; transition:opacity .2s ease; }
+.tr-guide-cta:hover{ opacity:.75; }
+
+/* 꿀팁 노트 */
+.tr-note{ margin-top:0; padding:26px 30px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-note-title{ margin-bottom:10px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.1em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-note ol, .tr-note ul{ margin:0; padding-left:18px; }
+.tr-note li{ margin-bottom:10px; color:var(--tr-text); font-size:13.5px; line-height:1.8; }
+.tr-note li:last-child{ margin-bottom:0; }
+.tr-note li strong{ color:var(--tr-green-dark); font-weight:800; }
+
+/* FAQ */
+.tr-faq{ border-top:1px solid var(--tr-line); }
+.tr-faq-item{ padding:22px 4px; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ display:flex; gap:10px; margin-bottom:10px; color:var(--tr-green-dark); font-size:15px; font-weight:800; line-height:1.5; }
+.tr-faq-q span{ flex:none; color:var(--tr-green); font-weight:900; }
+.tr-faq-a{ display:flex; gap:10px; color:var(--tr-sub); font-size:14px; line-height:1.8; }
+.tr-faq-a span{ flex:none; color:var(--tr-sub); font-weight:900; }
+
+/* 경고 박스 */
+.tr-warning{ padding:30px 32px; background:var(--tr-warn-bg); border:1px solid var(--tr-warn-line); border-radius:18px; }
+.tr-warning-title{ display:flex; align-items:center; gap:8px; margin-bottom:14px; color:var(--tr-warn); font-size:15px; font-weight:850; }
+.tr-warning p{ margin:0 0 12px !important; color:#6B5233; font-size:13.5px; line-height:1.85; }
+.tr-warning p:last-child{ margin-bottom:0 !important; }
+.tr-warning-law{ margin-top:16px; padding:18px 20px; background:#fff; border:1px solid var(--tr-warn-line); border-radius:12px; }
+.tr-warning-law p{ color:var(--tr-sub); font-size:12.5px; margin-bottom:8px !important; }
+.tr-warning-steps{ margin-top:16px; padding-left:20px; }
+.tr-warning-steps li{ margin-bottom:8px; color:#6B5233; font-size:13.5px; line-height:1.8; }
+
+/* 관련 랭킹 (내부링크) */
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.tr-link-chip{ padding:9px 16px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:30px; font-size:12.5px; font-weight:700; text-decoration:none !important; }
+
+/* 해시태그 */
+.tr-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.tr-tag{ padding:7px 14px; color:var(--tr-green-dark); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:700; }
+
+.tr-disclosure{ margin-top:70px; padding-top:26px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:12px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.12em; }
+.tr-disclosure p{ margin:0 0 8px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+
+@media(max-width:760px){
+  #truerank-ranking{ padding:0 18px 60px; }
+  .tr-intro{ margin-top:28px; padding:32px 26px 28px; border-radius:18px; }
+  .tr-intro-meta{ margin-bottom:34px; }
+  .tr-eyebrow, .tr-updated{ font-size:10px; }
+  .tr-intro h1{ max-width:100%; margin-bottom:20px; font-size:34px; line-height:1.16; letter-spacing:-.04em; }
+  .tr-intro-subtitle{ margin-bottom:12px !important; font-size:17px; line-height:1.55; }
+  .tr-intro-desc{ font-size:14px; line-height:1.8; }
+  .tr-stats{ margin-top:30px; }
+  .tr-stat{ padding:17px 4px; }
+  .tr-stat strong, .tr-stat b{ font-size:19px; }
+  .tr-stat span{ font-size:9px; }
+  .tr-section{ padding-top:52px; }
+  .tr-section-head{ display:block; margin-bottom:18px; }
+  .tr-section-title{ font-size:26px; }
+  .tr-section-desc{ font-size:13px; }
+  .tr-callout{ padding:26px 22px; border-radius:16px; }
+  .tr-callout li{ font-size:14px; }
+  .tr-guide-row{ grid-template-columns:1fr; padding:18px 16px; gap:10px; }
+  .tr-guide-name{ padding:0; }
+  .tr-guide-data{ padding:0; display:inline-block; width:47%; vertical-align:top; }
+  .tr-guide-action{ padding:6px 0 0; }
+  .tr-warning{ padding:24px 22px; border-radius:14px; }
+  .tr-faq-q, .tr-faq-a{ font-size:13.5px; }
+}
+
+/* v2 · 2026.11.27 가독성 보정 */
+.tr-callout ul, .tr-callout li{ list-style:none !important; }
+.tr-callout ul{ padding-left:0 !important; margin-left:0 !important; }
+.tr-guide-name b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-data b{ display:block; color:var(--tr-text); font-size:13.5px; font-weight:700; line-height:1.45; }
+.tr-guide-cta{ white-space:nowrap; }
+.tr-guide-row{ grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.7fr) 104px; }
+.tr-guide-action{ padding:16px 18px 16px 4px; }
+.tr-compare-table{ min-width:0; font-size:12.5px; }
+.tr-compare-table th{ padding:12px 10px; }
+.tr-compare-table td{ padding:12px 10px; line-height:1.55; }
+.tr-compare-table td.tr-box-name{ white-space:normal; min-width:118px; }
+.tr-compare-table td.tr-box-name a{ display:block; }
+.tr-verify{ display:inline-block; margin-top:5px; padding:2px 8px; border-radius:20px; font-size:10.5px; line-height:1.6; font-weight:800; letter-spacing:0; white-space:nowrap; vertical-align:middle; }
+.tr-verify-ok{ color:var(--tr-green-dark); background:#EAF1EE; border:1px solid #CFE0D9; }
+.tr-verify-na{ color:#7A746C; background:#F1EEE8; border:1px dashed #CFC7B8; }
+.tr-guide-name span.tr-verify{ display:inline-block; width:auto; margin:6px 0 2px; font-size:10.5px; font-weight:800; }
+.tr-verify-legend{ margin:0 0 14px; padding:14px 16px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:12px; color:var(--tr-sub); font-size:12.5px; line-height:2; }
+.tr-verify-legend .tr-verify{ margin:0 6px 0 0; }
+@media(max-width:760px){
+  .tr-intro-meta{ flex-direction:column; gap:6px; margin-bottom:26px; }
+  .tr-updated{ text-align:left; }
+  .tr-updated br{ display:none; }
+  .tr-guide-row{ grid-template-columns:1fr 1fr; padding:16px; gap:10px 12px; min-height:0; }
+  .tr-guide-name{ grid-column:1 / -1; }
+  .tr-guide-data{ display:block; width:auto; }
+  .tr-guide-action{ grid-column:1 / -1; padding:2px 0 0; }
+  .tr-guide-cta{ padding:9px 10px; }
+  .tr-compare-wrap{ overflow:visible; border:0; border-radius:0; background:transparent; }
+  .tr-compare-table, .tr-compare-table tbody{ display:block; width:100%; }
+  .tr-compare-table thead{ display:none; }
+  .tr-compare-table tr{ display:block; margin-bottom:10px; padding:14px 16px 12px; background:#fff !important; border:1px solid var(--tr-line); border-radius:14px; }
+  .tr-compare-table td{ display:flex; gap:12px; padding:3px 0; border:0; font-size:13px; }
+  .tr-compare-table td::before{ content:attr(data-label); flex:0 0 58px; color:var(--tr-sub); font-size:11.5px; font-weight:700; }
+  .tr-compare-table td.tr-box-name{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-bottom:6px; padding-bottom:8px; border-bottom:1px solid var(--tr-line); font-size:15px; }
+  .tr-compare-table td.tr-box-name::before{ content:none; }
+  .tr-compare-table td.tr-box-name a{ display:inline; }
+  .tr-compare-table td.tr-box-name .tr-verify{ margin:0; }
+}
+#truerank-ranking .tr-note a, #truerank-ranking .tr-faq-a a, #truerank-ranking .tr-section-desc a{ color:var(--tr-green-dark); font-weight:800; text-decoration:underline; }
+</style>
+<!-- ============ INTRO ============ -->
+<div class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">INGREDIENT &amp; SAFETY 02 &middot; TRUE GUIDE</div>
+<div class="tr-updated">✅ 최종 업데이트 &middot; 2026.12.12<br />(공식 자료 기준 정리)</div>
+</div>
+<h1>아기세제&middot;섬유유연제<br />라벨 읽는 법</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">신고번호, 알레르기 향 성분, 표준사용량. 뒷면에서 볼 다섯 가지</p>
+<p class="tr-intro-desc" data-ke-size="size16">아기로션은 화장품이라 전성분을 적지만, 세탁세제&middot;섬유유연제는 <b>생활화학제품</b>이라 표시 규칙이 다릅니다. 한국환경산업기술원의 표시기준 안내서, 한국소비자원 시험 결과, 식품의약품안전처 자료를 바탕으로 라벨에서 확인할 것만 정리했습니다. &lsquo;유아 세탁세제&rsquo;&middot;&lsquo;아기 세탁세제&rsquo;&middot;&lsquo;유아 섬유유연제&rsquo;로 찾으셨다면 같은 내용입니다. 특정 제품이 좋다&middot;나쁘다를 판단하지 않고, 표시 규칙과 확인 방법만 다룹니다.</p>
+<div class="tr-stats">
+<div class="tr-stat"><b>신고번호</b><span>안전기준 확인 제품 표시</span></div>
+<div class="tr-stat"><b>0.01%</b><span>이상이면 이름을 적는 알레르기 성분</span></div>
+<div class="tr-stat"><b>2.7배</b><span>유아용 세제 10종 세탁비 차이</span></div>
+</div>
+</div>
+<!-- ============ SECTION 01 : 결론 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 01</div>
+<h2 class="tr-section-title" data-ke-size="size26">한눈에 보는 결론</h2>
+<p class="tr-section-desc" data-ke-size="size16">바쁘시면 이 다섯 줄만 기억하세요.</p>
+</div>
+</div>
+<div class="tr-callout">
+<div class="tr-callout-title">TL;DR</div>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>신고번호부터</b> &mdash; 세탁세제&middot;섬유유연제는 안전기준 적합 확인을 받아 신고번호를 표시합니다. 번호는 &lsquo;초록누리&rsquo;에서 조회할 수 있습니다.</li>
+<li><b>&lsquo;알레르기&rsquo; 줄 확인</b> &mdash; 알레르기를 일으킬 수 있는 향 성분이 0.01% 이상 들어가면 그 이름을 모두 적어야 합니다.</li>
+<li><b>&lsquo;아이에게 안전&rsquo; 같은 문구는 기준이 아님</b> &mdash; &lsquo;무독성&rsquo;&middot;&lsquo;무해&rsquo;&middot;&lsquo;아이에게 안전&rsquo; 같은 표현은 생활화학제품 표시에서 제한됩니다. 문구보다 라벨 항목을 보세요.</li>
+<li><b>표준사용량을 지키기</b> &mdash; 한국소비자원은 많이 넣는다고 세척력이 좋아지지 않는다고 안내합니다. 남은 세제는 여러 번 헹궈 빼세요.</li>
+<li><b>젖병은 다른 세제</b> &mdash; 젖병&middot;식기는 세탁세제가 아니라 식약처가 관리하는 위생용품 세척제(1종&middot;2종)로 씻습니다.</li>
+</ul>
+<div class="tr-callout-tip">▶ 아이 피부가 빨개지거나 가려워하면 세제를 바꾸기 전에 소아청소년과&middot;피부과 전문의와 먼저 상담하세요.</div>
+</div>
+</div>
+<!-- ============ SECTION 02 : 법 비교 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 02</div>
+<h2 class="tr-section-title" data-ke-size="size26">로션&middot;세제&middot;젖병세정제는 법이 다릅니다</h2>
+<p class="tr-section-desc" data-ke-size="size16">같은 &lsquo;아기용&rsquo;이라도 어떤 법을 따르는지에 따라 라벨에 적히는 내용이 달라집니다.</p>
+</div>
+</div>
+<div class="tr-verify-legend"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span> 2026.12.12 공공기관&middot;공공기관 산하 자료에서 직접 확인한 항목 <br /><span class="tr-verify tr-verify-na">근거 부족</span> 이번에 원문을 찾지 못했거나, 자료가 오래돼 현재 기준과 같은지 확인하지 못한 항목</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>제품</th>
+<th>분류</th>
+<th>관리 부처</th>
+<th>성분 표시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/24">아기로션&middot;크림</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="분류">화장품</td>
+<td data-label="관리 부처">식품의약품안전처</td>
+<td data-label="성분 표시">전성분(많이 넣은 순)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/9">아기세제&middot;섬유유연제</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="분류">안전확인대상생활화학제품 (세탁제품)</td>
+<td data-label="관리 부처">기후에너지환경부 (구 환경부)</td>
+<td data-label="성분 표시">주요물질 + 조건부 성분(보존제&middot;알레르기 성분 등)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/17">젖병세정제</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="분류">위생용품 세척제 (1종&middot;2종&middot;3종)</td>
+<td data-label="관리 부처">식품의약품안전처</td>
+<td data-label="성분 표시">이번 글에서 원문 미확인 <span class="tr-verify tr-verify-na">근거 부족</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 세탁제품(세탁세제&middot;표백제&middot;섬유유연제)은 「생활화학제품 및 살생물제의 안전관리에 관한 법률」에 따른 안전확인대상생활화학제품입니다. 표시기준 고시는 2026년 9월 1일 기후에너지환경부 고시로 일부 개정됐습니다. 이 글의 세부 표시 항목은 한국환경산업기술원 「생활화학제품 안전관리 이행 지원 매뉴얼」(2022.11) 기준이며, 2026년 개정으로 바뀐 부분이 있는지는 확인하지 못했습니다(근거 부족).</p>
+</div>
+<!-- ============ SECTION 03 : 라벨 항목 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 03</div>
+<h2 class="tr-section-title" data-ke-size="size26">세제 라벨에서 볼 다섯 가지</h2>
+<p class="tr-section-desc" data-ke-size="size16">세정&middot;세탁제품에 반드시 또는 조건부로 적어야 하는 항목 중 아기 집에서 특히 볼 만한 것만 골랐습니다.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>항목</th>
+<th>표시 의무</th>
+<th>라벨에서 이렇게 보입니다</th>
+<th>볼 포인트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="항목">① 신고번호&middot;안전기준확인 마크<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="표시 의무">필수</td>
+<td data-label="보이는 모양">영문 2자+숫자 형식 (예: AA19-01-0001)</td>
+<td data-label="볼 포인트">초록누리(ecolife.me.go.kr)에서 번호로 신고 내용을 조회할 수 있습니다.</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="항목">② 알레르기반응가능물질<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="표시 의무">조건부 (0.01% 이상 사용 시)</td>
+<td data-label="보이는 모양">&lsquo;알레르기물질 : 아밀신남알&rsquo;처럼 성분 이름</td>
+<td data-label="볼 포인트">향 때문에 피부가 붉어진 적이 있다면 이 줄을 먼저 봅니다.</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="항목">③ 주요물질&middot;보존제&middot;계면활성제<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="표시 의무">주요물질 필수, 보존제&middot;계면활성제는 해당 시</td>
+<td data-label="보이는 모양">물질 이름</td>
+<td data-label="볼 포인트">화장품처럼 모든 성분을 함량 순으로 적는 방식은 아닙니다. 빠진 성분이 없다고 단정하지 마세요.</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="항목">④ 표준사용량<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="표시 의무">신고 항목 (농축제품은 희석비율 기준)</td>
+<td data-label="보이는 모양">빨래 양&middot;물 양에 따른 계량 안내</td>
+<td data-label="볼 포인트">세탁비는 1L 가격보다 &lsquo;1회 사용량 기준&rsquo;으로 비교해야 정확합니다.</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="항목">⑤ 사용상 주의사항&middot;응급처치<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="표시 의무">필수</td>
+<td data-label="보이는 모양">&lsquo;어린이 손에 닿지 않는 곳에 보관&rsquo; 등</td>
+<td data-label="볼 포인트">눈에 들어가거나 삼켰을 때 대처법이 적혀 있습니다. 보관 전 한 번 읽어 두세요.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 그 밖의 필수 항목: 품목, 제품명, 제형, 제조연월, 중량&middot;용량. 액성(산성&middot;중성&middot;알칼리성)은 세정제&middot;세탁제품에 해당 시 표시합니다(한국환경산업기술원 매뉴얼, 2022.11).</p>
+</div>
+<!-- ============ SECTION 04 : 문구 팩트체크 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 04</div>
+<h2 class="tr-section-title" data-ke-size="size26">&lsquo;무향&rsquo;&middot;&lsquo;아이에게 안전&rsquo; 문구, 어떻게 볼까</h2>
+<p class="tr-section-desc" data-ke-size="size16">앞면 문구보다 뒷면 표시 항목이 더 많은 걸 알려 줍니다.</p>
+</div>
+</div>
+<div class="tr-note">
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>제한되는 표현</b> &mdash; 생활화학제품 표시&middot;광고에서는 &lsquo;무독성&rsquo;, &lsquo;무해&rsquo;, &lsquo;유해물질 없음&rsquo;, &lsquo;아이에게 안전&rsquo;, &lsquo;친환경&rsquo;&middot;&lsquo;에코&rsquo;처럼 안전하다고 오해할 수 있는 표현이 제한됩니다. 함유 물질이 100% 천연물질인 경우의 &lsquo;천연&rsquo; 등 일부 예외가 있습니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>&lsquo;무향&rsquo;의 정의</b> &mdash; 확인한 공식 자료에서 세탁제품의 &lsquo;무향&rsquo; 표시 기준을 찾지 못했습니다. 무향 제품도 라벨의 알레르기 성분 줄을 함께 확인하세요. <span class="tr-verify tr-verify-na">근거 부족</span></li>
+<li><b>과거 시험에서 드러난 표시 누락</b> &mdash; 한국소비자원 2017년 섬유유연제 11종 시험에서는 전 제품에 알레르기 유발 향 성분이 들어 있었지만 이름을 모두 적은 제품이 없었습니다. 2019년 캡슐세제 시험에서도 1개 제품이 표시를 빠뜨려 부적합이었습니다. 현행 표시기준(0.01% 이상 표시)이 정비되기 전후의 결과라, 지금 판매 제품에 그대로 적용할 수는 없습니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>&lsquo;유아용&rsquo; 별도 기준</b> &mdash; 화장품처럼 &lsquo;영유아용&rsquo;이라고 쓰면 추가 의무가 붙는 규정을 세탁제품에서는 이번에 찾지 못했습니다. <span class="tr-verify tr-verify-na">근거 부족</span></li>
+</ol>
+</div>
+</div>
+<!-- ============ SECTION 05 : 사용법 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 05</div>
+<h2 class="tr-section-title" data-ke-size="size26">많이 넣지 말고, 충분히 헹구기</h2>
+<p class="tr-section-desc" data-ke-size="size16">한국소비자원 유아용 세탁세제 10종 시험(2020)과 질병관리청 국가건강정보포털 안내를 기준으로 정리했습니다.</p>
+</div>
+</div>
+<div class="tr-note">
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>시험 결과</b> &mdash; 유아용 세탁세제 10종 모두 유해물질&middot;액성&middot;생분해도 안전기준에 적합했습니다. 세척성능은 제품마다 차이가 있었고, 빨래 3.5kg 기준 세탁비는 최대 2.7배 차이였습니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>표준사용량</b> &mdash; 많이 넣는다고 세척력이 더 좋아지지 않으니 표시된 양을 지키라고 안내합니다. 같은 시험에서 6개 제품은 표준사용량 정보가 일부 빠져 개선 권고를 받았습니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>헹굼</b> &mdash; 국가건강정보포털 아토피피부염 안내는 면 소재 옷을 입히고, 세제가 남지 않도록 여러 번 헹구라고 권합니다. 모든 아기에게 같은 횟수가 필요한지는 근거 부족입니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>섬유유연제의 성분 계열</b> &mdash; 세탁세제는 때를 빼는 계면활성제가, 섬유유연제는 섬유를 부드럽게 하는 다른 계열의 계면활성제가 주성분인 경우가 많다고 알려져 있지만, 이번에 공식 자료로 확인하지는 못했습니다. 라벨의 계면활성제 표시로 확인하세요. <span class="tr-verify tr-verify-na">근거 부족</span></li>
+</ol>
+</div>
+<p class="tr-section-desc" style="margin-top: 16px;" data-ke-size="size16">100ml당 가격과 1회 사용량은 <a href="https://true-rank.tistory.com/9">아기세제 순위</a>와 <a href="https://true-rank.tistory.com/19">아기 섬유유연제 랭킹</a>에서 매주 정리합니다. 겨울철 피부 관리는 <a href="https://true-rank.tistory.com/23">겨울 아기방 습도&middot;보습 가이드</a>를 함께 보세요.</p>
+</div>
+<!-- ============ SECTION 06 : 경고 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 06</div>
+<h2 class="tr-section-title" data-ke-size="size26">캡슐세제는 보관이 먼저</h2>
+</div>
+</div>
+<div class="tr-warning">
+<div class="tr-warning-title">⚠️ 아이 손이 닿는 곳에 두지 마세요</div>
+<p data-ke-size="size16">캡슐형 세탁제품은 물질 기준과 상관없이 <b>어린이보호포장을 우선 적용하는 필수 품목</b>으로 정해져 있습니다. 작고 말랑해 아이가 손에 쥐기 쉬운 형태라서입니다.</p>
+<div class="tr-warning-law">
+<p data-ke-size="size16"><b>라벨의 주의 문구</b></p>
+<p style="margin-bottom: 0 !important;" data-ke-size="size16">어린이보호포장 대상 제품에는 &ldquo;어린이 손에 닿지 않는 곳에 보관하시오&rdquo; 같은 문구가 필수로 들어갑니다. 액체 세제&middot;유연제도 사용 뒤에는 뚜껑을 닫아 높은 곳에 두세요.</p>
+</div>
+<ol class="tr-warning-steps" style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li>보호포장(잠금 뚜껑&middot;지퍼)은 매번 끝까지 닫습니다.</li>
+<li>세탁기 위나 바닥처럼 아이가 닿는 곳에 두지 않습니다.</li>
+<li>삼키거나 눈에 들어갔다면 라벨의 응급처치 문구를 따르고, 바로 의료기관에 연락합니다.</li>
+</ol>
+</div>
+</div>
+<!-- ============ SECTION 07 : 젖병 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 07</div>
+<h2 class="tr-section-title" data-ke-size="size26">&lsquo;아기세제 주방세제&rsquo;를 찾으셨다면</h2>
+<p class="tr-section-desc" data-ke-size="size16">젖병&middot;이유식 그릇은 세탁세제가 아니라 위생용품 세척제로 씻습니다(식품의약품안전처).</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>종류</th>
+<th>용도</th>
+<th>확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="종류">1종 세척제</td>
+<td data-label="용도">사람이 그대로 먹는 채소&middot;과일 세척. 식기에 썼다면 흐르는 물로 5초 이상 헹굼</td>
+<td data-label="확인"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="종류">2종 세척제</td>
+<td data-label="용도">가공&middot;조리기구, 식기(자동식기세척기 포함), 용기 세척</td>
+<td data-label="확인"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="종류">3종 세척제</td>
+<td data-label="용도">식품 제조&middot;가공 장치 세척 (가정용 아님)</td>
+<td data-label="확인"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 젖병세정제 제품마다 몇 종으로 신고됐는지는 포장 표시를 확인하세요. 많이 선택받는 제품은 <a href="https://true-rank.tistory.com/17">젖병세정제 랭킹</a>에서 매주 정리합니다.</p>
+</div>
+<!-- ============ SECTION 08 : FAQ ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 08</div>
+<h2 class="tr-section-title" data-ke-size="size26">자주 묻는 질문</h2>
+</div>
+</div>
+<div class="tr-faq">
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>신생아 빨래에 유아 전용 세제를 꼭 써야 하나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>세탁제품에 &lsquo;유아용&rsquo; 별도 안전기준이 있는지는 이번에 확인하지 못했습니다(근거 부족). 한국소비자원 2020년 시험에서 유아용 세제 10종은 모두 안전기준에 적합했고, 세탁비는 최대 2.7배 차이였습니다. 아이 피부 반응을 보고 고르되, 이상이 있으면 전문의와 상담하세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>신생아 옷에 섬유유연제를 써도 되나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>확인한 공식 자료에 신생아 사용 시기에 대한 기준은 없었습니다(근거 부족). 쓴다면 라벨의 알레르기 성분 줄을 확인하고 표준사용량을 지키세요. 피부가 붉어지면 사용을 멈추고 진료를 받으세요. 제품별 단가는 <a href="https://true-rank.tistory.com/19">아기 섬유유연제 랭킹</a>에서 볼 수 있습니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>세제 신고번호는 어디서 조회하나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>생활환경안전정보시스템 &lsquo;초록누리(ecolife.me.go.kr)&rsquo;에서 확인할 수 있습니다. 화학제품 관련 문의는 한국환경산업기술원 생활화학제품 안전콜센터(1800-0490)로 할 수 있습니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>100ml당 가장 싼 아기세제는 무엇인가요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>12.09 조사에서 유아 세제 중 100ml당 단가가 가장 낮은 제품은 262원(와우할인가)이었습니다. 다만 세탁비는 1회 사용량에 따라 달라집니다. 매주 바뀌는 단가는 <a href="https://true-rank.tistory.com/9">아기세제 순위</a>에서 확인하세요.</p>
+</div>
+</div>
+</div>
+<!-- ============ RELATED : 관련 랭킹 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">RELATED</div>
+<h2 class="tr-section-title" data-ke-size="size26">관련 랭킹</h2>
+</div>
+</div>
+<div class="tr-link-row"><a class="tr-link-chip" href="https://true-rank.tistory.com/9">아기세제 순위</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/19">아기 섬유유연제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/17">젖병세정제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/24">TRUE GUIDE &mdash; 아기로션 성분표 읽는 법</a></div>
+</div>
+<!-- ============ 해시태그 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">TAGS</div>
+</div>
+</div>
+<div class="tr-tags"><span class="tr-tag">#아기세제성분</span> <span class="tr-tag">#유아세탁세제</span> <span class="tr-tag">#아기세탁세제</span> <span class="tr-tag">#섬유유연제성분</span> <span class="tr-tag">#유아섬유유연제</span> <span class="tr-tag">#생활화학제품</span> <span class="tr-tag">#초록누리</span> <span class="tr-tag">#알레르기향료</span> <span class="tr-tag">#신생아빨래</span> <span class="tr-tag">#젖병세정제</span></div>
+</div>
+<!-- ============ 출처 및 면책 고지 ============ -->
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">출처 (2026.12.12 확인)</div>
+<p data-ke-size="size16">한국환경산업기술원, 「생활화학제품 안전관리 이행 지원 매뉴얼」(2022.11) &mdash; 세정&middot;세탁제품 필수&middot;조건부 표시 항목, 알레르기반응가능물질 0.01% 이상 명칭 표시, 신고번호 표시 형식, 표시&middot;광고 제한 문구, 캡슐형 세탁제품 어린이보호포장 필수 품목, 표준사용량</p>
+<p data-ke-size="size16">한국건설생활환경시험연구원(KTR), 「안전확인대상생활화학제품 지정 및 안전&middot;표시기준」 안내 &mdash; 기후에너지환경부고시 제2026-215호(2026.9.1. 일부개정)</p>
+<p data-ke-size="size16">인천광역시, 「안전확인대상 생활화학제품의 종류」 &mdash; 세탁제품(세탁세제&middot;표백제&middot;섬유유연제) 분류, 초록누리 링크, 생활화학제품 안전콜센터 1800-0490</p>
+<p data-ke-size="size16">한국소비자원 유아용 세탁세제 10종 시험(서울시 미디어허브 게재, 2020.09.16) &mdash; 안전기준 적합, 세탁비 최대 2.7배, 표준사용량 정보 누락 6개, 신고번호 확인&middot;표준사용량 준수&middot;보관 안내</p>
+<p data-ke-size="size16">한국소비자원 섬유유연제 11종 비교정보(정책브리핑 게재, 2017.10.23) / 캡슐형 세탁세제 5종 시험(서울시 미디어허브 게재, 2019.09.27) &mdash; 알레르기 유발 향 성분 표시 관련 결과</p>
+<p data-ke-size="size16">식품의약품안전처, 「세척제 올바른 사용법」(정책브리핑 게재, 2019.01.23) &mdash; 1종&middot;2종&middot;3종 세척제 용도, 1종 사용 후 식기 5초 이상 헹굼</p>
+<p data-ke-size="size16">질병관리청 국가건강정보포털, 「아토피피부염」 &mdash; 면 소재 의복, 세제가 남지 않도록 여러 번 헹굼</p>
+</div>
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">제휴 및 면책 고지</div>
+<p data-ke-size="size16">본 콘텐츠는 2026년 12월 12일 기준 공개된 공공기관 자료를 정리한 정보성 콘텐츠이며, 제휴 링크를 포함하지 않습니다. 의학적 진단&middot;치료를 대신하지 않으며, 아이 피부나 건강에 이상이 있으면 소아청소년과&middot;피부과 전문의 또는 약사와 상담하세요.</p>
+<p data-ke-size="size16">본문의 랭킹 링크는 트루랭크의 다른 게시물(내부 링크)로 이동하며, 해당 게시물에는 쿠팡 파트너스&middot;네이버 쇼핑 제휴 링크가 포함될 수 있습니다. 구매 시 일정 수수료가 발생할 수 있으나, 제휴 여부는 본문의 정보와 무관합니다.</p>
+</div>
+<p data-ke-size="size16">&nbsp;</p>
+</div>
