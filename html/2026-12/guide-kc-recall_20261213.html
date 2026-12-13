@@ -1,0 +1,471 @@
+<div id="truerank-ranking">
+<style>
+#truerank-ranking{
+  --tr-green:#2F6E63;
+  --tr-green-dark:#1F4A42;
+  --tr-cream:#F8F5EE;
+  --tr-cream2:#F3EFE6;
+  --tr-line:#E3DCCF;
+  --tr-text:#242322;
+  --tr-sub:#77736D;
+  --tr-white:#FFFFFF;
+  --tr-warn:#8A5A00;
+  --tr-warn-bg:#FDF1D6;
+  --tr-warn-line:#EBD9A6;
+  width:100%; max-width:1120px; margin:0 auto; padding:0 24px 80px;
+  box-sizing:border-box; color:var(--tr-text);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  word-break:keep-all; line-height:1.6;
+}
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:40px; padding:58px 54px 42px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:24px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:42px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:13px; line-height:1.5; font-weight:800; letter-spacing:.12em; }
+.tr-updated{ color:var(--tr-green); font-size:12px; line-height:1.5; text-align:right; font-weight:800; letter-spacing:.1em; }
+.tr-intro h1{ max-width:650px; margin:0 0 22px; color:var(--tr-green); font-size:54px; line-height:1.08; letter-spacing:-.045em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 0 14px !important; color:var(--tr-text); font-size:21px; line-height:1.5; font-weight:800; letter-spacing:-.025em; }
+.tr-intro-desc{ max-width:790px; margin:0 !important; color:var(--tr-sub); font-size:16px; line-height:1.8; font-weight:400; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:38px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:21px 10px 19px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat strong, .tr-stat b{ display:block; color:var(--tr-green); font-size:26px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11px; font-weight:700; letter-spacing:.08em; }
+.tr-section{ padding-top:72px; }
+.tr-section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:26px; }
+.tr-section-no{ margin-bottom:10px; color:var(--tr-green); font-size:12px; font-weight:800; letter-spacing:.15em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:34px; line-height:1.2; letter-spacing:-.04em; font-weight:850; }
+.tr-section-desc{ max-width:620px; margin:8px 0 0 !important; color:var(--tr-sub); font-size:15px; line-height:1.7; }
+
+/* 결론 콜아웃 */
+.tr-callout{ padding:32px 34px; background:var(--tr-green); border-radius:20px; color:#fff; }
+.tr-callout-title{ margin-bottom:16px; font-size:12px; font-weight:900; letter-spacing:.12em; color:rgba(255,255,255,.75); }
+.tr-callout ul{ margin:0; padding-left:0; list-style:none; }
+.tr-callout li{ position:relative; margin-bottom:12px; padding-left:20px; font-size:15px; line-height:1.7; }
+.tr-callout li:last-child{ margin-bottom:0; }
+.tr-callout li::before{ content:"·"; position:absolute; left:0; color:rgba(255,255,255,.6); font-weight:900; }
+.tr-callout li strong{ font-weight:800; }
+.tr-callout-tip{ margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.2); font-size:13px; line-height:1.7; color:rgba(255,255,255,.85); }
+
+/* 비교표 */
+.tr-compare-wrap{ overflow-x:auto; border:1px solid var(--tr-line); border-radius:16px; background:#fff; -webkit-overflow-scrolling:touch; }
+.tr-compare-table{ width:100%; min-width:820px; border-collapse:collapse; font-size:13px; }
+.tr-compare-table th{ position:sticky; top:0; padding:14px 14px; color:#fff; background:var(--tr-green); font-size:11.5px; font-weight:800; letter-spacing:.03em; text-align:left; white-space:nowrap; }
+.tr-compare-table td{ padding:14px 14px; border-bottom:1px solid var(--tr-line); color:var(--tr-text); vertical-align:top; }
+.tr-compare-table tr:last-child td{ border-bottom:0; }
+.tr-compare-table tr:nth-child(even){ background:var(--tr-cream); }
+.tr-compare-table td.tr-box-name{ font-weight:800; color:var(--tr-green-dark); white-space:nowrap; }
+.tr-compare-table td.tr-fee-free{ color:var(--tr-green); font-weight:700; }
+.tr-compare-note{ margin-top:14px; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+
+/* 당첨방식 뱃지 */
+.tr-badge{ display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+.tr-badge-100{ color:var(--tr-green-dark); background:#EAF1EE; }
+.tr-badge-draw{ color:var(--tr-warn); background:var(--tr-warn-bg); }
+.tr-badge-fcfs{ color:#8A3B2E; background:#FBE7E2; }
+
+/* 당첨방식 그룹 */
+.tr-method-group{ margin-bottom:44px; }
+.tr-method-group:last-child{ margin-bottom:0; }
+.tr-method-group-head{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.tr-method-group-title{ font-size:18px; font-weight:850; color:var(--tr-text); letter-spacing:-.02em; }
+.tr-method-group-desc{ margin:4px 0 0; color:var(--tr-sub); font-size:13px; line-height:1.7; }
+.tr-guide-list{ overflow:hidden; background:#fff; border:1px solid var(--tr-line); border-radius:15px; }
+.tr-guide-row{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(90px,.7fr) minmax(120px,.85fr) minmax(90px,.6fr) 132px; align-items:center; min-height:88px; border-bottom:1px solid var(--tr-line); gap:8px; }
+.tr-guide-row:last-child{ border-bottom:0; }
+.tr-guide-name{ padding:16px 12px 16px 22px; }
+.tr-guide-name strong{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-name span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11.5px; line-height:1.5; font-weight:500; }
+.tr-guide-data{ padding:16px 8px; }
+.tr-guide-data span{ display:block; margin-bottom:3px; color:var(--tr-sub); font-size:9px; font-weight:700; letter-spacing:.06em; }
+.tr-guide-data strong{ display:block; color:var(--tr-text); font-size:13px; font-weight:700; line-height:1.4; }
+.tr-guide-action{ padding:16px 20px 16px 8px; }
+.tr-guide-cta{ display:flex; align-items:center; justify-content:center; width:100%; padding:11px 10px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:8px; text-decoration:none !important; font-size:11.5px; font-weight:800; transition:opacity .2s ease; }
+.tr-guide-cta:hover{ opacity:.75; }
+
+/* 꿀팁 노트 */
+.tr-note{ margin-top:0; padding:26px 30px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-note-title{ margin-bottom:10px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.1em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-note ol, .tr-note ul{ margin:0; padding-left:18px; }
+.tr-note li{ margin-bottom:10px; color:var(--tr-text); font-size:13.5px; line-height:1.8; }
+.tr-note li:last-child{ margin-bottom:0; }
+.tr-note li strong{ color:var(--tr-green-dark); font-weight:800; }
+
+/* FAQ */
+.tr-faq{ border-top:1px solid var(--tr-line); }
+.tr-faq-item{ padding:22px 4px; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ display:flex; gap:10px; margin-bottom:10px; color:var(--tr-green-dark); font-size:15px; font-weight:800; line-height:1.5; }
+.tr-faq-q span{ flex:none; color:var(--tr-green); font-weight:900; }
+.tr-faq-a{ display:flex; gap:10px; color:var(--tr-sub); font-size:14px; line-height:1.8; }
+.tr-faq-a span{ flex:none; color:var(--tr-sub); font-weight:900; }
+
+/* 경고 박스 */
+.tr-warning{ padding:30px 32px; background:var(--tr-warn-bg); border:1px solid var(--tr-warn-line); border-radius:18px; }
+.tr-warning-title{ display:flex; align-items:center; gap:8px; margin-bottom:14px; color:var(--tr-warn); font-size:15px; font-weight:850; }
+.tr-warning p{ margin:0 0 12px !important; color:#6B5233; font-size:13.5px; line-height:1.85; }
+.tr-warning p:last-child{ margin-bottom:0 !important; }
+.tr-warning-law{ margin-top:16px; padding:18px 20px; background:#fff; border:1px solid var(--tr-warn-line); border-radius:12px; }
+.tr-warning-law p{ color:var(--tr-sub); font-size:12.5px; margin-bottom:8px !important; }
+.tr-warning-steps{ margin-top:16px; padding-left:20px; }
+.tr-warning-steps li{ margin-bottom:8px; color:#6B5233; font-size:13.5px; line-height:1.8; }
+
+/* 관련 랭킹 (내부링크) */
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.tr-link-chip{ padding:9px 16px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:30px; font-size:12.5px; font-weight:700; text-decoration:none !important; }
+
+/* 해시태그 */
+.tr-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.tr-tag{ padding:7px 14px; color:var(--tr-green-dark); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:700; }
+
+.tr-disclosure{ margin-top:70px; padding-top:26px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:12px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.12em; }
+.tr-disclosure p{ margin:0 0 8px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+
+@media(max-width:760px){
+  #truerank-ranking{ padding:0 18px 60px; }
+  .tr-intro{ margin-top:28px; padding:32px 26px 28px; border-radius:18px; }
+  .tr-intro-meta{ margin-bottom:34px; }
+  .tr-eyebrow, .tr-updated{ font-size:10px; }
+  .tr-intro h1{ max-width:100%; margin-bottom:20px; font-size:34px; line-height:1.16; letter-spacing:-.04em; }
+  .tr-intro-subtitle{ margin-bottom:12px !important; font-size:17px; line-height:1.55; }
+  .tr-intro-desc{ font-size:14px; line-height:1.8; }
+  .tr-stats{ margin-top:30px; }
+  .tr-stat{ padding:17px 4px; }
+  .tr-stat strong, .tr-stat b{ font-size:19px; }
+  .tr-stat span{ font-size:9px; }
+  .tr-section{ padding-top:52px; }
+  .tr-section-head{ display:block; margin-bottom:18px; }
+  .tr-section-title{ font-size:26px; }
+  .tr-section-desc{ font-size:13px; }
+  .tr-callout{ padding:26px 22px; border-radius:16px; }
+  .tr-callout li{ font-size:14px; }
+  .tr-guide-row{ grid-template-columns:1fr; padding:18px 16px; gap:10px; }
+  .tr-guide-name{ padding:0; }
+  .tr-guide-data{ padding:0; display:inline-block; width:47%; vertical-align:top; }
+  .tr-guide-action{ padding:6px 0 0; }
+  .tr-warning{ padding:24px 22px; border-radius:14px; }
+  .tr-faq-q, .tr-faq-a{ font-size:13.5px; }
+}
+
+/* v2 · 2026.11.27 가독성 보정 */
+.tr-callout ul, .tr-callout li{ list-style:none !important; }
+.tr-callout ul{ padding-left:0 !important; margin-left:0 !important; }
+.tr-guide-name b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-data b{ display:block; color:var(--tr-text); font-size:13.5px; font-weight:700; line-height:1.45; }
+.tr-guide-cta{ white-space:nowrap; }
+.tr-guide-row{ grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.7fr) 104px; }
+.tr-guide-action{ padding:16px 18px 16px 4px; }
+.tr-compare-table{ min-width:0; font-size:12.5px; }
+.tr-compare-table th{ padding:12px 10px; }
+.tr-compare-table td{ padding:12px 10px; line-height:1.55; }
+.tr-compare-table td.tr-box-name{ white-space:normal; min-width:118px; }
+.tr-compare-table td.tr-box-name a{ display:block; }
+.tr-verify{ display:inline-block; margin-top:5px; padding:2px 8px; border-radius:20px; font-size:10.5px; line-height:1.6; font-weight:800; letter-spacing:0; white-space:nowrap; vertical-align:middle; }
+.tr-verify-ok{ color:var(--tr-green-dark); background:#EAF1EE; border:1px solid #CFE0D9; }
+.tr-verify-na{ color:#7A746C; background:#F1EEE8; border:1px dashed #CFC7B8; }
+.tr-guide-name span.tr-verify{ display:inline-block; width:auto; margin:6px 0 2px; font-size:10.5px; font-weight:800; }
+.tr-verify-legend{ margin:0 0 14px; padding:14px 16px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:12px; color:var(--tr-sub); font-size:12.5px; line-height:2; }
+.tr-verify-legend .tr-verify{ margin:0 6px 0 0; }
+@media(max-width:760px){
+  .tr-intro-meta{ flex-direction:column; gap:6px; margin-bottom:26px; }
+  .tr-updated{ text-align:left; }
+  .tr-updated br{ display:none; }
+  .tr-guide-row{ grid-template-columns:1fr 1fr; padding:16px; gap:10px 12px; min-height:0; }
+  .tr-guide-name{ grid-column:1 / -1; }
+  .tr-guide-data{ display:block; width:auto; }
+  .tr-guide-action{ grid-column:1 / -1; padding:2px 0 0; }
+  .tr-guide-cta{ padding:9px 10px; }
+  .tr-compare-wrap{ overflow:visible; border:0; border-radius:0; background:transparent; }
+  .tr-compare-table, .tr-compare-table tbody{ display:block; width:100%; }
+  .tr-compare-table thead{ display:none; }
+  .tr-compare-table tr{ display:block; margin-bottom:10px; padding:14px 16px 12px; background:#fff !important; border:1px solid var(--tr-line); border-radius:14px; }
+  .tr-compare-table td{ display:flex; gap:12px; padding:3px 0; border:0; font-size:13px; }
+  .tr-compare-table td::before{ content:attr(data-label); flex:0 0 58px; color:var(--tr-sub); font-size:11.5px; font-weight:700; }
+  .tr-compare-table td.tr-box-name{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-bottom:6px; padding-bottom:8px; border-bottom:1px solid var(--tr-line); font-size:15px; }
+  .tr-compare-table td.tr-box-name::before{ content:none; }
+  .tr-compare-table td.tr-box-name a{ display:inline; }
+  .tr-compare-table td.tr-box-name .tr-verify{ margin:0; }
+}
+#truerank-ranking .tr-note a, #truerank-ranking .tr-faq-a a, #truerank-ranking .tr-section-desc a{ color:var(--tr-green-dark); font-weight:800; text-decoration:underline; }
+</style>
+<!-- ============ INTRO ============ -->
+<div class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">SEASON &middot; SAFETY CHECK &middot; TRUE GUIDE</div>
+<div class="tr-updated">✅ 최종 업데이트 &middot; 2026.12.13<br />(공식 자료 기준 정리)</div>
+</div>
+<h1>아기용품 KC 인증&middot;<br />리콜 조회하는 법</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">연말 선물 사기 전에, 3분이면 끝나는 안전 확인 순서</p>
+<p class="tr-intro-desc" data-ke-size="size16">장난감&middot;유모차&middot;아기옷 같은 어린이제품은 KC 마크로, 리콜 여부는 공공 조회 사이트로 확인할 수 있습니다. 국가기술표준원&middot;식품의약품안전처&middot;찾기쉬운 생활법령정보 자료를 바탕으로 &lsquo;무엇을 어디서 보는지&rsquo;만 정리했습니다. &lsquo;KC인증 조회&rsquo;&middot;&lsquo;리콜 제품 조회&rsquo;&middot;&lsquo;아기 장난감 KC&rsquo;로 찾으셨다면 같은 내용입니다. 특정 제품이나 브랜드의 안전성을 판단하지 않고, 확인 방법만 다룹니다.</p>
+<div class="tr-stats">
+<div class="tr-stat"><b>26개</b><span>12.03 국표원 리콜명령 (829개 조사)</span></div>
+<div class="tr-stat"><b>19%</b><span>해외직구 제품 안전기준 부적합률 (8월)</span></div>
+<div class="tr-stat"><b>13세 이하</b><span>어린이제품 기준 나이</span></div>
+</div>
+</div>
+<!-- ============ SECTION 01 : 결론 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 01</div>
+<h2 class="tr-section-title" data-ke-size="size26">한눈에 보는 결론</h2>
+<p class="tr-section-desc" data-ke-size="size16">바쁘시면 이 다섯 줄만 기억하세요.</p>
+</div>
+</div>
+<div class="tr-callout">
+<div class="tr-callout-title">TL;DR</div>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>KC 마크는 3종류</b> &mdash; 어린이제품은 위험도에 따라 안전인증&middot;안전확인&middot;공급자적합성확인으로 나뉩니다. 완구&middot;유모차&middot;유아용 섬유제품은 &lsquo;안전확인&rsquo; 대상입니다.</li>
+<li><b>리콜은 모델명&middot;바코드로 조회</b> &mdash; 제품안전정보센터(safetykorea.kr) 리콜정보검색에서 제품명&middot;모델명&middot;바코드번호로 찾을 수 있습니다. 소비자24(consumer.go.kr)에도 등록됩니다.</li>
+<li><b>12월에도 리콜이 나왔습니다</b> &mdash; 국가기술표준원은 2026.12.03 겨울용품 829개를 조사해 26개에 리콜명령을 내렸고, 이 중 15개가 어린이제품이었습니다.</li>
+<li><b>해외직구는 한 번 더</b> &mdash; 국표원은 해외직구 제품이 KC인증을 받지 않는다며 구매 전 확인을 당부했습니다. 8월 조사 부적합률은 19%로 국내 유통제품 평균(5%)보다 높았습니다.</li>
+<li><b>물티슈&middot;세제는 다른 곳에서</b> &mdash; 물티슈는 화장품(식약처), 세제는 생활화학제품(초록누리)으로 관리돼 조회처가 다릅니다.</li>
+</ul>
+<div class="tr-callout-tip">▶ 리콜 대상으로 확인되면 바로 사용을 멈추고, 판매처 안내에 따라 수거&middot;교환&middot;환불을 받으세요.</div>
+</div>
+</div>
+<!-- ============ SECTION 02 : KC 3종 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 02</div>
+<h2 class="tr-section-title" data-ke-size="size26">어린이제품 KC, 세 가지 차이</h2>
+<p class="tr-section-desc" data-ke-size="size16">「어린이제품 안전 특별법」은 위해 우려가 클수록 더 엄격한 확인 절차를 거치게 합니다.</p>
+</div>
+</div>
+<div class="tr-verify-legend"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span> 2026.12.13 공공기관 자료에서 직접 확인한 항목 <br /><span class="tr-verify tr-verify-na">근거 부족</span> 이번에 원문을 찾지 못했거나, 자료가 오래돼 현재 기준과 같은지 확인하지 못한 항목</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>구분</th>
+<th>누가&middot;어떻게 확인</th>
+<th>대상 품목 예</th>
+<th>표시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="구분">안전인증<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="확인 방식">출고&middot;통관 전 모델별로 안전인증기관의 제품검사 + 공장심사</td>
+<td data-label="대상 예">자동차용 어린이 보호장치(카시트), 어린이용 물놀이기구, 어린이 놀이기구</td>
+<td data-label="표시">안전인증 표시 + 주의&middot;경고 표시</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="구분">안전확인<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="확인 방식">지정 시험기관의 제품검사 후 신고</td>
+<td data-label="대상 예">완구, 유모차, 유아용 섬유제품, 유아용 의자</td>
+<td data-label="표시">안전확인 표시 + 주의&middot;경고 표시</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="구분">공급자적합성확인<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="확인 방식">제조&middot;수입업자가 시험성적서 등으로 스스로 확인</td>
+<td data-label="대상 예">아동용 섬유제품, 어린이용 가구&middot;우산 등 + 위 두 가지에 속하지 않는 어린이제품</td>
+<td data-label="표시">공급자적합성확인 표시</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 대상 품목은 국가기술표준원 어린이제품 안전관리제도 안내와 품목별 안전기준 목록(2026.12 확인)에서 일부만 옮겼습니다. 아기욕조처럼 위 예시에 없는 제품이 어느 구분인지는 이번에 확인하지 못했습니다(근거 부족) &mdash; 제품 라벨의 KC 표시 옆 문구로 확인하세요.</p>
+</div>
+<!-- ============ SECTION 03 : 제품별 조회처 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 03</div>
+<h2 class="tr-section-title" data-ke-size="size26">아기용품별, 어디서 확인하나</h2>
+<p class="tr-section-desc" data-ke-size="size16">같은 &lsquo;아기용품&rsquo;이라도 관리 법과 부처가 달라 조회하는 곳이 다릅니다.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>제품</th>
+<th>분류</th>
+<th>관리 기관</th>
+<th>리콜&middot;회수 조회</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="제품">장난감&middot;유모차&middot;아기옷<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="분류">어린이제품 (KC)</td>
+<td data-label="관리 기관">국가기술표준원</td>
+<td data-label="조회">제품안전정보센터 리콜정보검색, 소비자24</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/20">아기욕조</a><span class="tr-verify tr-verify-na">근거 부족</span></td>
+<td data-label="분류">어린이제품 (KC 구분 미확인)</td>
+<td data-label="관리 기관">국가기술표준원</td>
+<td data-label="조회">제품안전정보센터 리콜정보검색</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/21">분유포트</a><span class="tr-verify tr-verify-na">근거 부족</span></td>
+<td data-label="분류">전기용품 (KC, 세부 구분 미확인)</td>
+<td data-label="관리 기관">국가기술표준원</td>
+<td data-label="조회">제품안전정보센터 리콜정보검색</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/11">아기물티슈</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="분류">화장품 (2015.7.1부터)</td>
+<td data-label="관리 기관">식품의약품안전처</td>
+<td data-label="조회">의약품안전나라 &lsquo;화장품 회수&middot;폐기&rsquo;</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="제품"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/9">아기세제&middot;섬유유연제</a><span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="분류">생활화학제품</td>
+<td data-label="관리 기관">기후에너지환경부</td>
+<td data-label="조회">초록누리(ecolife.me.go.kr) 신고번호 조회</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 전기용품은 「전기용품 및 생활용품 안전관리법」에 따라 KC 관리를 받습니다. 분유포트&middot;전기포트가 안전인증&middot;안전확인&middot;공급자적합성확인 중 어디에 속하는지는 법령 품목표 원문을 이번에 확인하지 못했습니다(근거 부족). 제품의 KC 표시와 인증번호를 직접 확인하세요.</p>
+</div>
+<!-- ============ SECTION 04 : 조회 3단계 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 04</div>
+<h2 class="tr-section-title" data-ke-size="size26">리콜 조회, 3단계로 끝내기</h2>
+<p class="tr-section-desc" data-ke-size="size16">선물 받은 제품이나 물려받은 중고 유모차도 같은 방법으로 확인할 수 있습니다.</p>
+</div>
+</div>
+<div class="tr-note">
+<ol style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li><b>라벨에서 세 가지 적기</b> &mdash; 제품명, 모델명, 바코드번호(또는 KC 인증번호). 포장을 버렸다면 제품 본체의 라벨을 확인합니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>제품안전정보센터 리콜정보검색</b> &mdash; safetykorea.kr에서 &lsquo;국내리콜&rsquo;, &lsquo;국외리콜 및 소비자 주의&rsquo;, &lsquo;해외직구 안전성조사결과&rsquo; 탭을 차례로 봅니다. 결과에는 제품명&middot;모델명&middot;사업자명&middot;리콜종류&middot;바코드번호&middot;공표일이 나옵니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+<li><b>소비자24로 한 번 더</b> &mdash; 국가기술표준원은 리콜 제품 정보를 소비자24(consumer.go.kr)에도 공개합니다. 물티슈처럼 화장품으로 관리되는 제품은 식약처 의약품안전나라의 &lsquo;화장품 회수&middot;폐기&rsquo; 목록에서 확인합니다. <span class="tr-verify tr-verify-ok">✓ 공식 확인</span></li>
+</ol>
+</div>
+<p class="tr-compare-note">※ 리콜 제품 정보는 위해상품판매차단시스템에도 등록돼 전국 약 29만 개 유통매장&middot;온라인 쇼핑몰의 판매가 차단되도록 연계됩니다(국가기술표준원, 2026.12.03). 다만 이미 집에 있는 제품은 직접 조회해야 알 수 있습니다.</p>
+</div>
+<!-- ============ SECTION 05 : 최근 사례 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 05</div>
+<h2 class="tr-section-title" data-ke-size="size26">올해 리콜, 숫자로 보면</h2>
+<p class="tr-section-desc" data-ke-size="size16">국가기술표준원 발표 두 건을 정리했습니다. 특정 제품명은 조회 사이트에서 확인하세요.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>발표</th>
+<th>조사 규모</th>
+<th>결과</th>
+<th>어린이제품 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="발표">2026.12.03 겨울용품<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사 규모">54개 품목 829개 제품</td>
+<td data-label="결과">26개 리콜명령 (어린이 15&middot;전기 2&middot;생활 9)</td>
+<td data-label="어린이">패딩&middot;겨울 장갑&middot;방한 실내복 등 섬유제품 11개(납&middot;프탈레이트계 가소제 초과, 코드&middot;조임끈 부적합), 완구 3개(붕소&middot;납 초과)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="발표">2026.08.06 해외직구<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="조사 규모">해외직구 플랫폼 484개 (어린이제품 228)</td>
+<td data-label="결과">94개 부적합, 국내 유통 차단 (부적합률 19%)</td>
+<td data-label="어린이">51개 &mdash; 물놀이기구 21, 아동용 섬유 18, 유아용 섬유 5, 어린이용 가죽 3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 12.03 발표 중 한 아동 의류의 은색 장식에서는 프탈레이트계 가소제가 기준(0.1%)의 317.4배 검출됐다고 보도됐습니다(한국경제, 2026.12.03). 리콜된 제품에 KC 표시가 있었는지는 발표 요약에서 확인하지 못했습니다(근거 부족).</p>
+</div>
+<!-- ============ SECTION 06 : 경고 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 06</div>
+<h2 class="tr-section-title" data-ke-size="size26">선물용 장난감, 이것만은</h2>
+</div>
+</div>
+<div class="tr-warning">
+<div class="tr-warning-title">⚠️ 나이 표시와 작은 부품을 먼저 보세요</div>
+<p data-ke-size="size16">완구 포장에는 사용 최소 연령과 경고 문구가 눈에 잘 띄게 적혀 있어야 합니다. &lsquo;3세 미만 사용 불가&middot;작은 부품 포함&rsquo;, &lsquo;8세 미만 풍선 질식 위험&rsquo; 같은 문구가 대표적입니다. 3세 이하 아이는 물건을 입에 넣는 경향이 강해 작은 부품을 삼키면 호흡기 문제가 생길 수 있습니다.</p>
+<div class="tr-warning-law">
+<p data-ke-size="size16"><b>해외직구 제품은 KC인증을 받지 않습니다</b></p>
+<p style="margin-bottom: 0 !important;" data-ke-size="size16">국가기술표준원은 해외직구 제품이 KC인증을 받지 않으므로 구매 전 제품 정보를 꼼꼼히 확인하라고 당부했습니다. 제품안전정보센터의 &lsquo;해외직구 안전성조사결과&rsquo; 탭에서 같은 제품이 부적합 판정을 받았는지 볼 수 있습니다.</p>
+</div>
+<ol class="tr-warning-steps" style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li>포장의 사용 연령이 아이 나이에 맞는지 확인합니다.</li>
+<li>KC 표시와 모델명&middot;바코드를 확인하고, 리콜 조회를 한 번 합니다.</li>
+<li>리콜 대상이면 사용을 멈추고 판매처 안내에 따라 수거&middot;교환&middot;환불을 받습니다. 아이가 부품을 삼켰거나 이상 증상이 있으면 바로 의료기관에 연락하세요.</li>
+</ol>
+</div>
+</div>
+<!-- ============ SECTION 07 : FAQ ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 07</div>
+<h2 class="tr-section-title" data-ke-size="size26">자주 묻는 질문</h2>
+</div>
+</div>
+<div class="tr-faq">
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>KC 마크가 있으면 안전한 건가요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>KC 표시는 출고 전에 정해진 안전기준에 맞는지 확인했다는 뜻입니다. 다만 판매 중 조사에서 기준을 벗어나 리콜되는 사례가 매년 나옵니다. 표시 확인과 함께 리콜 조회를 하는 것이 좋습니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>물티슈에는 왜 KC 마크가 없나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>물티슈(물휴지)는 2015년 7월 1일부터 화장품으로 관리돼 식품의약품안전처 소관입니다. 회수 정보는 의약품안전나라의 &lsquo;화장품 회수&middot;폐기&rsquo; 목록에서 확인하세요. 많이 선택받는 제품의 1매당 가격은 <a href="https://true-rank.tistory.com/11">아기물티슈 순위</a>에서 매주 정리합니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>물려받은 중고 유모차&middot;욕조도 리콜 조회가 되나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>제품 본체 라벨에 모델명이나 바코드가 남아 있으면 제품안전정보센터 리콜정보검색에서 같은 방법으로 찾을 수 있습니다. 라벨이 없으면 조회가 어렵습니다. 새로 고르신다면 <a href="https://true-rank.tistory.com/20">아기욕조 랭킹</a>을 참고하세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>분유포트를 살 때 무엇을 확인하나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>전기용품이므로 KC 표시와 인증번호를 확인하고, 제품안전정보센터에서 모델명으로 리콜 여부를 조회하세요. 분유포트가 어떤 KC 구분에 속하는지는 이번에 확인하지 못했습니다(근거 부족). 보온&middot;온도조절 제품 비교는 <a href="https://true-rank.tistory.com/21">분유포트 랭킹</a>에서 볼 수 있습니다.</p>
+</div>
+</div>
+</div>
+<!-- ============ RELATED : 관련 랭킹 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">RELATED</div>
+<h2 class="tr-section-title" data-ke-size="size26">관련 랭킹</h2>
+</div>
+</div>
+<div class="tr-link-row"><a class="tr-link-chip" href="https://true-rank.tistory.com/20">아기욕조 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/21">분유포트 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/11">아기물티슈 순위</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/25">TRUE GUIDE &mdash; 연말 아기용품 할인 확인법</a></div>
+</div>
+<!-- ============ 해시태그 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">TAGS</div>
+</div>
+</div>
+<div class="tr-tags"><span class="tr-tag">#KC인증조회</span> <span class="tr-tag">#리콜제품조회</span> <span class="tr-tag">#어린이제품안전</span> <span class="tr-tag">#아기장난감KC</span> <span class="tr-tag">#제품안전정보센터</span> <span class="tr-tag">#해외직구장난감</span> <span class="tr-tag">#아기선물</span> <span class="tr-tag">#크리스마스선물</span> <span class="tr-tag">#유모차리콜</span> <span class="tr-tag">#아기용품안전</span></div>
+</div>
+<!-- ============ 출처 및 면책 고지 ============ -->
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">출처 (2026.12.13 확인)</div>
+<p data-ke-size="size16">국가기술표준원, 어린이제품 안전인증 안내(kats.go.kr) &mdash; 제품검사+공장심사, 대상 예시(물놀이기구&middot;놀이기구&middot;자동차용 어린이 보호장치)</p>
+<p data-ke-size="size16">국가기술표준원, 어린이제품 공급자적합성확인 안내(kats.go.kr) &mdash; 「어린이제품 안전 특별법」 제25조, 자체 확인 방식, 개별안전기준 14종(아동용 섬유제품&middot;어린이용 가구 등)</p>
+<p data-ke-size="size16">국가기술표준원, 안전기준 목록(kats.go.kr) &mdash; 안전확인 대상: 완구, 유아용 섬유제품, 유아용 의자, 비수면용 기울어진 요람</p>
+<p data-ke-size="size16">법제처 찾기쉬운 생활법령정보 &mdash; 안전인증&middot;안전확인 제도와 대상 예시(완구&middot;유모차), 완구 선택 시 주의사항(사용 연령&middot;경고 표시, 작은 부품)</p>
+<p data-ke-size="size16">제품안전정보센터 리콜정보검색(safetykorea.kr/recall/recallBoard) &mdash; 국내리콜&middot;국외리콜 및 소비자 주의&middot;해외직구 안전성조사결과 탭, 조회 항목</p>
+<p data-ke-size="size16">산업통상부 국가기술표준원 보도자료, 「해외직구 물놀이기구, 유&middot;아동용 섬유제품 등 94개 제품 안전기준 부적합」(2026.08.06) &mdash; 484개 조사, 부적합률 19%, 소비자24&middot;제품안전정보포털 등록, 해외직구 KC 미인증 안내</p>
+<p data-ke-size="size16">국가기술표준원 겨울용품 안전성 조사 결과(2026.12.03) &mdash; 뉴스핌&middot;한국경제 보도 기준: 829개 조사, 26개 리콜명령, 위해상품판매차단시스템 약 29만 개 매장 연계</p>
+<p data-ke-size="size16">식품의약품안전처 &mdash; 물휴지 화장품 관리 전환(2015.7.1 시행) 안내, 화장품 회수&middot;폐기(의약품안전나라) 안내</p>
+</div>
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">제휴 및 면책 고지</div>
+<p data-ke-size="size16">본 콘텐츠는 2026년 12월 13일 기준 공개된 공공기관 자료를 정리한 정보성 콘텐츠이며, 제휴 링크를 포함하지 않습니다. 특정 제품의 안전성을 보증하거나 판단하지 않습니다. 아이가 제품 사용 후 이상 증상을 보이면 소아청소년과 전문의 또는 약사와 상담하세요.</p>
+<p data-ke-size="size16">본문의 랭킹 링크는 트루랭크의 다른 게시물(내부 링크)로 이동하며, 해당 게시물에는 쿠팡 파트너스&middot;네이버 쇼핑 제휴 링크가 포함될 수 있습니다. 구매 시 일정 수수료가 발생할 수 있으나, 제휴 여부는 본문의 정보와 무관합니다.</p>
+</div>
+<p data-ke-size="size16">&nbsp;</p>
+</div>
