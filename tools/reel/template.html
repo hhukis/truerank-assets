@@ -1,0 +1,32 @@
+<meta charset=utf-8><style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#F8F5EE;overflow:hidden;font-family:'Noto Sans CJK KR';color:#1F4A42;word-break:keep-all;position:relative}
+.a{position:absolute}.k{font-weight:900;letter-spacing:-4px;line-height:1.16}.s{font-weight:700;color:#6E6A64}
+.pouch{position:absolute;width:150px;height:200px}</style>
+<div id=bg class=a style="inset:0;background:#1F4A42"></div>
+<div id=s1 class=a style="inset:0"><div id=h1 class="a k" style="left:80px;top:330px;font-size:132px;color:#fff"></div>
+<div id=h2 class="a k" style="left:80px;top:690px;font-size:204px;color:#FFC98A;letter-spacing:-8px"></div><div id=p1 class=a style="left:80px;top:1060px;width:800px;height:420px"></div></div>
+<div id=s2 class=a style="inset:0"><div id=t2 class="a k" style="left:80px;top:250px;font-size:84px"></div>
+<div id=t2b class="a s" style="left:82px;top:368px;font-size:36px"></div>
+<div id=cols></div><div class=a style="left:80px;top:1306px;width:860px;height:4px;background:#CFC7B8" id=base></div>
+<div id=v2 class="a k" style="left:80px;top:1505px;font-size:62px;letter-spacing:-2px"></div></div>
+<div id=s3 class=a style="inset:0;color:#fff"><div id=e1 class="a k" style="left:80px;top:380px;font-size:124px"></div>
+<div id=e2 class=a style="left:80px;top:800px;font-size:52px;font-weight:700;line-height:1.5"></div>
+<div id=e3 class=a style="left:80px;top:1010px;font-size:40px;font-weight:900;background:#fff;color:#1F4A42;border-radius:60px;padding:22px 44px">TRUE RANK</div>
+<div id=e4 class=a style="left:80px;top:1400px;width:840px;font-size:30px;line-height:1.55;color:#BFD5CE"><span id=dt></span> 쿠팡 표시가 기준이며 가격은 달라질 수 있습니다.<br>블로그 구매 버튼에는 쿠팡 파트너스 제휴 링크가 포함돼 있습니다.</div></div>
+<script>window.DATA=/*DATA*/{}/*END*/;
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),bk=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const P=(c,l)=>`<svg viewBox="0 0 150 200" width=150 height=200><path d="M18 34 Q75 22 132 34 L142 184 Q75 200 8 184 Z" fill="${c}"/><rect x=56 y=4 width=38 height=28 rx=6 fill="${l}"/><circle cx=75 cy=112 r=36 fill="${l}" opacity=.9 /><path d="M75 90 q20 26 0 42 q-20 -16 0 -42" fill="${c}"/></svg>`;
+for(let i=0;i<2;i++)$('p1').innerHTML+=`<div class=pouch id=pp${i} style="left:${i*250}px;top:20px;width:225px;height:300px">${P('#9BC0B6','#F8F5EE').replace('width=150 height=200','width=225 height=300')}</div>`;
+const D=window.DATA,V=D.bars,M=Math.max(...V.map(v=>v[2])),HI=V.length-1,T0=[3,4.5,6.4];['h1','h2','t2','t2b','e1','e2'].forEach(k=>$(k).innerHTML=D[k]);$('dt').textContent=D.date;
+V.forEach((v,i)=>{const x=80+i*295;$('cols').innerHTML+=`<div id=b${i} class=a style="left:${x}px;width:270px;bottom:${1920-1306}px;border-radius:22px 22px 0 0;background:${i==HI?'#2F6E63':'#9BC0B6'}"></div><div id=n${i} class="a k" style="left:${x}px;width:270px;text-align:center;font-size:92px;letter-spacing:-3px"></div><div id=l${i} class=a style="left:${x}px;width:270px;top:1326px;text-align:center;font-size:54px;font-weight:900">${v[0]}<div style="font-size:38px;font-weight:700;color:#6E6A64">${v[1]}</div></div>`});
+const show=(e,o,y=0,s=1)=>{e.style.opacity=o;e.style.transform=`translateY(${y}px) scale(${s})`};
+window.draw=t=>{
+ const A=eo((t-2.35)/.4),C=eo((t-10.6)/.4);
+ $('bg').style.clipPath=t<5?`inset(0 0 ${A*100}% 0)`:`inset(${(1-C)*100}% 0 0 0)`;
+ $('s1').style.opacity=1-cl((t-2.3)/.2);$('s2').style.opacity=cl((t-2.5)/.2)*(1-cl((t-10.65)/.2));$('s3').style.opacity=cl((t-10.75)/.15);
+ show($('h1'),1,0);const q=bk((t-.45)/.35);show($('h2'),cl((t-.45)/.12),0,1.25-.25*q);$('h2').style.transformOrigin='0 50%';
+ [0,1].forEach(i=>{const z=bk((t-.1-i*.18)/.4);show($('pp'+i),cl((t-i*.18)/.1+ (i?0:1)),(1-z)*120)});
+ show($('t2'),eo((t-2.5)/.4),(1-eo((t-2.5)/.4))*40);show($('t2b'),eo((t-2.75)/.4));
+ V.forEach((v,i)=>{const g=eo((t-T0[i])/.7),h=v[2]/M*640*g;$('b'+i).style.height=h+'px';$('n'+i).style.top=(1306-h-130)+'px';$('n'+i).textContent=Math.round(v[2]*g).toLocaleString()+'원';$('n'+i).style.opacity=cl((t-T0[i])/.15);$('l'+i).style.opacity=cl((t-T0[i]+.15)/.2);$('n'+i).style.color=i==HI?'#C4501B':'#1F4A42'});
+ const a=t<7.5?[D.line1,5.3]:[D.line2,7.5];$('v2').textContent=a[0];$('v2').style.color=t<7.5?'#1F4A42':'#C4501B';show($('v2'),eo((t-a[1])/.3),(1-eo((t-a[1])/.3))*30);
+ ['e1','e2','e3','e4'].forEach((e,i)=>{const z=eo((t-10.85-i*.25)/.45);show($(e),z,(1-z)*40)});
+};draw(0)</script>
