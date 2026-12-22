@@ -1,0 +1,30 @@
+{
+ "note": "렌더 파이프라인 시험, 시험 후 삭제",
+ "jobs": [
+  {
+   "type": "html",
+   "src": "render/_test/chart.html",
+   "out": "render/_test/chart.png",
+   "width": 1680,
+   "height": 896
+  },
+  {
+   "type": "reel-check",
+   "src": "tools/reel/wipes-20261221.json",
+   "out": "render/_test/reel-check.png"
+  }
+ ],
+ "results": [
+  {
+   "out": "render/_test/chart.png",
+   "ok": true,
+   "bytes": 33103
+  },
+  {
+   "out": "render/_test/reel-check.png",
+   "ok": false,
+   "error": "Command '['python3', 'tools/reel/make_reel.py', 'tools/reel/wipes-20261221.json', 'render/_test/reel-check.png', '--check']' returned non-zero exit status 1."
+  }
+ ],
+ "rendered_at_utc": "2026-12-22T14:53:57Z"
+}
