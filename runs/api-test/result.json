@@ -1,0 +1,14 @@
+{
+ "ran_at_utc": "2026-12-22T14:01:03Z",
+ "keys_present": false,
+ "search_status": 401,
+ "search_raw": {
+  "error": "{\n  \"code\" : \"ERROR\",\n  \"message\" : \"HMAC format is invalid.\",\n  \"transactionId\" : \"e034a98b-54ab-43f2-babd-997fe8bb26b1\"\n}"
+ },
+ "deeplink_input": "https://www.coupang.com/np/search?q=%EC%95%84%EA%B8%B0%EB%AC%BC%ED%8B%B0%EC%8A%88",
+ "deeplink_status": 401,
+ "deeplink_ok": false,
+ "deeplink_raw": {
+  "error": "{\n  \"code\" : \"ERROR\",\n  \"message\" : \"HMAC format is invalid.\",\n  \"transactionId\" : \"a1151174-6bda-4f8d-8a52-27e9037a5560\"\n}"
+ }
+}
