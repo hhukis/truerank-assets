@@ -1,0 +1,3 @@
+{"note": "렌더 파이프라인 시험, 시험 후 삭제", "jobs": [
+ {"type": "html", "src": "render/_test/chart.html", "out": "render/_test/chart.png", "width": 1680, "height": 896},
+ {"type": "reel-check", "src": "tools/reel/wipes-20261221.json", "out": "render/_test/reel-check.png"}]}
