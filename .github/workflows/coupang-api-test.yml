@@ -1,0 +1,59 @@
+name: coupang-api-test
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/coupang-api-test.yml"]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Call Coupang Partners API (search + deeplink)
+        env:
+          CP_ACCESS: ${{ secrets.CP_ACCESS }}
+          CP_SECRET: ${{ secrets.CP_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, hmac, json, os, time, urllib.parse, urllib.request, urllib.error
+          ak, sk = os.environ.get("CP_ACCESS",""), os.environ.get("CP_SECRET","")
+          out = {"ran_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "keys_present": bool(ak and sk)}
+          def call(method, path, query="", body=None):
+              t = time.strftime("%y%m%dT%H%M%SZ", time.gmtime())
+              sig = hmac.new(sk.encode(), (t + method + path + query).encode(), hashlib.sha256).hexdigest()
+              url = "https://api-gateway.coupang.com" + path + (("?" + query) if query else "")
+              req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, method=method,
+                  headers={"Content-Type": "application/json;charset=UTF-8",
+                           "Authorization": f"CEA algorithm=HmacSHA256, access-key={ak}, signed-date={t}, signature={sig}"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r: return r.status, json.loads(r.read())
+              except urllib.error.HTTPError as e: return e.code, {"error": e.read().decode()[:300]}
+          base = "/v2/providers/affiliate_open_api/apis/openapi/v1"
+          q = "keyword=" + urllib.parse.quote("아기물티슈") + "&limit=10"
+          s, d = call("GET", base + "/products/search", q)
+          out["search_status"] = s
+          if isinstance(d.get("data"), dict):
+              items = d["data"].get("productData", [])
+              out["search_fields"] = sorted(items[0].keys()) if items else []
+              out["search_items"] = [{k: i.get(k) for k in ("rank","productName","productPrice","isRocket","productId")} for i in items]
+          else:
+              out["search_raw"] = d
+          pid = (out.get("search_items") or [{}])[0].get("productId")
+          target = f"https://www.coupang.com/vp/products/{pid}" if pid else "https://www.coupang.com/np/search?q=" + urllib.parse.quote("아기물티슈")
+          out["deeplink_input"] = target
+          s, d = call("POST", base + "/deeplink", body={"coupangUrls": [target]})
+          out["deeplink_status"] = s
+          out["deeplink_ok"] = bool(isinstance(d.get("data"), list) and d["data"])
+          if out["deeplink_ok"]: out["deeplink_sample"] = d["data"][0]
+          if not out["deeplink_ok"]: out["deeplink_raw"] = d
+          os.makedirs("runs/api-test", exist_ok=True)
+          json.dump(out, open("runs/api-test/result.json", "w"), ensure_ascii=False, indent=1)
+          print("search", out["search_status"], "deeplink", out["deeplink_status"])
+          PY
+      - name: Commit result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs/api-test/result.json
+          git commit -m "API test result" && git push || echo "nothing to commit"
