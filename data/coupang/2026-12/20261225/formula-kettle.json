@@ -1,0 +1,111 @@
+{
+ "target_date": "2026-12-25",
+ "category": "분유포트",
+ "slug": "formula-kettle",
+ "note": "12.24 21:4x 쿠팡 수집분 중 본문 버튼 대상 상품",
+ "keywords": [
+  {
+   "keyword": "링크 대상",
+   "items": [
+    {
+     "pos": 1,
+     "name": "보아르 이지 M1",
+     "reviews": 6143,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/1519776763?itemId=28511651160&vendorItemId=95460601911"
+    },
+    {
+     "pos": 2,
+     "name": "모리츠 3 IN 1 1.2L",
+     "reviews": 2670,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/22136570?itemId=86133032&vendorItemId=3146533921"
+    },
+    {
+     "pos": 3,
+     "name": "보르르 분유포트",
+     "reviews": 1829,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/6962086794?itemId=16952940706&vendorItemId=93383260215"
+    },
+    {
+     "pos": 4,
+     "name": "리웨이 허그 1.3L",
+     "reviews": 1087,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/7118428974?itemId=17816675787&vendorItemId=92019322597"
+    },
+    {
+     "pos": 5,
+     "name": "오쿠 스마트 1.3L",
+     "reviews": 1067,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/1138522184?itemId=2109074429&vendorItemId=92834050926"
+    },
+    {
+     "pos": 6,
+     "name": "다룸 멜로우 1L",
+     "reviews": 873,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/8248083200?itemId=23741920672&vendorItemId=95032659204"
+    },
+    {
+     "pos": 7,
+     "name": "아이닉 올케어 1.6L",
+     "reviews": 711,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/8565802095?itemId=24810763412&vendorItemId=92681268064"
+    },
+    {
+     "pos": 8,
+     "name": "키친아트 자동급수 5L",
+     "reviews": 743,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/6304319350?itemId=13052896929&vendorItemId=91880379177"
+    },
+    {
+     "pos": 9,
+     "name": "이지맘마 휴대용",
+     "reviews": 615,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/8682829959?itemId=25206002465&vendorItemId=94890142530"
+    },
+    {
+     "pos": 10,
+     "name": "키친아트 자동급수 3.5L",
+     "reviews": 561,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/6304319349?itemId=13052896928&vendorItemId=91880368637"
+    },
+    {
+     "pos": 11,
+     "name": "풀무원 바른 1.3L",
+     "reviews": 476,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/8260978952?itemId=23798005816&vendorItemId=90821969927"
+    },
+    {
+     "pos": 12,
+     "name": "나리몽 2세대 휴대용",
+     "reviews": 412,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/8025187240?itemId=22427988358&vendorItemId=96272543963"
+    },
+    {
+     "pos": 13,
+     "name": "2in1 맘편한 분유포트 2L",
+     "reviews": 214,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/8631468812?itemId=25041393282&vendorItemId=91624818005"
+    },
+    {
+     "pos": 14,
+     "name": "보아르 아가맘마 1.2L",
+     "reviews": 205,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/7743811249?itemId=20841074536&vendorItemId=87908805820"
+    }
+   ]
+  }
+ ]
+}
