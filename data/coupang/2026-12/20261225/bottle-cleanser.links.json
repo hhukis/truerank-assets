@@ -1,0 +1,16 @@
+{
+ "links": {
+  "https://www.coupang.com/vp/products/8636168509?itemId=29176787851&vendorItemId=3001025153": "https://link.coupang.com/a/jKckmTfru8",
+  "https://www.coupang.com/vp/products/5653276918?itemId=9257914037&vendorItemId=85191359164": "https://link.coupang.com/a/jKckmYZdAG",
+  "https://www.coupang.com/vp/products/6224284658?itemId=13512315069&vendorItemId=3000105240": "https://link.coupang.com/a/jKckm3Z9DU",
+  "https://www.coupang.com/vp/products/6062676977?itemId=12396999850&vendorItemId=85464823815": "https://link.coupang.com/a/jKcknaZwIK",
+  "https://www.coupang.com/vp/products/5561086272?itemId=8821322143&vendorItemId=76108160721": "https://link.coupang.com/a/jKckng5Kqy",
+  "https://www.coupang.com/vp/products/9570729169?itemId=28329532775&vendorItemId=95281944829": "https://link.coupang.com/a/jKcknnoIMe",
+  "https://www.coupang.com/vp/products/2009640374?itemId=19593396162&vendorItemId=71405568502": "https://link.coupang.com/a/jKcknxTSAC"
+ },
+ "failed": {
+  "https://www.coupang.com/vp/products/7764042147?itemId=27715510436&vendorItemId=94676968855": "HTTP 200 "
+ },
+ "updated_at_utc": "2026-12-24T12:48:02Z",
+ "source": "bottle-cleanser.json"
+}
