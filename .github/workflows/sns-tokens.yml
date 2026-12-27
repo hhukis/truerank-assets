@@ -1,0 +1,58 @@
+# 인스타·스레드 토큰 점검·갱신. 장기 토큰은 60일이면 끝나므로 매달 1일·15일에 갱신한다.
+# 갱신한 토큰을 secret에 다시 저장하려면 secret GH_SECRETS_PAT(이 저장소 Secrets 읽기·쓰기 권한의 fine-grained 토큰)가 필요하다.
+# GH_SECRETS_PAT가 없으면 갱신하지 않고 점검만 한다(토큰이 죽었으면 실패 → 깃허브가 메일로 알림).
+name: sns-tokens
+on:
+  schedule:
+    - cron: "17 0 1,15 * *"   # 매달 1일·15일 09:17 KST
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "check(점검) / refresh(갱신) / threads-code(스레드 인증 코드 → 장기 토큰)"
+        required: true
+        default: check
+        type: choice
+        options: [check, refresh, threads-code]
+      code:
+        description: "threads-code일 때만: 브라우저 주소창의 code= 뒤 값(1시간·1회용)"
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: sns-tokens
+  cancel-in-progress: false
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      HAS_PAT: ${{ secrets.GH_SECRETS_PAT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decide action
+        id: a
+        run: |
+          A="${{ github.event.inputs.action }}"
+          if [ -z "$A" ]; then A=refresh; fi            # 정기 실행은 갱신
+          if [ "$A" != check ] && [ "$HAS_PAT" != true ]; then
+            echo "GH_SECRETS_PAT가 없어 새 토큰을 저장할 수 없으므로 점검만 합니다."; A=check
+          fi
+          echo "action=$A" >> "$GITHUB_OUTPUT"
+      - name: Run
+        env:
+          THREADS_AUTH_CODE: ${{ github.event.inputs.code }}
+          THREADS_APP_ID: ${{ vars.THREADS_APP_ID }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          THREADS_REDIRECT_URI: ${{ vars.THREADS_REDIRECT_URI }}
+        run: python3 tools/meta_tokens.py "${{ steps.a.outputs.action }}"
+      - name: Save new tokens to secrets
+        if: steps.a.outputs.action != 'check'
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+        run: |
+          for n in IG_ACCESS_TOKEN THREADS_ACCESS_TOKEN; do
+            f="$RUNNER_TEMP/$n"
+            if [ -s "$f" ]; then gh secret set "$n" --repo "$GITHUB_REPOSITORY" < "$f" && echo "$n 저장함"; rm -f "$f"; fi
+          done

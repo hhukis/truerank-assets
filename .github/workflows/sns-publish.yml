@@ -1,0 +1,42 @@
+# sns/queue/ 게시표가 push되면 인스타그램·스레드에 게시하고 결과를 sns/done/ 에 커밋한다.
+# 토큰은 secret IG_ACCESS_TOKEN·THREADS_ACCESS_TOKEN에서만 읽는다. 저장소가 공개라 실행 기록도 공개된다.
+name: sns-publish
+on:
+  push:
+    branches: [main]
+    paths: ["sns/queue/**"]
+  schedule:
+    - cron: "7,37 * * * *"   # not_before(예약 시각)가 있는 게시표 처리용. 게시표가 없으면 바로 끝남
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sns-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when queue is empty
+        id: q
+        run: |
+          if ls sns/queue/*.json >/dev/null 2>&1; then echo "has=1" >> "$GITHUB_OUTPUT"; else echo "게시표 없음"; fi
+      - name: Publish
+        if: steps.q.outputs.has == '1'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
+        run: python3 tools/sns_publish.py
+      - name: Commit results
+        if: always() && steps.q.outputs.has == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A sns
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "SNS results: $(ls sns/done | tail -3 | tr '\n' ' ')"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1

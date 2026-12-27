@@ -1,0 +1,82 @@
+"""인스타·스레드 토큰 점검·갱신·(스레드) 코드 교환. GitHub Actions(sns-tokens.yml)에서만 실행한다.
+새 토큰은 화면에 출력하지 않고 $RUNNER_TEMP 파일에만 쓴 뒤, 워크플로가 gh secret set으로 저장한다.
+
+사용: python3 tools/meta_tokens.py check | refresh | threads-code
+- check: 두 토큰으로 /me를 불러 살아 있는지만 본다.
+- refresh: 두 토큰을 갱신(만료 전·발급 24시간 뒤부터 가능, 갱신하면 그날부터 60일)해 파일로 남긴다.
+- threads-code: 입력 THREADS_AUTH_CODE(1시간·1회용)를 단기 → 장기 토큰으로 바꿔 파일로 남긴다.
+"""
+import json, os, sys, urllib.error, urllib.parse, urllib.request
+
+IG = "https://graph.instagram.com"
+TH = "https://graph.threads.com"
+OUT = os.environ.get("RUNNER_TEMP", "/tmp")
+
+
+def req(method, url, params):
+    data = urllib.parse.urlencode(params)
+    r = urllib.request.Request(url + ("?" + data if method == "GET" else ""), data=None if method == "GET" else data.encode(), method=method)
+    try:
+        with urllib.request.urlopen(r, timeout=60) as resp:
+            return json.loads(resp.read().decode())
+    except urllib.error.HTTPError as e:
+        try:
+            err = json.loads(e.read().decode()).get("error", {})
+            msg = f"HTTP {e.code} code={err.get('code')}: {err.get('message','')}"
+        except Exception:
+            msg = f"HTTP {e.code}"
+        for v in params.values():
+            msg = msg.replace(str(v), "***") if len(str(v)) > 20 else msg
+        raise SystemExit(msg[:300])
+
+
+def save(name, token, days):
+    print(f"::add-mask::{token}")
+    open(os.path.join(OUT, name), "w").write(token)
+    print(f"{name}: 새 토큰 준비됨(약 {days}일 유효)")
+
+
+def main(cmd):
+    ig, th = os.environ.get("IG_ACCESS_TOKEN", ""), os.environ.get("THREADS_ACCESS_TOKEN", "")
+    if cmd == "check":
+        bad = 0
+        if ig:
+            me = req("GET", IG + "/v26.0/me", {"fields": "user_id,username", "access_token": ig})
+            print("인스타 토큰 정상:", me.get("username"), me.get("user_id"))
+        else:
+            print("IG_ACCESS_TOKEN 없음"); bad += 1
+        if th:
+            me = req("GET", TH + "/v1.0/me", {"fields": "id,username", "access_token": th})
+            print("스레드 토큰 정상:", me.get("username"), me.get("id"))
+        else:
+            print("THREADS_ACCESS_TOKEN 없음"); bad += 1
+        return 1 if bad else 0
+    if cmd == "refresh":
+        if ig:
+            r = req("GET", IG + "/refresh_access_token", {"grant_type": "ig_refresh_token", "access_token": ig})
+            save("IG_ACCESS_TOKEN", r["access_token"], r.get("expires_in", 0) // 86400)
+        if th:
+            r = req("GET", TH + "/refresh_access_token", {"grant_type": "th_refresh_token", "access_token": th})
+            save("THREADS_ACCESS_TOKEN", r["access_token"], r.get("expires_in", 0) // 86400)
+        return 0
+    if cmd == "threads-code":
+        code = os.environ.get("THREADS_AUTH_CODE", "").strip()
+        if code.endswith("#_"):
+            code = code[:-2]
+        app_id, secret = os.environ.get("THREADS_APP_ID", ""), os.environ.get("THREADS_APP_SECRET", "")
+        redirect = os.environ.get("THREADS_REDIRECT_URI", "")
+        if not (code and app_id and secret and redirect):
+            raise SystemExit("THREADS_AUTH_CODE·THREADS_APP_ID·THREADS_APP_SECRET·THREADS_REDIRECT_URI 중 빠진 값이 있음")
+        print(f"::add-mask::{code}")
+        short = req("POST", TH + "/oauth/access_token", {"client_id": app_id, "client_secret": secret, "code": code,
+                                                         "grant_type": "authorization_code", "redirect_uri": redirect})
+        print("스레드 사용자 ID:", short.get("user_id"))
+        long = req("GET", TH + "/access_token", {"grant_type": "th_exchange_token", "client_secret": secret,
+                                                  "access_token": short["access_token"]})
+        save("THREADS_ACCESS_TOKEN", long["access_token"], long.get("expires_in", 0) // 86400)
+        return 0
+    raise SystemExit("알 수 없는 명령")
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "check"))
