@@ -37,9 +37,13 @@ def save(name, token, days):
 
 
 def main(cmd):
-    ig, th = os.environ.get("IG_ACCESS_TOKEN", ""), os.environ.get("THREADS_ACCESS_TOKEN", "")
+    ig, th = os.environ.get("IG_ACCESS_TOKEN", "").strip().strip("\"'"), os.environ.get("THREADS_ACCESS_TOKEN", "").strip().strip("\"'")
     if cmd == "check":
         bad = 0
+        for n, t in (("IG_ACCESS_TOKEN", ig), ("THREADS_ACCESS_TOKEN", th)):
+            if t:  # 값은 보이지 않고 형태만: 앞 2글자 종류와 길이
+                kind = {"IG": "인스타 로그인 토큰(IG…)", "EA": "페이스북 토큰(EA…)", "TH": "스레드 토큰(TH…)"}.get(t[:2], "알 수 없는 형태")
+                print(f"{n}: {kind}, {len(t)}자")
         if ig:
             me = req("GET", IG + "/v26.0/me", {"fields": "user_id,username", "access_token": ig})
             print("인스타 토큰 정상:", me.get("username"), me.get("user_id"))

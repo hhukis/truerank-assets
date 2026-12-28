@@ -260,7 +260,7 @@ def main():
     queue = sorted(glob.glob("sns/queue/*.json"))
     if not queue:
         print("게시표 없음"); return 0
-    tokens = {"instagram": os.environ.get("IG_ACCESS_TOKEN", ""), "threads": os.environ.get("THREADS_ACCESS_TOKEN", "")}
+    tokens = {k: os.environ.get(v, "").strip().strip("\"'") for k, v in (("instagram", "IG_ACCESS_TOKEN"), ("threads", "THREADS_ACCESS_TOKEN"))}
     uids = {"instagram": os.environ.get("IG_USER_ID", ""), "threads": os.environ.get("THREADS_USER_ID", "")}
     os.makedirs("sns/done", exist_ok=True)
     failed = 0
