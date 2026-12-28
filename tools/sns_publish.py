@@ -262,6 +262,17 @@ def main():
         print("게시표 없음"); return 0
     tokens = {k: os.environ.get(v, "").strip().strip("\"'") for k, v in (("instagram", "IG_ACCESS_TOKEN"), ("threads", "THREADS_ACCESS_TOKEN"))}
     uids = {"instagram": os.environ.get("IG_USER_ID", ""), "threads": os.environ.get("THREADS_USER_ID", "")}
+    global IG_HOST
+    if tokens["instagram"].startswith("EA"):
+        # 페이스북·통합 로그인 토큰: 같은 게시 엔드포인트를 graph.facebook.com에서 쓴다(인스타 사용자 ID 필요)
+        IG_HOST = "https://graph.facebook.com/" + os.environ.get("IG_API_VERSION", "v26.0")
+        if not uids["instagram"]:
+            try:
+                a = call("GET", f"{IG_HOST}/me/assigned_instagram_accounts", tokens["instagram"], {"fields": "id,username"}).get("data", [])
+                if a:
+                    uids["instagram"] = str(a[0]["id"])
+            except ApiError:
+                pass
     os.makedirs("sns/done", exist_ok=True)
     failed = 0
     for qpath in queue:
@@ -281,6 +292,8 @@ def main():
                 tok = tokens.get(p)
                 if not tok:
                     raise ApiError(f"{p} 토큰 secret이 없음")
+                if not uids[p] and p == "instagram" and IG_HOST.startswith("https://graph.facebook.com"):
+                    raise ApiError("페이스북 토큰인데 인스타 계정 ID를 못 찾음 — 변수 IG_USER_ID 필요")
                 if not uids[p]:  # 사용자 ID 변수가 없으면 토큰 주인 계정으로
                     me = call("GET", f"{IG_HOST}/me" if p == "instagram" else f"{TH_HOST}/me", tok,
                               {"fields": "user_id,username" if p == "instagram" else "id,username"})

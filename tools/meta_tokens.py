@@ -51,8 +51,17 @@ def main(cmd):
             print("페이스북 토큰 권한:", ", ".join(p["permission"] for p in perms if p.get("status") == "granted"))
             acc = req("GET", FB + "/me/accounts", {"fields": "instagram_business_account{id,username}", "access_token": ig}).get("data", [])
             igs = [a["instagram_business_account"] for a in acc if a.get("instagram_business_account")]
-            print("연결된 페이지 수:", len(acc), "/ 인스타 계정:", ", ".join(f"{x.get('username')} {x.get('id')}" for x in igs) or "없음")
-            bad += 1
+            print("연결된 페이지 수:", len(acc), "/ 페이지 연결 인스타 계정:", ", ".join(f"{x.get('username')} {x.get('id')}" for x in igs) or "없음")
+            # 통합 로그인(Unified login) 토큰이면 배정된 인스타 계정이 여기 나온다
+            try:
+                asg = req("GET", FB + "/me/assigned_instagram_accounts", {"fields": "id,username", "access_token": ig}).get("data", [])
+                print("통합 로그인 배정 인스타 계정:", ", ".join(f"{x.get('username')} {x.get('id')}" for x in asg) or "없음")
+                if not asg and not igs:
+                    bad += 1
+            except SystemExit as e:
+                print("통합 로그인 배정 계정 조회 실패:", e)
+                if not igs:
+                    bad += 1
         elif ig:
             me = req("GET", IG + "/v26.0/me", {"fields": "user_id,username", "access_token": ig})
             print("인스타 토큰 정상:", me.get("username"), me.get("user_id"))
@@ -65,7 +74,9 @@ def main(cmd):
             print("THREADS_ACCESS_TOKEN 없음"); bad += 1
         return 1 if bad else 0
     if cmd == "refresh":
-        if ig:
+        if ig.startswith("EA"):
+            print("인스타 토큰이 페이스북(통합 로그인) 토큰이라 ig_refresh_token 갱신 대상이 아님 — 건너뜀(근거 부족: 이 토큰의 만료·갱신 방식은 대시보드 구성 미리 보기에서 확인)")
+        elif ig:
             r = req("GET", IG + "/refresh_access_token", {"grant_type": "ig_refresh_token", "access_token": ig})
             save("IG_ACCESS_TOKEN", r["access_token"], r.get("expires_in", 0) // 86400)
         if th:
