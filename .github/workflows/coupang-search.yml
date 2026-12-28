@@ -1,0 +1,31 @@
+# data/lego-rank/*.keywords.txt가 push되면 쿠팡파트너스 검색 결과를 .results.json으로 커밋한다. 키는 Actions secret에서만 읽는다.
+name: coupang-search
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/lego-rank/*.keywords.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: coupang-search
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search
+        env:
+          CP_ACCESS: ${{ secrets.CP_ACCESS }}
+          CP_SECRET: ${{ secrets.CP_SECRET }}
+        run: python3 tools/coupang_search.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/lego-rank
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "Coupang search: $(git diff --cached --name-only | tr '\n' ' ')"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done; exit 1
