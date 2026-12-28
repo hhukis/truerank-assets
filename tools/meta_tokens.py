@@ -62,6 +62,12 @@ def main(cmd):
                 print("통합 로그인 배정 계정 조회 실패:", e)
                 if not igs:
                     bad += 1
+            uid = os.environ.get("IG_USER_ID") or "17841451149957241"
+            try:  # 게시하지 않고 게시 한도만 읽어 계정 접근 여부를 본다
+                lim = req("GET", f"{FB}/{uid}/content_publishing_limit", {"fields": "quota_usage,config", "access_token": ig})
+                print("인스타 계정", uid, "게시 한도 조회 성공:", json.dumps(lim.get("data", lim), ensure_ascii=False)[:200])
+            except SystemExit as e:
+                print("인스타 계정", uid, "게시 한도 조회 실패:", e)
         elif ig:
             me = req("GET", IG + "/v26.0/me", {"fields": "user_id,username", "access_token": ig})
             print("인스타 토큰 정상:", me.get("username"), me.get("user_id"))
