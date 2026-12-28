@@ -44,7 +44,16 @@ def main(cmd):
             if t:  # 값은 보이지 않고 형태만: 앞 2글자 종류와 길이
                 kind = {"IG": "인스타 로그인 토큰(IG…)", "EA": "페이스북 토큰(EA…)", "TH": "스레드 토큰(TH…)"}.get(t[:2], "알 수 없는 형태")
                 print(f"{n}: {kind}, {len(t)}자")
-        if ig:
+        if ig.startswith("EA"):
+            # 페이스북 로그인 방식 토큰: 개인 이름은 출력하지 않고 권한·연결된 인스타 계정만 본다
+            FB = "https://graph.facebook.com/v26.0"
+            perms = req("GET", FB + "/me/permissions", {"access_token": ig}).get("data", [])
+            print("페이스북 토큰 권한:", ", ".join(p["permission"] for p in perms if p.get("status") == "granted"))
+            acc = req("GET", FB + "/me/accounts", {"fields": "instagram_business_account{id,username}", "access_token": ig}).get("data", [])
+            igs = [a["instagram_business_account"] for a in acc if a.get("instagram_business_account")]
+            print("연결된 페이지 수:", len(acc), "/ 인스타 계정:", ", ".join(f"{x.get('username')} {x.get('id')}" for x in igs) or "없음")
+            bad += 1
+        elif ig:
             me = req("GET", IG + "/v26.0/me", {"fields": "user_id,username", "access_token": ig})
             print("인스타 토큰 정상:", me.get("username"), me.get("user_id"))
         else:
