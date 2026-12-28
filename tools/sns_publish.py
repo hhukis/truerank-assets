@@ -273,6 +273,14 @@ def main():
                     uids["instagram"] = str(a[0]["id"])
             except ApiError:
                 pass
+        if not uids["instagram"]:  # 페이스북 페이지에 연결된 인스타 비즈니스 계정
+            try:
+                acc = call("GET", f"{IG_HOST}/me/accounts", tokens["instagram"], {"fields": "instagram_business_account"}).get("data", [])
+                ids = [a["instagram_business_account"]["id"] for a in acc if a.get("instagram_business_account")]
+                if ids:
+                    uids["instagram"] = str(ids[0])
+            except ApiError:
+                pass
     os.makedirs("sns/done", exist_ok=True)
     failed = 0
     for qpath in queue:
