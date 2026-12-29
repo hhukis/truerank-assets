@@ -1,7 +1,0 @@
-{"jobs": [
- {"type": "html", "src": "render/20261231/guide-birth-prep-2027-card.html", "out": "2026-12/guide-birth-prep-2027-card.jpg", "width": 1080, "height": 1350},
- {"type": "html", "src": "html/2026-12/guide-birth-prep-2027_20261230.html", "out": "render/check/guide-birth-prep-2027-pc.png", "width": 1280, "height": 3600, "wait_ms": 1200},
- {"type": "html", "src": "html/2026-12/guide-birth-prep-2027_20261230.html", "out": "render/check/guide-birth-prep-2027-m.png", "width": 390, "height": 3600, "wait_ms": 1200},
- {"type": "reel-check", "src": "tools/reel/guide-birth-prep-2027-20261230.json", "out": "render/check/guide-birth-prep-2027-reel.png"},
- {"type": "reel", "src": "tools/reel/guide-birth-prep-2027-20261230.json", "out": "2026-12/guide-birth-prep-2027-reel-20261230.mp4"}
-]}

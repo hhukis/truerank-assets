@@ -1,0 +1,65 @@
+{
+ "jobs": [
+  {
+   "type": "html",
+   "src": "render/20261231/guide-birth-prep-2027-card.html",
+   "out": "2026-12/guide-birth-prep-2027-card.jpg",
+   "width": 1080,
+   "height": 1350
+  },
+  {
+   "type": "html",
+   "src": "html/2026-12/guide-birth-prep-2027_20261230.html",
+   "out": "render/check/guide-birth-prep-2027-pc.png",
+   "width": 1280,
+   "height": 3600,
+   "wait_ms": 1200
+  },
+  {
+   "type": "html",
+   "src": "html/2026-12/guide-birth-prep-2027_20261230.html",
+   "out": "render/check/guide-birth-prep-2027-m.png",
+   "width": 390,
+   "height": 3600,
+   "wait_ms": 1200
+  },
+  {
+   "type": "reel-check",
+   "src": "tools/reel/guide-birth-prep-2027-20261230.json",
+   "out": "render/check/guide-birth-prep-2027-reel.png"
+  },
+  {
+   "type": "reel",
+   "src": "tools/reel/guide-birth-prep-2027-20261230.json",
+   "out": "2026-12/guide-birth-prep-2027-reel-20261230.mp4"
+  }
+ ],
+ "results": [
+  {
+   "out": "2026-12/guide-birth-prep-2027-card.jpg",
+   "ok": true,
+   "bytes": 139664
+  },
+  {
+   "out": "render/check/guide-birth-prep-2027-pc.png",
+   "ok": true,
+   "bytes": 559935
+  },
+  {
+   "out": "render/check/guide-birth-prep-2027-m.png",
+   "ok": true,
+   "bytes": 312909
+  },
+  {
+   "out": "render/check/guide-birth-prep-2027-reel.png",
+   "ok": true,
+   "bytes": 144940
+  },
+  {
+   "out": "2026-12/guide-birth-prep-2027-reel-20261230.mp4",
+   "ok": true,
+   "bytes": 692498
+  }
+ ],
+ "rendered_at_utc": "2026-12-29T21:56:13Z"
+}
