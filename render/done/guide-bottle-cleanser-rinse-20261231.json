@@ -25,5 +25,28 @@
    "src": "tools/reel/guide-bottle-cleanser-rinse-20261231.json",
    "out": "2026-12/guide-bottle-cleanser-rinse-reel-20261231.mp4"
   }
- ]
+ ],
+ "results": [
+  {
+   "out": "2026-12/guide-bottle-cleanser-rinse-card.jpg",
+   "ok": true,
+   "bytes": 138746
+  },
+  {
+   "out": "render/check/guide-bottle-cleanser-rinse-m.png",
+   "ok": true,
+   "bytes": 571990
+  },
+  {
+   "out": "render/check/guide-bottle-cleanser-rinse-reel.png",
+   "ok": true,
+   "bytes": 147126
+  },
+  {
+   "out": "2026-12/guide-bottle-cleanser-rinse-reel-20261231.mp4",
+   "ok": true,
+   "bytes": 659095
+  }
+ ],
+ "rendered_at_utc": "2026-12-29T22:46:29Z"
 }
