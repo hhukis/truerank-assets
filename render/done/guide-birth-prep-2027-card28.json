@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "type": "html",
+   "src": "render/20261231/guide-birth-prep-2027-card.html",
+   "out": "2026-12/guide-birth-prep-2027-card.jpg",
+   "width": 1080,
+   "height": 1350
+  }
+ ],
+ "results": [
+  {
+   "out": "2026-12/guide-birth-prep-2027-card.jpg",
+   "ok": true,
+   "bytes": 138690
+  }
+ ],
+ "rendered_at_utc": "2026-12-29T23:42:11Z"
+}
