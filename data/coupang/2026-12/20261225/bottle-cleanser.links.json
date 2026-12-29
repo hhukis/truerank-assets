@@ -9,8 +9,8 @@
   "https://www.coupang.com/vp/products/2009640374?itemId=19593396162&vendorItemId=71405568502": "https://link.coupang.com/a/jKcknxTSAC"
  },
  "failed": {
-  "https://www.coupang.com/vp/products/7764042147?itemId=27715510436&vendorItemId=94676968855": "HTTP 200 "
+  "https://www.coupang.com/vp/products/7764042147?itemId=27715510436&vendorItemId=94676968855": "HTTP 200 url convert failed"
  },
- "updated_at_utc": "2026-12-24T12:48:02Z",
+ "updated_at_utc": "2026-12-29T12:45:29Z",
  "source": "bottle-cleanser.json"
 }
