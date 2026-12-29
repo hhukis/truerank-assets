@@ -1,0 +1,514 @@
+<div id="truerank-ranking">
+<style>
+#truerank-ranking{
+  --tr-green:#2F6E63;
+  --tr-green-dark:#1F4A42;
+  --tr-cream:#F8F5EE;
+  --tr-cream2:#F3EFE6;
+  --tr-line:#E3DCCF;
+  --tr-text:#242322;
+  --tr-sub:#77736D;
+  --tr-white:#FFFFFF;
+  --tr-warn:#8A5A00;
+  --tr-warn-bg:#FDF1D6;
+  --tr-warn-line:#EBD9A6;
+  width:100%; max-width:1120px; margin:0 auto; padding:0 24px 80px;
+  box-sizing:border-box; color:var(--tr-text);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  word-break:keep-all; line-height:1.6;
+}
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:40px; padding:58px 54px 42px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:24px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:42px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:13px; line-height:1.5; font-weight:800; letter-spacing:.12em; }
+.tr-updated{ color:var(--tr-green); font-size:12px; line-height:1.5; text-align:right; font-weight:800; letter-spacing:.1em; }
+.tr-intro h1{ max-width:650px; margin:0 0 22px; color:var(--tr-green); font-size:54px; line-height:1.08; letter-spacing:-.045em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 0 14px !important; color:var(--tr-text); font-size:21px; line-height:1.5; font-weight:800; letter-spacing:-.025em; }
+.tr-intro-desc{ max-width:790px; margin:0 !important; color:var(--tr-sub); font-size:16px; line-height:1.8; font-weight:400; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:38px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:21px 10px 19px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat strong, .tr-stat b{ display:block; color:var(--tr-green); font-size:26px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11px; font-weight:700; letter-spacing:.08em; }
+.tr-section{ padding-top:72px; }
+.tr-section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:26px; }
+.tr-section-no{ margin-bottom:10px; color:var(--tr-green); font-size:12px; font-weight:800; letter-spacing:.15em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:34px; line-height:1.2; letter-spacing:-.04em; font-weight:850; }
+.tr-section-desc{ max-width:620px; margin:8px 0 0 !important; color:var(--tr-sub); font-size:15px; line-height:1.7; }
+
+/* 결론 콜아웃 */
+.tr-callout{ padding:32px 34px; background:var(--tr-green); border-radius:20px; color:#fff; }
+.tr-callout-title{ margin-bottom:16px; font-size:12px; font-weight:900; letter-spacing:.12em; color:rgba(255,255,255,.75); }
+.tr-callout ul{ margin:0; padding-left:0; list-style:none; }
+.tr-callout li{ position:relative; margin-bottom:12px; padding-left:20px; font-size:15px; line-height:1.7; }
+.tr-callout li:last-child{ margin-bottom:0; }
+.tr-callout li::before{ content:"·"; position:absolute; left:0; color:rgba(255,255,255,.6); font-weight:900; }
+.tr-callout li strong{ font-weight:800; }
+.tr-callout-tip{ margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.2); font-size:13px; line-height:1.7; color:rgba(255,255,255,.85); }
+
+/* 비교표 */
+.tr-compare-wrap{ overflow-x:auto; border:1px solid var(--tr-line); border-radius:16px; background:#fff; -webkit-overflow-scrolling:touch; }
+.tr-compare-table{ width:100%; min-width:820px; border-collapse:collapse; font-size:13px; }
+.tr-compare-table th{ position:sticky; top:0; padding:14px 14px; color:#fff; background:var(--tr-green); font-size:11.5px; font-weight:800; letter-spacing:.03em; text-align:left; white-space:nowrap; }
+.tr-compare-table td{ padding:14px 14px; border-bottom:1px solid var(--tr-line); color:var(--tr-text); vertical-align:top; }
+.tr-compare-table tr:last-child td{ border-bottom:0; }
+.tr-compare-table tr:nth-child(even){ background:var(--tr-cream); }
+.tr-compare-table td.tr-box-name{ font-weight:800; color:var(--tr-green-dark); white-space:nowrap; }
+.tr-compare-table td.tr-fee-free{ color:var(--tr-green); font-weight:700; }
+.tr-compare-note{ margin-top:14px; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+
+/* 당첨방식 뱃지 */
+.tr-badge{ display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+.tr-badge-100{ color:var(--tr-green-dark); background:#EAF1EE; }
+.tr-badge-draw{ color:var(--tr-warn); background:var(--tr-warn-bg); }
+.tr-badge-fcfs{ color:#8A3B2E; background:#FBE7E2; }
+
+/* 당첨방식 그룹 */
+.tr-method-group{ margin-bottom:44px; }
+.tr-method-group:last-child{ margin-bottom:0; }
+.tr-method-group-head{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.tr-method-group-title{ font-size:18px; font-weight:850; color:var(--tr-text); letter-spacing:-.02em; }
+.tr-method-group-desc{ margin:4px 0 0; color:var(--tr-sub); font-size:13px; line-height:1.7; }
+.tr-guide-list{ overflow:hidden; background:#fff; border:1px solid var(--tr-line); border-radius:15px; }
+.tr-guide-row{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(90px,.7fr) minmax(120px,.85fr) minmax(90px,.6fr) 132px; align-items:center; min-height:88px; border-bottom:1px solid var(--tr-line); gap:8px; }
+.tr-guide-row:last-child{ border-bottom:0; }
+.tr-guide-name{ padding:16px 12px 16px 22px; }
+.tr-guide-name strong{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-name span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11.5px; line-height:1.5; font-weight:500; }
+.tr-guide-data{ padding:16px 8px; }
+.tr-guide-data span{ display:block; margin-bottom:3px; color:var(--tr-sub); font-size:9px; font-weight:700; letter-spacing:.06em; }
+.tr-guide-data strong{ display:block; color:var(--tr-text); font-size:13px; font-weight:700; line-height:1.4; }
+.tr-guide-action{ padding:16px 20px 16px 8px; }
+.tr-guide-cta{ display:flex; align-items:center; justify-content:center; width:100%; padding:11px 10px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:8px; text-decoration:none !important; font-size:11.5px; font-weight:800; transition:opacity .2s ease; }
+.tr-guide-cta:hover{ opacity:.75; }
+
+/* 꿀팁 노트 */
+.tr-note{ margin-top:0; padding:26px 30px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-note-title{ margin-bottom:10px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.1em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-note ol, .tr-note ul{ margin:0; padding-left:18px; }
+.tr-note li{ margin-bottom:10px; color:var(--tr-text); font-size:13.5px; line-height:1.8; }
+.tr-note li:last-child{ margin-bottom:0; }
+.tr-note li strong{ color:var(--tr-green-dark); font-weight:800; }
+
+/* FAQ */
+.tr-faq{ border-top:1px solid var(--tr-line); }
+.tr-faq-item{ padding:22px 4px; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ display:flex; gap:10px; margin-bottom:10px; color:var(--tr-green-dark); font-size:15px; font-weight:800; line-height:1.5; }
+.tr-faq-q span{ flex:none; color:var(--tr-green); font-weight:900; }
+.tr-faq-a{ display:flex; gap:10px; color:var(--tr-sub); font-size:14px; line-height:1.8; }
+.tr-faq-a span{ flex:none; color:var(--tr-sub); font-weight:900; }
+
+/* 경고 박스 */
+.tr-warning{ padding:30px 32px; background:var(--tr-warn-bg); border:1px solid var(--tr-warn-line); border-radius:18px; }
+.tr-warning-title{ display:flex; align-items:center; gap:8px; margin-bottom:14px; color:var(--tr-warn); font-size:15px; font-weight:850; }
+.tr-warning p{ margin:0 0 12px !important; color:#6B5233; font-size:13.5px; line-height:1.85; }
+.tr-warning p:last-child{ margin-bottom:0 !important; }
+.tr-warning-law{ margin-top:16px; padding:18px 20px; background:#fff; border:1px solid var(--tr-warn-line); border-radius:12px; }
+.tr-warning-law p{ color:var(--tr-sub); font-size:12.5px; margin-bottom:8px !important; }
+.tr-warning-steps{ margin-top:16px; padding-left:20px; }
+.tr-warning-steps li{ margin-bottom:8px; color:#6B5233; font-size:13.5px; line-height:1.8; }
+
+/* 관련 랭킹 (내부링크) */
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.tr-link-chip{ padding:9px 16px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:30px; font-size:12.5px; font-weight:700; text-decoration:none !important; }
+
+/* 해시태그 */
+.tr-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.tr-tag{ padding:7px 14px; color:var(--tr-green-dark); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:700; }
+
+.tr-disclosure{ margin-top:70px; padding-top:26px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:12px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.12em; }
+.tr-disclosure p{ margin:0 0 8px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+
+@media(max-width:760px){
+  #truerank-ranking{ padding:0 18px 60px; }
+  .tr-intro{ margin-top:28px; padding:32px 26px 28px; border-radius:18px; }
+  .tr-intro-meta{ margin-bottom:34px; }
+  .tr-eyebrow, .tr-updated{ font-size:10px; }
+  .tr-intro h1{ max-width:100%; margin-bottom:20px; font-size:34px; line-height:1.16; letter-spacing:-.04em; }
+  .tr-intro-subtitle{ margin-bottom:12px !important; font-size:17px; line-height:1.55; }
+  .tr-intro-desc{ font-size:14px; line-height:1.8; }
+  .tr-stats{ margin-top:30px; }
+  .tr-stat{ padding:17px 4px; }
+  .tr-stat strong, .tr-stat b{ font-size:19px; }
+  .tr-stat span{ font-size:9px; }
+  .tr-section{ padding-top:52px; }
+  .tr-section-head{ display:block; margin-bottom:18px; }
+  .tr-section-title{ font-size:26px; }
+  .tr-section-desc{ font-size:13px; }
+  .tr-callout{ padding:26px 22px; border-radius:16px; }
+  .tr-callout li{ font-size:14px; }
+  .tr-guide-row{ grid-template-columns:1fr; padding:18px 16px; gap:10px; }
+  .tr-guide-name{ padding:0; }
+  .tr-guide-data{ padding:0; display:inline-block; width:47%; vertical-align:top; }
+  .tr-guide-action{ padding:6px 0 0; }
+  .tr-warning{ padding:24px 22px; border-radius:14px; }
+  .tr-faq-q, .tr-faq-a{ font-size:13.5px; }
+}
+
+/* v2 · 2026.11.27 가독성 보정 */
+.tr-callout ul, .tr-callout li{ list-style:none !important; }
+.tr-callout ul{ padding-left:0 !important; margin-left:0 !important; }
+.tr-guide-name b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-data b{ display:block; color:var(--tr-text); font-size:13.5px; font-weight:700; line-height:1.45; }
+.tr-guide-cta{ white-space:nowrap; }
+.tr-guide-row{ grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.7fr) 104px; }
+.tr-guide-action{ padding:16px 18px 16px 4px; }
+.tr-compare-table{ min-width:0; font-size:12.5px; }
+.tr-compare-table th{ padding:12px 10px; }
+.tr-compare-table td{ padding:12px 10px; line-height:1.55; }
+.tr-compare-table td.tr-box-name{ white-space:normal; min-width:118px; }
+.tr-compare-table td.tr-box-name a{ display:block; }
+.tr-verify{ display:inline-block; margin-top:5px; padding:2px 8px; border-radius:20px; font-size:10.5px; line-height:1.6; font-weight:800; letter-spacing:0; white-space:nowrap; vertical-align:middle; }
+.tr-verify-ok{ color:var(--tr-green-dark); background:#EAF1EE; border:1px solid #CFE0D9; }
+.tr-verify-na{ color:#7A746C; background:#F1EEE8; border:1px dashed #CFC7B8; }
+.tr-guide-name span.tr-verify{ display:inline-block; width:auto; margin:6px 0 2px; font-size:10.5px; font-weight:800; }
+.tr-verify-legend{ margin:0 0 14px; padding:14px 16px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:12px; color:var(--tr-sub); font-size:12.5px; line-height:2; }
+.tr-verify-legend .tr-verify{ margin:0 6px 0 0; }
+@media(max-width:760px){
+  .tr-intro-meta{ flex-direction:column; gap:6px; margin-bottom:26px; }
+  .tr-updated{ text-align:left; }
+  .tr-updated br{ display:none; }
+  .tr-guide-row{ grid-template-columns:1fr 1fr; padding:16px; gap:10px 12px; min-height:0; }
+  .tr-guide-name{ grid-column:1 / -1; }
+  .tr-guide-data{ display:block; width:auto; }
+  .tr-guide-action{ grid-column:1 / -1; padding:2px 0 0; }
+  .tr-guide-cta{ padding:9px 10px; }
+  .tr-compare-wrap{ overflow:visible; border:0; border-radius:0; background:transparent; }
+  .tr-compare-table, .tr-compare-table tbody{ display:block; width:100%; }
+  .tr-compare-table thead{ display:none; }
+  .tr-compare-table tr{ display:block; margin-bottom:10px; padding:14px 16px 12px; background:#fff !important; border:1px solid var(--tr-line); border-radius:14px; }
+  .tr-compare-table td{ display:flex; gap:12px; padding:3px 0; border:0; font-size:13px; }
+  .tr-compare-table td::before{ content:attr(data-label); flex:0 0 58px; color:var(--tr-sub); font-size:11.5px; font-weight:700; }
+  .tr-compare-table td.tr-box-name{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-bottom:6px; padding-bottom:8px; border-bottom:1px solid var(--tr-line); font-size:15px; }
+  .tr-compare-table td.tr-box-name::before{ content:none; }
+  .tr-compare-table td.tr-box-name a{ display:inline; }
+  .tr-compare-table td.tr-box-name .tr-verify{ margin:0; }
+}
+#truerank-ranking .tr-note a, #truerank-ranking .tr-faq-a a, #truerank-ranking .tr-section-desc a{ color:var(--tr-green-dark); font-weight:800; text-decoration:underline; }
+</style>
+<!-- ============ INTRO ============ -->
+<div class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">SEASON &middot; 2027 CHECKLIST &middot; TRUE GUIDE</div>
+<div class="tr-updated">✅ 최종 업데이트 &middot; 2026.12.31<br />(공식 자료 기준 정리)</div>
+</div>
+<h1>2027 출산준비물,<br />언제 무엇을 살까</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">한 번에 다 사지 마세요 &mdash; 퇴원 날 꼭 필요한 것부터, 나머지는 출산 뒤에</p>
+<p class="tr-intro-desc" data-ke-size="size16">출산준비물은 품목보다 &lsquo;언제 사느냐&rsquo;가 더 헷갈립니다. 이 글은 법으로 정해진 것(카시트), 질병관리청이 권하는 잠자리 기준, 식약처의 분유 조제 기준, 그리고 2027년에 바뀌는 출산 지원금을 시기별로 묶었습니다. &lsquo;출산준비물 리스트&rsquo;&middot;&lsquo;출산준비물 체크리스트&rsquo;&middot;&lsquo;신생아 준비물&rsquo;로 찾으셨다면 같은 내용입니다. 전체 품목 목록은 <a href="https://true-rank.tistory.com/16">신생아 준비물 총정리</a>에, 이 글은 순서와 기준만 담았습니다.</p>
+<div class="tr-stats">
+<div class="tr-stat"><b>6세 미만</b><span>카시트(유아보호용 장구) 장착 의무</span></div>
+<div class="tr-stat"><b>2년</b><span>첫만남이용권 사용 기간 (2024년 이후 출생아)</span></div>
+<div class="tr-stat"><b>2027.7</b><span>아이맞이지원금 시행 (1월 출생아부터 소급)</span></div>
+</div>
+</div>
+<!-- ============ SECTION 01 : 결론 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 01</div>
+<h2 class="tr-section-title" data-ke-size="size26">한눈에 보는 결론</h2>
+<p class="tr-section-desc" data-ke-size="size16">바쁘시면 이 다섯 줄만 기억하세요.</p>
+</div>
+</div>
+<div class="tr-callout">
+<div class="tr-callout-title">TL;DR</div>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>퇴원 전에 꼭: 카시트</b> &mdash; 6세 미만 영유아를 차에 태우면 유아보호용 장구를 장착해야 합니다(도로교통법 제50조). 병원에서 집에 오는 첫 차부터 해당됩니다.</li>
+<li><b>잠자리는 단단하고 비어 있게</b> &mdash; 질병관리청은 똑바로 눕혀 재우고, 폭신한 매트리스&middot;베개&middot;인형을 침대에 두지 말라고 권합니다. 침대 범퍼&middot;베개는 &lsquo;사지 않아도 되는 것&rsquo;에 가깝습니다.</li>
+<li><b>수유용품은 수유 방식이 정해진 뒤</b> &mdash; 분유를 탄다면 물은 끓여서 70℃ 이상으로 식혀 씁니다(식약처). 젖병&middot;분유포트&middot;젖병세정제는 출산 뒤 필요량을 보고 늘려도 늦지 않습니다.</li>
+<li><b>신생아용은 적게</b> &mdash; 1단계 기저귀&middot;신생아 옷은 금방 작아집니다. 처음엔 소량만 사고 아이 몸무게에 맞춰 바꾸세요.</li>
+<li><b>2027년 지원금이 바뀝니다</b> &mdash; 첫만남이용권&middot;부모급여&middot;아동수당이 2027년 7월부터 아이맞이지원금&middot;아동기본수당으로 개편되고, 2027년 1월 1일 출생아부터 소급 적용됩니다(정책브리핑, 2026.12.04).</li>
+</ul>
+<div class="tr-callout-tip">▶ 아래 시기별 표의 &lsquo;미뤄도 되는 것&rsquo;만 지켜도 첫 장바구니가 절반 가까이 가벼워집니다. 품목별 가격 비교는 RELATED의 랭킹 글에서 매주 갱신합니다.</div>
+</div>
+</div>
+<!-- ============ SECTION 02 : 시기별 체크리스트 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 02</div>
+<h2 class="tr-section-title" data-ke-size="size26">시기별 체크리스트</h2>
+<p class="tr-section-desc" data-ke-size="size16">공식 기준이 있는 항목에는 배지를 달았습니다. 배지가 없는 &lsquo;시기&rsquo;는 트루랭크가 정리한 권장 순서입니다.</p>
+</div>
+</div>
+<div class="tr-verify-legend"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span> 2026.12.30 공공기관 자료에서 직접 확인한 항목 <br /><span class="tr-verify tr-verify-na">근거 부족</span> 이번에 공식 원문을 찾지 못한 항목</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>시기</th>
+<th>먼저 준비할 것</th>
+<th>이유</th>
+<th>미뤄도 되는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="시기">출산 1~2달 전</td>
+<td data-label="준비할 것">카시트(신생아용), 아기 잠자리(단단한 매트리스), 배냇저고리&middot;속싸개 몇 벌과 첫 세탁</td>
+<td data-label="이유">카시트는 퇴원 날부터 필요하고 장착 연습이 필요합니다. 옷&middot;속싸개는 미리 빨아 두면 출산 직후가 편합니다.<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="미뤄도 되는 것">침대 범퍼&middot;아기 베개&middot;장식용 인형(잠자리에 두지 않는 것이 권고)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="시기">출산 2~4주 전</td>
+<td data-label="준비할 것">출산 가방, 신생아 1단계 기저귀 소량, 물티슈, 체온계, 세탁세제</td>
+<td data-label="이유">입원&middot;조리 기간에 바로 쓰는 소모품입니다. 기저귀는 아이 몸무게에 따라 단계가 금방 바뀝니다.</td>
+<td data-label="미뤄도 되는 것">기저귀 대용량 박스, 2단계 이상 기저귀</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="시기">퇴원 날</td>
+<td data-label="준비할 것">카시트 장착, 겉싸개, 계절에 맞는 겉옷</td>
+<td data-label="이유">6세 미만은 유아보호용 장구를 장착해야 합니다(도로교통법 제50조).<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="미뤄도 되는 것">유모차(외출이 잦아지는 시기에)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="시기">집에 온 첫 주</td>
+<td data-label="준비할 것">아기욕조, 목욕 수건, 보습제, 방 온도계&middot;습도계</td>
+<td data-label="이유">질병관리청은 아기 방 온도를 22~24도 정도로 권합니다. 겨울 습도&middot;보습은 <a href="https://true-rank.tistory.com/23">겨울 아기방 습도 가이드</a> 참고.<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="미뤄도 되는 것">바디워시&middot;샴푸 대용량, 목욕 장난감</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="시기">출산 후 2~4주</td>
+<td data-label="준비할 것">수유 방식에 맞춘 젖병 추가, 분유포트, 젖병세정제</td>
+<td data-label="이유">모유&middot;분유&middot;혼합 중 무엇이 될지 정해진 뒤 필요한 수량이 보입니다.</td>
+<td data-label="미뤄도 되는 것">젖병 소독기 등 부피 큰 가전(필요성 확인 후)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ &lsquo;출산 1~2달 전&rsquo; 같은 시기 구분과 미뤄도 되는 품목은 트루랭크의 권장 순서이며 공식 기준이 아닙니다. 조산 가능성이 있거나 다태아라면 담당 의료진과 상의해 더 일찍 준비하세요.</p>
+</div>
+<!-- ============ SECTION 03 : 공식 기준 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 03</div>
+<h2 class="tr-section-title" data-ke-size="size26">기준이 정해진 준비물 4가지</h2>
+<p class="tr-section-desc" data-ke-size="size16">취향이 아니라 법이나 보건당국 권고가 있는 항목입니다.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>준비물</th>
+<th>기준</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="준비물">카시트<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기준">6세 미만 영유아는 유아보호용 장구를 장착한 뒤 좌석안전띠를 매야 합니다. 위반하면 20만 원 이하 과태료 대상입니다. 6~13세도 보호장구 사용이 권장됩니다.</td>
+<td data-label="출처">도로교통법 제50조, 법제처 찾기쉬운 생활법령정보</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="준비물">아기 잠자리<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기준">생후 1년까지 똑바로 눕혀 재우기, 폭신한 매트리스 쓰지 않기, 베개&middot;폭신한 인형&middot;장난감 두지 않기, 적어도 6개월(가능하면 1년)은 같은 방에서 따로 잠자리. 이불보다 따뜻한 옷&middot;수면조끼.</td>
+<td data-label="출처">질병관리청 국가건강정보포털 &lsquo;영아돌연사증후군&rsquo;(2026.05 업데이트)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="준비물"><a style="color: inherit; text-decoration: none;" href="https://true-rank.tistory.com/21">분유포트</a>&middot;분유 물<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기준">먹는 물을 끓여서 70℃ 이상으로 식혀 분유를 탑니다. 먹다 남긴 분유는 버립니다. 미국 CDC는 탄 분유를 2시간 안에, 먹이기 시작했다면 1시간 안에 쓰라고 안내합니다.</td>
+<td data-label="출처">식품의약품안전처 &lsquo;영&middot;유아용식품의 올바른 사용을 위한 소비자가이드&rsquo;, 미국 CDC(2026.05 검토)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="준비물">방 온도계<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기준">방 온도는 22~24도 정도가 권장됩니다. 과열을 피하려면 이불을 덮기보다 옷&middot;수면조끼로 체온을 맞춥니다.</td>
+<td data-label="출처">질병관리청 국가건강정보포털 &lsquo;영아돌연사증후군&rsquo;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 카시트의 신생아 장착 방향(뒤보기 등)과 나이별 기준은 이번에 공식 원문을 확인하지 못했습니다(근거 부족). 제품 설명서의 체중&middot;키 기준을 따르세요. 분유 조제의 70℃ 기준은 식약처 2007년 소비자가이드 문구이며, 분유 제품 포장의 조제법도 함께 확인하세요.</p>
+</div>
+<!-- ============ SECTION 04 : 지원금 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 04</div>
+<h2 class="tr-section-title" data-ke-size="size26">2027년 출산 지원금, 무엇이 바뀌나</h2>
+<p class="tr-section-desc" data-ke-size="size16">2027년 예산 확정(2026.12) 내용입니다. 신청 방법은 복지로&middot;정부24에서 확인하세요.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>구분</th>
+<th>2026년까지 (기존)</th>
+<th>2027년 개편</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="구분">출생 지원<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기존">첫만남이용권: 첫째 200만 원, 둘째 이상 300만 원. 2024년 이후 출생아는 출생일(주민등록일)로부터 2년간 사용</td>
+<td data-label="2027 개편">아이맞이지원금: 첫째 1,000만 원, 둘째 1,200만 원, 셋째 이상 1,500만 원(우대지역 각 500만 원 추가). 분기별 4회 나눠 지급 예정</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="구분">월 수당<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기존">부모급여&middot;아동수당</td>
+<td data-label="2027 개편">아동기본수당: 13세 미만, 기본지역 월 20만 원&middot;우대지역 월 30만 원(절반 현금, 절반 지역사랑상품권 등). 0~1세 가정 보육 아동은 월 30만 원 현금 추가</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="구분">시행 시기<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="기존">&mdash;</td>
+<td data-label="2027 개편">2027년 7월 시행, 2027년 1월 1일 출생아부터 소급. 1~6월 출생아는 출생 월부터 기존 아동수당&middot;부모급여&middot;첫만남이용권을 먼저 받고, 7월 이후 차액을 일괄 지급</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="구분">지급 수단&middot;사용처<span class="tr-verify tr-verify-na">근거 부족</span></td>
+<td data-label="기존">첫만남이용권은 보호자 카드 등으로 받는 바우처</td>
+<td data-label="2027 개편">아이맞이지원금이 현금인지 바우처인지, 사용처 제한이 있는지는 이번에 공식 원문에서 확인하지 못했습니다</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 개편 내용은 대한민국 정책브리핑 &lsquo;내년 복지예산 153조 원 규모&rsquo;(2026.12.04) 기사 기준입니다. 우대지역의 범위, 기존 부모급여&middot;아동수당 금액과의 정확한 차액 계산은 시행 전 세부 지침에서 바뀔 수 있습니다. 지원금 시기에 맞춰 큰 품목을 사려는 경우 지급 일정을 먼저 확인하세요.</p>
+</div>
+<!-- ============ SECTION 05 : 품목별 처음 살 양 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 05</div>
+<h2 class="tr-section-title" data-ke-size="size26">소모품, 처음엔 얼마나</h2>
+<p class="tr-section-desc" data-ke-size="size16">공식 기준이 없는 영역이라 &lsquo;적게 사서 늘리는&rsquo; 원칙만 정리했습니다. 가격은 랭킹 글에서 매주 비교합니다.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>품목</th>
+<th>처음 살 때</th>
+<th>늘릴 때 볼 것</th>
+<th>비교 글</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="품목">신생아 기저귀</td>
+<td data-label="처음 살 때">1단계 1~2팩</td>
+<td data-label="늘릴 때">출생 체중, 허리&middot;허벅지 자국, 새는 빈도</td>
+<td data-label="비교 글"><a href="https://true-rank.tistory.com/12">아기기저귀 랭킹(신생아 1단계 TOP 3 포함)</a></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="품목">물티슈</td>
+<td data-label="처음 살 때">집용 1박스 + 휴대용 몇 개</td>
+<td data-label="늘릴 때">1매당 가격, 아이 피부 반응</td>
+<td data-label="비교 글"><a href="https://true-rank.tistory.com/11">아기물티슈 순위</a></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="품목">세탁세제&middot;유연제</td>
+<td data-label="처음 살 때">세제 1개(첫 빨래용), 유연제는 필요할 때</td>
+<td data-label="늘릴 때">신고번호&middot;표준사용량 라벨</td>
+<td data-label="비교 글"><a href="https://true-rank.tistory.com/9">아기세제 순위</a>, <a href="https://true-rank.tistory.com/27">세제 라벨 읽는 법</a></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="품목">로션&middot;워시</td>
+<td data-label="처음 살 때">작은 용량 1개씩</td>
+<td data-label="늘릴 때">전성분, 사용 후 피부 반응</td>
+<td data-label="비교 글"><a href="https://true-rank.tistory.com/15">아기로션&middot;크림 랭킹</a>, <a href="https://true-rank.tistory.com/13">올인원워시 랭킹</a></td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="품목">젖병세정제</td>
+<td data-label="처음 살 때">수유 방식이 정해진 뒤 1개</td>
+<td data-label="늘릴 때">세척 횟수, 리필 단가</td>
+<td data-label="비교 글"><a href="https://true-rank.tistory.com/17">젖병세정제 랭킹</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 수량은 트루랭크의 권장 원칙이며 공식 기준이 아닙니다. 신생아가 하루에 쓰는 기저귀 수에 대한 공식 수치는 이번에 확인하지 못했습니다(근거 부족). 임신박스&middot;샘플로 받을 수 있는 품목은 <a href="https://true-rank.tistory.com/14">임신박스&middot;출산박스 총정리</a>에서 먼저 확인해 보세요.</p>
+</div>
+<!-- ============ SECTION 06 : 경고 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 06</div>
+<h2 class="tr-section-title" data-ke-size="size26">사기 전에, 이것만은</h2>
+</div>
+</div>
+<div class="tr-warning">
+<div class="tr-warning-title">⚠️ &lsquo;예쁜 잠자리&rsquo;보다 &lsquo;비어 있는 잠자리&rsquo;</div>
+<p data-ke-size="size16">출산준비물 세트에 자주 들어가는 범퍼&middot;베개&middot;큰 인형은 질병관리청이 아기 침대에 두지 말라고 권하는 물건입니다. 사진용으로 샀다면 재울 때는 치워 주세요.</p>
+<div class="tr-warning-law">
+<p data-ke-size="size16"><b>카시트는 퇴원 날부터 의무입니다</b></p>
+<p style="margin-bottom: 0 !important;" data-ke-size="size16">도로교통법은 6세 미만 영유아에게 유아보호용 장구를 장착하도록 정하고 있습니다. 퇴원하는 날 처음 장착하면 시간이 오래 걸리니, 출산 전에 차에 한 번 설치해 보세요.</p>
+</div>
+<ol class="tr-warning-steps" style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li>카시트와 아기 잠자리를 먼저 준비합니다.</li>
+<li>기저귀&middot;물티슈&middot;세제 같은 소모품은 소량만 사고, 사용량을 본 뒤 늘립니다.</li>
+<li>물려받은 카시트&middot;유모차&middot;욕조는 모델명으로 리콜 여부를 조회하세요(<a href="https://true-rank.tistory.com/26">KC 인증&middot;리콜 조회하는 법</a>). 아이가 아프거나 이상 증상이 있으면 소아청소년과 전문의와 상담하세요.</li>
+</ol>
+</div>
+</div>
+<!-- ============ SECTION 07 : FAQ ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 07</div>
+<h2 class="tr-section-title" data-ke-size="size26">자주 묻는 질문</h2>
+</div>
+</div>
+<div class="tr-faq">
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>출산준비물은 언제부터 사기 시작하나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>공식 기준은 없습니다. 트루랭크는 카시트와 잠자리처럼 퇴원 날부터 필요한 것을 출산 1~2달 전에, 소모품은 2~4주 전에 소량, 수유용품은 출산 뒤 수유 방식이 정해진 다음에 늘리는 순서를 권합니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>2027년 1월에 태어나도 아이맞이지원금을 받나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>정책브리핑(2026.12.04)에 따르면 개편 급여는 2027년 7월 시행되고 2027년 1월 1일 출생아부터 소급 적용됩니다. 1~6월 출생아는 기존 아동수당&middot;부모급여&middot;첫만남이용권을 먼저 받고, 7월 이후 차액을 한 번에 받습니다. 세부 지침은 복지로에서 확인하세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>신생아 기저귀는 몇 팩 사야 하나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>하루 사용량에 대한 공식 수치는 확인하지 못했습니다(근거 부족). 1단계는 몸무게가 늘면 금방 맞지 않으므로 1~2팩으로 시작하길 권합니다. 1단계만 따로 본 순위와 1매당 가격은 <a href="https://true-rank.tistory.com/12">아기기저귀 랭킹</a>에서 매주 갱신합니다.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>분유포트는 미리 사 두는 게 좋나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>분유를 먹일 계획이 확실하면 미리 사도 됩니다. 식약처는 분유 물을 끓여서 70℃ 이상으로 식혀 쓰라고 안내하므로, 온도 설정이 되는 제품이 편합니다. 수유 방식이 정해지지 않았다면 출산 뒤에 사도 늦지 않습니다. 보온&middot;온도조절 제품 비교는 <a href="https://true-rank.tistory.com/21">분유포트 랭킹</a>에서 볼 수 있습니다.</p>
+</div>
+</div>
+</div>
+<!-- ============ RELATED : 관련 랭킹 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">RELATED</div>
+<h2 class="tr-section-title" data-ke-size="size26">관련 랭킹</h2>
+</div>
+</div>
+<div class="tr-link-row"><a class="tr-link-chip" href="https://true-rank.tistory.com/12">아기기저귀 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/11">아기물티슈 순위</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/20">아기욕조 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/21">분유포트 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/16">TRUE GUIDE &mdash; 신생아 준비물 총정리</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/14">TRUE GUIDE &mdash; 임신박스&middot;출산박스 총정리</a></div>
+</div>
+<!-- ============ 해시태그 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">TAGS</div>
+</div>
+</div>
+<div class="tr-tags"><span class="tr-tag">#출산준비물</span> <span class="tr-tag">#출산준비물리스트</span> <span class="tr-tag">#출산준비물체크리스트</span> <span class="tr-tag">#신생아준비물</span> <span class="tr-tag">#2027출산준비</span> <span class="tr-tag">#아이맞이지원금</span> <span class="tr-tag">#첫만남이용권</span> <span class="tr-tag">#신생아카시트</span> <span class="tr-tag">#신생아기저귀</span> <span class="tr-tag">#예비맘</span></div>
+</div>
+<!-- ============ 출처 및 면책 고지 ============ -->
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">출처 (2026.12.30 확인)</div>
+<p data-ke-size="size16">법제처 찾기쉬운 생활법령정보 &lsquo;어린이를 태우고 운전할 경우의 주의사항&rsquo; &mdash; 도로교통법 제50조 제1항(6세 미만 유아보호용 장구), 제160조 제2항 제2호(20만 원 이하 과태료), 6~13세 보호장구 권장</p>
+<p data-ke-size="size16">질병관리청 국가건강정보포털 &lsquo;영아돌연사증후군&rsquo;(health.kdca.go.kr, 2026.05.12 업데이트) &mdash; 똑바로 눕혀 재우기, 폭신한 매트리스&middot;베개&middot;인형 금지, 같은 방 따로 잠자리, 방 온도 22~24도, 수면조끼</p>
+<p data-ke-size="size16">식품의약품안전처 &lsquo;영&middot;유아용식품의 올바른 사용을 위한 소비자가이드&rsquo;(mfds.go.kr) &mdash; 분유 물은 끓여서 70℃ 이상으로 식혀 사용, 먹다 남긴 분유는 버림</p>
+<p data-ke-size="size16">미국 질병통제예방센터(CDC) &lsquo;Infant Formula Preparation and Storage&rsquo;(2026.05.14 검토) &mdash; 탄 분유는 2시간 안에, 먹이기 시작했으면 1시간 안에 사용</p>
+<p data-ke-size="size16">대한민국 정책브리핑 &lsquo;내년 복지예산 153조 원 규모&hellip;출산&middot;양육 부담&darr; 취약계층 지원 확대&rsquo;(2026.12.04) &mdash; 아이맞이지원금&middot;아동기본수당 금액, 2027년 7월 시행&middot;1월 출생아 소급, 1~6월 출생아 차액 지급</p>
+<p data-ke-size="size16">대한민국 정책브리핑 첫만남이용권 안내(2024.05.24, 2025.04.21) &mdash; 2024년 이후 출생아 첫째 200만 원&middot;둘째 이상 300만 원, 출생일(주민등록일)로부터 2년간 사용</p>
+</div>
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">제휴 및 면책 고지</div>
+<p data-ke-size="size16">본 콘텐츠는 2026년 12월 30일 기준 공개된 공공기관 자료를 정리한 정보성 콘텐츠이며, 제휴 링크를 포함하지 않습니다. 시기&middot;수량 권장은 트루랭크의 정리이며 의학적 조언이 아닙니다. 아이 건강과 관련된 판단은 소아청소년과 전문의 또는 약사와 상담하세요. 지원금은 정부 세부 지침에 따라 달라질 수 있습니다.</p>
+<p data-ke-size="size16">본문의 랭킹 링크는 트루랭크의 다른 게시물(내부 링크)로 이동하며, 해당 게시물에는 쿠팡 파트너스&middot;네이버 쇼핑 제휴 링크가 포함될 수 있습니다. 구매 시 일정 수수료가 발생할 수 있으나, 제휴 여부는 본문의 정보와 무관합니다.</p>
+</div>
+<p data-ke-size="size16">&nbsp;</p>
+</div>
