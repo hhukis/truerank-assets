@@ -22,6 +22,18 @@
 - 인스타 릴스: 2026-12/guide-birth-prep-2027-reel-20261230.mp4 (tools/reel/guide-birth-prep-2027-20261230.json)
 - SNS 문구: html/2026-12/sns-guide-20261230.md ('SNS 올려' 때만)
 
+### 2026-12-31 — 젖병세정제 라벨과 헹굼 (성분·안전 ③, 12.30 미리 준비)
+- 상태: 즉시 발행 대기
+- 방식: 즉시('발행해줘' 때). 12.30 출산준비물이 먼저(오래된 순서)
+- 본문: https://raw.githubusercontent.com/hhukis/truerank-assets/main/html/2026-12/guide-bottle-cleanser-rinse_20261231.html
+- 제목(추천): 젖병세정제 1종 뜻과 헹굼 방법 | 과일·채소용·기구용 표시, 흐르는 물 5초 기준 (2026)
+- 제목(후보): 젖병세제 고르는 법 | '1종'은 안전 등급이 아닙니다, 라벨에서 볼 곳 4가지
+- 태그: 젖병세정제, 젖병세제, 젖병세정제성분, 1종세척제, 1종주방세제, 과일채소용세척제, 젖병세척, 젖병헹굼, 위생용품, 신생아젖병
+- UPDATED 바꿀 곳: `✅ 최종 업데이트 &middot; 2026.12.31` → 발행일. 출처 `(2026.12.30 확인)`·면책 고지 `2026년 12월 30일 기준`은 그대로
+- 스레드 카드: 2026-12/guide-bottle-cleanser-rinse-card.jpg (하단 '프로필 링크' → 발행 후 글 번호로 다시 렌더링)
+- 인스타 릴스: 2026-12/guide-bottle-cleanser-rinse-reel-20261231.mp4 (tools/reel/guide-bottle-cleanser-rinse-20261231.json)
+- SNS 문구: html/2026-12/sns-guide-20261231.md ('SNS 올려' 때만)
+
 ## 지난 기록 (일요일 작업분, 12.30 중단)
 
 ## 2026-12-06 일요일 작업분 (팀장님 지시: 이번 2건은 즉시 발행)
