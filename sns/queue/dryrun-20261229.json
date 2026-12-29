@@ -1,8 +1,0 @@
-{"dry_run": true,
- "note": "시험: 게시 없이 토큰·파일·문구·중복만 검사",
- "posts": [
-  {"platform": "instagram", "type": "reels", "video": "2026-12/diaper-reel-20261227.mp4",
-   "caption_from": {"file": "html/2026-12/sns-diaper-20261227.md", "section": "인스타그램"},
-   "share_to_feed": true, "thumb_offset": 1500},
-  {"platform": "threads", "type": "image", "image": "2026-12/diaper-02.jpg",
-   "text_from": {"file": "html/2026-12/sns-diaper-20261227.md", "section": "스레드"}}]}
