@@ -1,0 +1,90 @@
+{
+ "dry_run": false,
+ "note": "12.30 /15·/13 첫 실제 게시 — 팀장님 '게시'(12.29 22:50 KST)",
+ "posts": [
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "video": "2026-12/lotion-cream-reel-20261229.mp4",
+   "caption_from": {
+    "file": "html/2026-12/sns-skincare-20261229.md",
+    "section": "/15 인스타그램"
+   },
+   "share_to_feed": true,
+   "thumb_offset": 1500
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "image": "2026-12/lotion-02.jpg",
+   "text_from": {
+    "file": "html/2026-12/sns-skincare-20261229.md",
+    "section": "/15 스레드"
+   }
+  },
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "video": "2026-12/wash-reel-20261229.mp4",
+   "caption_from": {
+    "file": "html/2026-12/sns-skincare-20261229.md",
+    "section": "/13 인스타그램"
+   },
+   "share_to_feed": true,
+   "thumb_offset": 1500
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "image": "2026-12/wash-02.jpg",
+   "text_from": {
+    "file": "html/2026-12/sns-skincare-20261229.md",
+    "section": "/13 스레드"
+   }
+  }
+ ],
+ "results": [
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "dedupe_key": "true-rank.tistory.com/15",
+   "ok": true,
+   "status": "published",
+   "media_id": "18130929785006847",
+   "permalink": "https://www.instagram.com/reel/DhiOerVhnOX/",
+   "timestamp": "2026-12-29T13:51:55+0000"
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "dedupe_key": "true-rank.tistory.com/15",
+   "account": "ttrue_ranking",
+   "ok": true,
+   "status": "published",
+   "media_id": "18110250590017002",
+   "permalink": "https://www.threads.com/@ttrue_ranking/post/DhiOjiRlLYd",
+   "timestamp": "2026-12-29T13:52:38+0000"
+  },
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "dedupe_key": "true-rank.tistory.com/13",
+   "ok": true,
+   "status": "published",
+   "media_id": "18145737133626394",
+   "permalink": "https://www.instagram.com/reel/DhiOptQBbVF/",
+   "timestamp": "2026-12-29T13:53:26+0000"
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "dedupe_key": "true-rank.tistory.com/13",
+   "ok": true,
+   "status": "published",
+   "media_id": "18141343442604366",
+   "permalink": "https://www.threads.com/@ttrue_ranking/post/DhiOuiSlNH6",
+   "timestamp": "2026-12-29T13:54:07+0000"
+  }
+ ],
+ "ran_at_kst": "2026-12-29 22:54:09"
+}
