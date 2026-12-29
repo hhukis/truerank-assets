@@ -1,0 +1,34 @@
+{
+ "target_date": "2026-12-30",
+ "category": "아기 올인원워시·바디워시",
+ "slug": "wash",
+ "note": "12.29 21:4x 쿠팡 수집분(2회 대조) 중 본문 버튼 대상 상품",
+ "keywords": [
+  {
+   "keyword": "링크 대상",
+   "items": [
+    {
+     "pos": 1,
+     "name": "일리윤 세라마이드 아토 6.0 탑투토 바디워시 무향 500ml",
+     "reviews": 63201,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/91830709?itemId=19148353395&vendorItemId=3700594538"
+    },
+    {
+     "pos": 2,
+     "name": "아토팜 탑투토 워시 460ml",
+     "reviews": 35429,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/5509226394?itemId=12160080455&vendorItemId=3068306207"
+    },
+    {
+     "pos": 3,
+     "name": "폴메디슨 키즈 아토 바스앤샴푸 1.077L 2개",
+     "reviews": 24998,
+     "is_ad": true,
+     "url": "https://www.coupang.com/vp/products/6704416128?itemId=22680401580&vendorItemId=71034993021"
+    }
+   ]
+  }
+ ]
+}
