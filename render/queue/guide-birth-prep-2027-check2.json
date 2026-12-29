@@ -1,0 +1,4 @@
+{"jobs": [
+ {"type": "html", "src": "html/2026-12/guide-birth-prep-2027_20261230.html", "out": "render/check/guide-birth-prep-2027-m.png", "width": 390, "height": 7000, "wait_ms": 1200},
+ {"type": "html", "src": "html/2026-12/guide-birth-prep-2027_20261230.html", "out": "render/check/guide-birth-prep-2027-pc.png", "width": 1280, "height": 5200, "wait_ms": 1200}
+]}
