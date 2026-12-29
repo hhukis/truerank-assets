@@ -1,0 +1,46 @@
+{
+ "dry_run": true,
+ "note": "12.30 /15·/13 게시 전 사전 검사(게시 없음)",
+ "posts": [
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "video": "2026-12/lotion-cream-reel-20261229.mp4",
+   "caption_from": {
+    "file": "html/2026-12/sns-skincare-20261229.md",
+    "section": "/15 인스타그램"
+   },
+   "share_to_feed": true,
+   "thumb_offset": 1500
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "image": "2026-12/lotion-02.jpg",
+   "text_from": {
+    "file": "html/2026-12/sns-skincare-20261229.md",
+    "section": "/15 스레드"
+   }
+  },
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "video": "2026-12/wash-reel-20261229.mp4",
+   "caption_from": {
+    "file": "html/2026-12/sns-skincare-20261229.md",
+    "section": "/13 인스타그램"
+   },
+   "share_to_feed": true,
+   "thumb_offset": 1500
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "image": "2026-12/wash-02.jpg",
+   "text_from": {
+    "file": "html/2026-12/sns-skincare-20261229.md",
+    "section": "/13 스레드"
+   }
+  }
+ ]
+}
