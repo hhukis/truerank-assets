@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "type": "html",
+   "src": "render/20261231/guide-bottle-cleanser-rinse-card.html",
+   "out": "2026-12/guide-bottle-cleanser-rinse-card.jpg",
+   "width": 1080,
+   "height": 1350
+  }
+ ],
+ "results": [
+  {
+   "out": "2026-12/guide-bottle-cleanser-rinse-card.jpg",
+   "ok": true,
+   "bytes": 137785
+  }
+ ],
+ "rendered_at_utc": "2026-12-30T23:31:01Z"
+}
