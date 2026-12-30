@@ -1,0 +1,69 @@
+{
+ "target_date": "2026-12-31",
+ "category": "아기세제",
+ "slug": "detergent",
+ "note": "12.30 21:4x 쿠팡 수집분(2회 대조) 중 본문 버튼 대상 상품",
+ "keywords": [
+  {
+   "keyword": "링크 대상",
+   "items": [
+    {
+     "pos": 1,
+     "name": "비앤비 알러젠프리향 캡리필형 1.5L 1개",
+     "reviews": 64613,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/6079111522?itemId=24630675592&vendorItemId=91641706923"
+    },
+    {
+     "pos": 2,
+     "name": "허글리 8IN1 캡슐 코튼캔디 100개입 1개",
+     "reviews": 38543,
+     "is_ad": true,
+     "url": "https://www.coupang.com/vp/products/8687771994?itemId=25222807981&vendorItemId=92219139295"
+    },
+    {
+     "pos": 3,
+     "name": "네이처러브메레 오리지널 리필 1.3L 2개",
+     "reviews": 30438,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/9335267853?itemId=8234677&vendorItemId=3105743820"
+    },
+    {
+     "pos": 4,
+     "name": "네이처러브메레 친환경 오리지널 1.3L 4개",
+     "reviews": 30438,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/9335267853?itemId=549608702&vendorItemId=4442154506"
+    },
+    {
+     "pos": 5,
+     "name": "부케가르니 에코 클리어 3L 2개",
+     "reviews": 19250,
+     "is_ad": true,
+     "url": "https://www.coupang.com/vp/products/7216355015?itemId=18275850646&vendorItemId=85421929949"
+    },
+    {
+     "pos": 6,
+     "name": "블랑101 세탁세제 본품 1.6L",
+     "reviews": 10798,
+     "is_ad": false,
+     "url": "https://www.coupang.com/vp/products/7621524342?itemId=20392633633&vendorItemId=71390039179"
+    },
+    {
+     "pos": 7,
+     "name": "겟잇클린 초고농축 캡슐세제 코튼캔디 100개입 2개",
+     "reviews": 10534,
+     "is_ad": true,
+     "url": "https://www.coupang.com/vp/products/7821991378?itemId=21248458840&vendorItemId=91146124437"
+    },
+    {
+     "pos": 8,
+     "name": "허글리 초고농축 액상 코튼캔디 3L 3개",
+     "reviews": 4680,
+     "is_ad": true,
+     "url": "https://www.coupang.com/vp/products/9071926439?itemId=26643131574&vendorItemId=93615833694"
+    }
+   ]
+  }
+ ]
+}
