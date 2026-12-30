@@ -6,7 +6,7 @@
 - 대기 3건 이상이면 준비 작업은 새 초안을 만들지 않는다.
 처리가 끝나면 `상태`를 `발행됨 https://true-rank.tistory.com/{번호} (YYYY-MM-DD HH:MM)`으로 바꾸고, `strategy/guide-topics.md` 의 상태도 `발행됨 /{번호}`로 바꿔 push한다.
 
-공통: 카테고리 `TRUE GUIDE`, 공개, 발행일 '현재', 본문은 raw 주소의 HTML 전체. 발행 직전 본문의 UPDATED 날짜를 발행일로 바꾼다. 발행 후 스레드 카드 하단과 SNS 문구의 주소를 글 번호로 바꾼다. SNS는 "SNS 올려"가 있을 때만 게시표(`sns/queue/`)로 건다.
+공통: 카테고리 `TRUE GUIDE`, 공개, 발행일 '현재', 본문은 raw 주소의 HTML 전체. 발행 직전 본문의 UPDATED 날짜를 발행일로 바꾼다. 발행 후 스레드 카드 하단과 SNS 문구의 주소를 글 번호로 바꾸고 카드를 다시 렌더링한다. **"발행해줘" = 블로그 공개 발행 후 인스타 릴스·스레드까지 한 번에**(2026-12-30 팀장님 결정): 카드 재렌더 확인 뒤 게시표 `sns/queue/guide-{주제영문}-{D}.json` (인스타 reels + 스레드 카드 image, 깃허브 Actions sns-publish)을 push하고 `sns/done/` permalink를 확인해 이 항목에 적는다. "SNS는 빼고"면 블로그만.
 
 ## 매일 초안 (2026-12-30부터, 날짜순)
 
@@ -20,7 +20,7 @@
 - UPDATED 바꿀 곳: `✅ 최종 업데이트 &middot; 2026.12.30` → 발행일. 출처 `(2026.12.30 확인)`·면책 고지 `2026년 12월 30일 기준`은 자료 확인일이라 그대로 둔다
 - 스레드 카드: 2026-12/guide-birth-prep-2027-card.jpg (하단 주소 true-rank.tistory.com/28 반영)
 - 인스타 릴스: 2026-12/guide-birth-prep-2027-reel-20261230.mp4 (tools/reel/guide-birth-prep-2027-20261230.json)
-- SNS 문구: html/2026-12/sns-guide-20261230.md ('SNS 올려' 때만)
+- SNS 문구: html/2026-12/sns-guide-20261230.md — SNS 미게시(12.30 발행 당시엔 'SNS 올려'가 따로 필요했음, 지금 올릴지 팀장님 확인 대기)
 
 ### 2026-12-31 — 젖병세정제 라벨과 헹굼 (성분·안전 ③, 12.30 미리 준비)
 - 상태: 즉시 발행 대기
@@ -32,7 +32,7 @@
 - UPDATED 바꿀 곳: `✅ 최종 업데이트 &middot; 2026.12.31` → 발행일. 출처 `(2026.12.30 확인)`·면책 고지 `2026년 12월 30일 기준`은 그대로
 - 스레드 카드: 2026-12/guide-bottle-cleanser-rinse-card.jpg (하단 '프로필 링크' → 발행 후 글 번호로 다시 렌더링)
 - 인스타 릴스: 2026-12/guide-bottle-cleanser-rinse-reel-20261231.mp4 (tools/reel/guide-bottle-cleanser-rinse-20261231.json)
-- SNS 문구: html/2026-12/sns-guide-20261231.md ('SNS 올려' 때만)
+- SNS 문구: html/2026-12/sns-guide-20261231.md ('발행해줘' 때 릴스·스레드 함께 게시, 'SNS는 빼고'면 제외)
 
 ## 지난 기록 (일요일 작업분, 12.30 중단)
 
