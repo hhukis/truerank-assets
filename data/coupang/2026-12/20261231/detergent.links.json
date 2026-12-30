@@ -1,0 +1,16 @@
+{
+ "links": {
+  "https://www.coupang.com/vp/products/6079111522?itemId=24630675592&vendorItemId=91641706923": "https://link.coupang.com/a/jT9DzgmQc8",
+  "https://www.coupang.com/vp/products/8687771994?itemId=25222807981&vendorItemId=92219139295": "https://link.coupang.com/a/jT9DzlslHw",
+  "https://www.coupang.com/vp/products/9335267853?itemId=8234677&vendorItemId=3105743820": "https://link.coupang.com/a/jT9Dzq54Im",
+  "https://www.coupang.com/vp/products/9335267853?itemId=549608702&vendorItemId=4442154506": "https://link.coupang.com/a/jT9Dzublim",
+  "https://www.coupang.com/vp/products/7621524342?itemId=20392633633&vendorItemId=71390039179": "https://link.coupang.com/a/jT9DzCdXd6",
+  "https://www.coupang.com/vp/products/7821991378?itemId=21248458840&vendorItemId=91146124437": "https://link.coupang.com/a/jT9DzHQpoa",
+  "https://www.coupang.com/vp/products/9071926439?itemId=26643131574&vendorItemId=93615833694": "https://link.coupang.com/a/jT9DzMZrjM"
+ },
+ "failed": {
+  "https://www.coupang.com/vp/products/7216355015?itemId=18275850646&vendorItemId=85421929949": "HTTP 200 "
+ },
+ "updated_at_utc": "2026-12-30T12:46:26Z",
+ "source": "detergent.json"
+}
