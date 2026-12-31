@@ -42,5 +42,41 @@
     "section": "/20 스레드"
    }
   }
- ]
+ ],
+ "results": [
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "dedupe_key": "true-rank.tistory.com/17",
+   "ok": true,
+   "status": "dry_run_ok",
+   "chars": 386
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "dedupe_key": "true-rank.tistory.com/17",
+   "account": "ttrue_ranking",
+   "ok": true,
+   "status": "dry_run_ok",
+   "chars": 362
+  },
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "dedupe_key": "true-rank.tistory.com/20",
+   "ok": true,
+   "status": "dry_run_ok",
+   "chars": 366
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "dedupe_key": "true-rank.tistory.com/20",
+   "ok": true,
+   "status": "dry_run_ok",
+   "chars": 330
+  }
+ ],
+ "ran_at_kst": "2026-12-31 22:15:31"
 }
