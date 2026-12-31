@@ -1,0 +1,408 @@
+<div id="truerank-ranking">
+<style>
+#truerank-ranking{
+  --tr-green:#2F6E63;
+  --tr-green-dark:#1F4A42;
+  --tr-cream:#F8F5EE;
+  --tr-cream2:#F3EFE6;
+  --tr-line:#E3DCCF;
+  --tr-text:#242322;
+  --tr-sub:#77736D;
+  --tr-white:#FFFFFF;
+  --tr-warn:#8A5A00;
+  --tr-warn-bg:#FDF1D6;
+  --tr-warn-line:#EBD9A6;
+  width:100%; max-width:1120px; margin:0 auto; padding:0 24px 80px;
+  box-sizing:border-box; color:var(--tr-text);
+  font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
+  word-break:keep-all; line-height:1.6;
+}
+#truerank-ranking *{ box-sizing:border-box; }
+#truerank-ranking h1, #truerank-ranking h2, #truerank-ranking h3, #truerank-ranking p{ margin-top:0; }
+.tr-intro{ margin-top:40px; padding:58px 54px 42px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:24px; }
+.tr-intro-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:42px; }
+.tr-eyebrow{ color:var(--tr-green); font-size:13px; line-height:1.5; font-weight:800; letter-spacing:.12em; }
+.tr-updated{ color:var(--tr-green); font-size:12px; line-height:1.5; text-align:right; font-weight:800; letter-spacing:.1em; }
+.tr-intro h1{ max-width:650px; margin:0 0 22px; color:var(--tr-green); font-size:54px; line-height:1.08; letter-spacing:-.045em; font-weight:900; }
+.tr-intro-subtitle{ margin:0 0 14px !important; color:var(--tr-text); font-size:21px; line-height:1.5; font-weight:800; letter-spacing:-.025em; }
+.tr-intro-desc{ max-width:790px; margin:0 !important; color:var(--tr-sub); font-size:16px; line-height:1.8; font-weight:400; }
+.tr-stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:38px; border-top:1px solid var(--tr-line); border-bottom:1px solid var(--tr-line); }
+.tr-stat{ padding:21px 10px 19px; text-align:center; border-right:1px solid var(--tr-line); }
+.tr-stat:last-child{ border-right:0; }
+.tr-stat strong, .tr-stat b{ display:block; color:var(--tr-green); font-size:26px; line-height:1.2; font-weight:800; }
+.tr-stat span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11px; font-weight:700; letter-spacing:.08em; }
+.tr-section{ padding-top:72px; }
+.tr-section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:26px; }
+.tr-section-no{ margin-bottom:10px; color:var(--tr-green); font-size:12px; font-weight:800; letter-spacing:.15em; }
+.tr-section-title{ margin:0 !important; color:var(--tr-text); font-size:34px; line-height:1.2; letter-spacing:-.04em; font-weight:850; }
+.tr-section-desc{ max-width:620px; margin:8px 0 0 !important; color:var(--tr-sub); font-size:15px; line-height:1.7; }
+
+/* 결론 콜아웃 */
+.tr-callout{ padding:32px 34px; background:var(--tr-green); border-radius:20px; color:#fff; }
+.tr-callout-title{ margin-bottom:16px; font-size:12px; font-weight:900; letter-spacing:.12em; color:rgba(255,255,255,.75); }
+.tr-callout ul{ margin:0; padding-left:0; list-style:none; }
+.tr-callout li{ position:relative; margin-bottom:12px; padding-left:20px; font-size:15px; line-height:1.7; }
+.tr-callout li:last-child{ margin-bottom:0; }
+.tr-callout li::before{ content:"·"; position:absolute; left:0; color:rgba(255,255,255,.6); font-weight:900; }
+.tr-callout li strong{ font-weight:800; }
+.tr-callout-tip{ margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.2); font-size:13px; line-height:1.7; color:rgba(255,255,255,.85); }
+
+/* 비교표 */
+.tr-compare-wrap{ overflow-x:auto; border:1px solid var(--tr-line); border-radius:16px; background:#fff; -webkit-overflow-scrolling:touch; }
+.tr-compare-table{ width:100%; min-width:820px; border-collapse:collapse; font-size:13px; }
+.tr-compare-table th{ position:sticky; top:0; padding:14px 14px; color:#fff; background:var(--tr-green); font-size:11.5px; font-weight:800; letter-spacing:.03em; text-align:left; white-space:nowrap; }
+.tr-compare-table td{ padding:14px 14px; border-bottom:1px solid var(--tr-line); color:var(--tr-text); vertical-align:top; }
+.tr-compare-table tr:last-child td{ border-bottom:0; }
+.tr-compare-table tr:nth-child(even){ background:var(--tr-cream); }
+.tr-compare-table td.tr-box-name{ font-weight:800; color:var(--tr-green-dark); white-space:nowrap; }
+.tr-compare-table td.tr-fee-free{ color:var(--tr-green); font-weight:700; }
+.tr-compare-note{ margin-top:14px; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+
+/* 당첨방식 뱃지 */
+.tr-badge{ display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+.tr-badge-100{ color:var(--tr-green-dark); background:#EAF1EE; }
+.tr-badge-draw{ color:var(--tr-warn); background:var(--tr-warn-bg); }
+.tr-badge-fcfs{ color:#8A3B2E; background:#FBE7E2; }
+
+/* 당첨방식 그룹 */
+.tr-method-group{ margin-bottom:44px; }
+.tr-method-group:last-child{ margin-bottom:0; }
+.tr-method-group-head{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+.tr-method-group-title{ font-size:18px; font-weight:850; color:var(--tr-text); letter-spacing:-.02em; }
+.tr-method-group-desc{ margin:4px 0 0; color:var(--tr-sub); font-size:13px; line-height:1.7; }
+.tr-guide-list{ overflow:hidden; background:#fff; border:1px solid var(--tr-line); border-radius:15px; }
+.tr-guide-row{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(90px,.7fr) minmax(120px,.85fr) minmax(90px,.6fr) 132px; align-items:center; min-height:88px; border-bottom:1px solid var(--tr-line); gap:8px; }
+.tr-guide-row:last-child{ border-bottom:0; }
+.tr-guide-name{ padding:16px 12px 16px 22px; }
+.tr-guide-name strong{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-name span{ display:block; margin-top:5px; color:var(--tr-sub); font-size:11.5px; line-height:1.5; font-weight:500; }
+.tr-guide-data{ padding:16px 8px; }
+.tr-guide-data span{ display:block; margin-bottom:3px; color:var(--tr-sub); font-size:9px; font-weight:700; letter-spacing:.06em; }
+.tr-guide-data strong{ display:block; color:var(--tr-text); font-size:13px; font-weight:700; line-height:1.4; }
+.tr-guide-action{ padding:16px 20px 16px 8px; }
+.tr-guide-cta{ display:flex; align-items:center; justify-content:center; width:100%; padding:11px 10px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:8px; text-decoration:none !important; font-size:11.5px; font-weight:800; transition:opacity .2s ease; }
+.tr-guide-cta:hover{ opacity:.75; }
+
+/* 꿀팁 노트 */
+.tr-note{ margin-top:0; padding:26px 30px; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:16px; }
+.tr-note-title{ margin-bottom:10px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.1em; }
+.tr-note p{ margin:0 0 6px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-note p:last-child{ margin-bottom:0 !important; }
+.tr-note ol, .tr-note ul{ margin:0; padding-left:18px; }
+.tr-note li{ margin-bottom:10px; color:var(--tr-text); font-size:13.5px; line-height:1.8; }
+.tr-note li:last-child{ margin-bottom:0; }
+.tr-note li strong{ color:var(--tr-green-dark); font-weight:800; }
+
+/* FAQ */
+.tr-faq{ border-top:1px solid var(--tr-line); }
+.tr-faq-item{ padding:22px 4px; border-bottom:1px solid var(--tr-line); }
+.tr-faq-item:last-child{ border-bottom:0; }
+.tr-faq-q{ display:flex; gap:10px; margin-bottom:10px; color:var(--tr-green-dark); font-size:15px; font-weight:800; line-height:1.5; }
+.tr-faq-q span{ flex:none; color:var(--tr-green); font-weight:900; }
+.tr-faq-a{ display:flex; gap:10px; color:var(--tr-sub); font-size:14px; line-height:1.8; }
+.tr-faq-a span{ flex:none; color:var(--tr-sub); font-weight:900; }
+
+/* 경고 박스 */
+.tr-warning{ padding:30px 32px; background:var(--tr-warn-bg); border:1px solid var(--tr-warn-line); border-radius:18px; }
+.tr-warning-title{ display:flex; align-items:center; gap:8px; margin-bottom:14px; color:var(--tr-warn); font-size:15px; font-weight:850; }
+.tr-warning p{ margin:0 0 12px !important; color:#6B5233; font-size:13.5px; line-height:1.85; }
+.tr-warning p:last-child{ margin-bottom:0 !important; }
+.tr-warning-law{ margin-top:16px; padding:18px 20px; background:#fff; border:1px solid var(--tr-warn-line); border-radius:12px; }
+.tr-warning-law p{ color:var(--tr-sub); font-size:12.5px; margin-bottom:8px !important; }
+.tr-warning-steps{ margin-top:16px; padding-left:20px; }
+.tr-warning-steps li{ margin-bottom:8px; color:#6B5233; font-size:13.5px; line-height:1.8; }
+
+/* 관련 랭킹 (내부링크) */
+.tr-link-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.tr-link-chip{ padding:9px 16px; color:var(--tr-green) !important; background:var(--tr-cream2); border:1px solid var(--tr-line); border-radius:30px; font-size:12.5px; font-weight:700; text-decoration:none !important; }
+
+/* 해시태그 */
+.tr-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.tr-tag{ padding:7px 14px; color:var(--tr-green-dark); background:var(--tr-cream2); border-radius:20px; font-size:12.5px; font-weight:700; }
+
+.tr-disclosure{ margin-top:70px; padding-top:26px; border-top:1px solid var(--tr-line); }
+.tr-disclosure-title{ margin-bottom:12px; color:var(--tr-green); font-size:11px; font-weight:900; letter-spacing:.12em; }
+.tr-disclosure p{ margin:0 0 8px !important; color:var(--tr-sub); font-size:12px; line-height:1.8; }
+.tr-disclosure p:last-child{ margin-bottom:0 !important; }
+
+@media(max-width:760px){
+  #truerank-ranking{ padding:0 18px 60px; }
+  .tr-intro{ margin-top:28px; padding:32px 26px 28px; border-radius:18px; }
+  .tr-intro-meta{ margin-bottom:34px; }
+  .tr-eyebrow, .tr-updated{ font-size:10px; }
+  .tr-intro h1{ max-width:100%; margin-bottom:20px; font-size:34px; line-height:1.16; letter-spacing:-.04em; }
+  .tr-intro-subtitle{ margin-bottom:12px !important; font-size:17px; line-height:1.55; }
+  .tr-intro-desc{ font-size:14px; line-height:1.8; }
+  .tr-stats{ margin-top:30px; }
+  .tr-stat{ padding:17px 4px; }
+  .tr-stat strong, .tr-stat b{ font-size:19px; }
+  .tr-stat span{ font-size:9px; }
+  .tr-section{ padding-top:52px; }
+  .tr-section-head{ display:block; margin-bottom:18px; }
+  .tr-section-title{ font-size:26px; }
+  .tr-section-desc{ font-size:13px; }
+  .tr-callout{ padding:26px 22px; border-radius:16px; }
+  .tr-callout li{ font-size:14px; }
+  .tr-guide-row{ grid-template-columns:1fr; padding:18px 16px; gap:10px; }
+  .tr-guide-name{ padding:0; }
+  .tr-guide-data{ padding:0; display:inline-block; width:47%; vertical-align:top; }
+  .tr-guide-action{ padding:6px 0 0; }
+  .tr-warning{ padding:24px 22px; border-radius:14px; }
+  .tr-faq-q, .tr-faq-a{ font-size:13.5px; }
+}
+
+/* v2 · 2026.11.27 가독성 보정 */
+.tr-callout ul, .tr-callout li{ list-style:none !important; }
+.tr-callout ul{ padding-left:0 !important; margin-left:0 !important; }
+.tr-guide-name b{ display:block; color:var(--tr-text); font-size:15px; line-height:1.4; font-weight:800; }
+.tr-guide-data b{ display:block; color:var(--tr-text); font-size:13.5px; font-weight:700; line-height:1.45; }
+.tr-guide-cta{ white-space:nowrap; }
+.tr-guide-row{ grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.7fr) 104px; }
+.tr-guide-action{ padding:16px 18px 16px 4px; }
+.tr-compare-table{ min-width:0; font-size:12.5px; }
+.tr-compare-table th{ padding:12px 10px; }
+.tr-compare-table td{ padding:12px 10px; line-height:1.55; }
+.tr-compare-table td.tr-box-name{ white-space:normal; min-width:118px; }
+.tr-compare-table td.tr-box-name a{ display:block; }
+.tr-verify{ display:inline-block; margin-top:5px; padding:2px 8px; border-radius:20px; font-size:10.5px; line-height:1.6; font-weight:800; letter-spacing:0; white-space:nowrap; vertical-align:middle; }
+.tr-verify-ok{ color:var(--tr-green-dark); background:#EAF1EE; border:1px solid #CFE0D9; }
+.tr-verify-na{ color:#7A746C; background:#F1EEE8; border:1px dashed #CFC7B8; }
+.tr-guide-name span.tr-verify{ display:inline-block; width:auto; margin:6px 0 2px; font-size:10.5px; font-weight:800; }
+.tr-verify-legend{ margin:0 0 14px; padding:14px 16px; background:var(--tr-cream); border:1px solid var(--tr-line); border-radius:12px; color:var(--tr-sub); font-size:12.5px; line-height:2; }
+.tr-verify-legend .tr-verify{ margin:0 6px 0 0; }
+@media(max-width:760px){
+  .tr-intro-meta{ flex-direction:column; gap:6px; margin-bottom:26px; }
+  .tr-updated{ text-align:left; }
+  .tr-updated br{ display:none; }
+  .tr-guide-row{ grid-template-columns:1fr 1fr; padding:16px; gap:10px 12px; min-height:0; }
+  .tr-guide-name{ grid-column:1 / -1; }
+  .tr-guide-data{ display:block; width:auto; }
+  .tr-guide-action{ grid-column:1 / -1; padding:2px 0 0; }
+  .tr-guide-cta{ padding:9px 10px; }
+  .tr-compare-wrap{ overflow:visible; border:0; border-radius:0; background:transparent; }
+  .tr-compare-table, .tr-compare-table tbody{ display:block; width:100%; }
+  .tr-compare-table thead{ display:none; }
+  .tr-compare-table tr{ display:block; margin-bottom:10px; padding:14px 16px 12px; background:#fff !important; border:1px solid var(--tr-line); border-radius:14px; }
+  .tr-compare-table td{ display:flex; gap:12px; padding:3px 0; border:0; font-size:13px; }
+  .tr-compare-table td::before{ content:attr(data-label); flex:0 0 58px; color:var(--tr-sub); font-size:11.5px; font-weight:700; }
+  .tr-compare-table td.tr-box-name{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin-bottom:6px; padding-bottom:8px; border-bottom:1px solid var(--tr-line); font-size:15px; }
+  .tr-compare-table td.tr-box-name::before{ content:none; }
+  .tr-compare-table td.tr-box-name a{ display:inline; }
+  .tr-compare-table td.tr-box-name .tr-verify{ margin:0; }
+}
+#truerank-ranking .tr-note a, #truerank-ranking .tr-faq-a a, #truerank-ranking .tr-section-desc a{ color:var(--tr-green-dark); font-weight:800; text-decoration:underline; }
+</style>
+<!-- ============ INTRO ============ -->
+<div class="tr-intro">
+<div class="tr-intro-meta">
+<div class="tr-eyebrow">GUIDE &middot; 랭킹 연계 &middot; TRUE GUIDE</div>
+<div class="tr-updated">✅ 최종 업데이트 &middot; 2027.01.01<br />(공식 자료 기준 정리)</div>
+</div>
+<h1>젖병 소독,<br />몇 분&middot;언제까지?</h1>
+<p class="tr-intro-subtitle" data-ke-size="size16">열탕&middot;스팀&middot;UV 소독기 비교 &mdash; 공식 기관이 말하는 시간과 기간만 모았습니다</p>
+<p class="tr-intro-desc" data-ke-size="size16">&lsquo;젖병 열탕소독 몇 분&rsquo;, &lsquo;젖병 소독 언제까지&rsquo;를 찾아보면 답이 제각각입니다. 국내 공식 자료는 &ldquo;세척한 뒤 소독해서 쓰라&rdquo;고만 하고 분&middot;개월 수를 따로 정하지 않았습니다. 그래서 이 글은 국내 안내(식약처&middot;질병관리청)와 함께, 숫자를 적어 둔 해외 보건 당국(미국 CDC&middot;영국 NHS) 안내를 <b>해외 기준이라고 밝히고</b> 나란히 놓았습니다. 특정 제품의 성능을 판단하지 않습니다.</p>
+<div class="tr-stats">
+<div class="tr-stat"><b>5분</b><span>끓이기 (미국 CDC)</span></div>
+<div class="tr-stat"><b>10분 이상</b><span>끓이기 (영국 NHS)</span></div>
+<div class="tr-stat"><b>국내 기준</b><span>분&middot;개월 수 명시 없음</span></div>
+</div>
+</div>
+<!-- ============ SECTION 01 : 결론 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 01</div>
+<h2 class="tr-section-title" data-ke-size="size26">한눈에 보는 결론</h2>
+<p class="tr-section-desc" data-ke-size="size16">바쁘시면 이 다섯 줄만 기억하세요.</p>
+</div>
+</div>
+<div class="tr-callout">
+<div class="tr-callout-title">TL;DR</div>
+<ul style="list-style-type: disc;" data-ke-list-type="disc">
+<li><b>세척이 먼저, 소독은 그다음</b> &mdash; 식약처는 젖병&middot;계량 도구를 뜨거운 물로 세척한 뒤 소독해서 쓰라고 안내합니다. 소독이 세척을 대신하지 않습니다.</li>
+<li><b>국내 공식 자료엔 &lsquo;몇 분&rsquo;이 없습니다</b> &mdash; 이번에 찾은 식약처&middot;질병관리청 자료는 젖병 열탕 시간과 소독 기간을 숫자로 정하지 않았습니다.</li>
+<li><b>해외 기준은 5분과 10분 이상</b> &mdash; 미국 CDC는 물에 완전히 잠기게 해 5분 끓이기, 영국 NHS는 10분 이상 끓이기를 안내합니다.</li>
+<li><b>&lsquo;언제까지&rsquo;도 나라마다 다릅니다</b> &mdash; CDC는 생후 2개월 미만&middot;미숙아&middot;면역이 약한 아기는 최소 하루 1번, NHS는 최소 12개월까지 소독하라고 합니다.</li>
+<li><b>스팀&middot;UV 소독기는 설명서대로</b> &mdash; 기계마다 방식과 시간이 달라, CDC&middot;NHS 모두 제조사 안내를 따르라고 합니다. 젖병 재질의 내열 온도도 설명서에서 확인하세요.</li>
+</ul>
+<div class="tr-callout-tip">▶ 소독 전 세척 단계는 <a href="https://true-rank.tistory.com/29">젖병세정제 라벨과 헹굼</a>, 세정제 가격 비교는 <a href="https://true-rank.tistory.com/17">젖병세정제 랭킹</a>에서 보세요.</div>
+</div>
+</div>
+<!-- ============ SECTION 02 : 기관별 비교 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 02</div>
+<h2 class="tr-section-title" data-ke-size="size26">기관별 안내, 나란히 보기</h2>
+<p class="tr-section-desc" data-ke-size="size16">국내 자료를 먼저, 해외 자료는 해외 기준이라고 표시했습니다.</p>
+</div>
+</div>
+<div class="tr-verify-legend"><span class="tr-verify tr-verify-ok">✓ 공식 확인</span> 2026.12.31 공공기관 자료에서 직접 확인한 항목 <br /><span class="tr-verify tr-verify-na">근거 부족</span> 이번에 공식 원문으로 확인하지 못한 항목</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>기관</th>
+<th>끓이는 시간</th>
+<th>언제까지</th>
+<th>그 밖의 안내</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="기관">식약처 (국내)<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="끓이는 시간">젖병 기준 명시 없음</td>
+<td data-label="언제까지">명시 없음</td>
+<td data-label="그 밖의 안내">젖병&middot;계량 도구는 뜨거운 물로 세척 후 소독해 사용 (분유 조제 안내, 2021.08)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="기관">질병관리청 (국내)<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="끓이는 시간">명시 없음</td>
+<td data-label="언제까지">명시 없음</td>
+<td data-label="그 밖의 안내">젖병과 젖꼭지는 철저히 씻어 말리기 (국가건강정보포털 &lsquo;식이영양(영유아)&rsquo;)</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="기관">미국 CDC (해외)<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="끓이는 시간">분해해 물에 잠기게 하고 끓으면 5분</td>
+<td data-label="언제까지">2개월 미만&middot;미숙아&middot;면역 저하 아기는 최소 하루 1번. 건강한 큰 아기는 매번 잘 씻으면 매일은 아닐 수 있음</td>
+<td data-label="그 밖의 안내">뜨거운 물&middot;열풍 건조(소독 코스)로 식기세척기를 돌리면 따로 소독할 필요 없음</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="기관">영국 NHS (해외)<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="끓이는 시간">큰 냄비에서 완전히 잠기게 10분 이상</td>
+<td data-label="언제까지">최소 생후 12개월까지</td>
+<td data-label="그 밖의 안내">끓이면 젖꼭지가 더 빨리 상할 수 있어 찢어짐&middot;금을 자주 확인</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ 식약처는 칼&middot;도마&middot;식기 같은 주방기구의 열탕 소독을 &lsquo;100℃, 30초 이상&rsquo;으로 안내한 적이 있습니다(정책브리핑 &lsquo;주방기구 세척&middot;소독, 이렇게 해요!&rsquo;, 2021.08). 이는 주방기구 일반 기준이며, 젖병 전용 기준은 아닙니다. 해외 기준은 각 나라의 보건 당국 안내로, 국내 공식 권고가 아닙니다.</p>
+</div>
+<!-- ============ SECTION 03 : 방법 비교 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 03</div>
+<h2 class="tr-section-title" data-ke-size="size26">열탕&middot;스팀&middot;UV, 무엇이 다를까</h2>
+<p class="tr-section-desc" data-ke-size="size16">어느 방법이 &lsquo;더 좋다&rsquo;고 정한 공식 자료는 찾지 못했습니다. 각 방법에서 지킬 것만 정리했습니다.</p>
+</div>
+</div>
+<div class="tr-compare-wrap">
+<table class="tr-compare-table" data-ke-align="alignLeft">
+<thead>
+<tr>
+<th>방법</th>
+<th>공식 안내</th>
+<th>지킬 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tr-box-name" data-label="방법">열탕 (끓이기)<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="공식 안내">CDC 5분, NHS 10분 이상 (해외)</td>
+<td data-label="지킬 것">분해해서 완전히 잠기게, 꺼낼 땐 깨끗한 집게로. 재질별 끓여도 되는지는 제품 설명서 확인</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="방법">스팀 (전기&middot;전자레인지용)<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="공식 안내">시간은 기기마다 다름 &mdash; 제조사 안내대로 (CDC&middot;NHS)</td>
+<td data-label="지킬 것">소독&middot;식힘&middot;건조 단계까지 설명서 순서대로</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="방법">UV 소독기<span class="tr-verify tr-verify-na">근거 부족</span></td>
+<td data-label="공식 안내">이번에 확인한 공식 자료에 젖병 UV 소독 기준 없음</td>
+<td data-label="지킬 것">넣는 방법&middot;시간은 제조사 설명서를 따르세요. 효과 비교는 공식 자료로 확인하지 못했습니다.</td>
+</tr>
+<tr>
+<td class="tr-box-name" data-label="방법">식기세척기<span class="tr-verify tr-verify-ok">✓ 공식 확인</span></td>
+<td data-label="공식 안내">뜨거운 물&middot;열풍 건조 또는 소독 코스면 별도 소독 불필요 (CDC, 해외)</td>
+<td data-label="지킬 것">작은 부품은 바구니에, 식기세척기 사용 가능 표시 확인</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tr-compare-note">※ NHS는 끓이기 외에 소독액에 30분 이상 담그는 방법도 소개하지만, 국내에서 같은 방식을 권고한 공식 자료는 찾지 못했습니다. 분유포트로 끓인 물을 쓰는 법은 <a href="https://true-rank.tistory.com/21">분유포트 랭킹</a>에서 기능별로 비교합니다.</p>
+</div>
+<!-- ============ SECTION 04 : 경고 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 04</div>
+<h2 class="tr-section-title" data-ke-size="size26">이것만은 주의</h2>
+</div>
+</div>
+<div class="tr-warning">
+<div class="tr-warning-title">⚠️ 소독해도 덜 씻은 곳은 남습니다</div>
+<p data-ke-size="size16">우유 찌꺼기가 남은 채 소독하면 소독의 의미가 줄어듭니다. 젖꼭지 구멍, 나사 홈, 빨대 안쪽을 솔로 먼저 씻고 헹군 뒤 소독하세요.</p>
+<div class="tr-warning-law">
+<p data-ke-size="size16"><b>화상과 손상 확인</b></p>
+<p style="margin-bottom: 0 !important;" data-ke-size="size16">끓는 물과 스팀 소독기 뚜껑을 열 때 화상에 주의하세요. NHS는 젖꼭지와 젖병에 찢어짐&middot;금이 없는지 자주 확인하라고 안내합니다. 상한 젖꼭지는 바꿔 주세요.</p>
+</div>
+<ol class="tr-warning-steps" style="list-style-type: decimal;" data-ke-list-type="decimal">
+<li>분해해서 솔로 씻고 충분히 헹굽니다.</li>
+<li>제품 설명서에서 끓여도 되는지, 소독기 사용이 가능한지 확인합니다.</li>
+<li>열탕이면 완전히 잠기게, 소독기면 설명서 시간대로 소독하고 깨끗한 곳에서 말립니다.</li>
+</ol>
+</div>
+</div>
+<!-- ============ SECTION 05 : FAQ ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">SECTION 05</div>
+<h2 class="tr-section-title" data-ke-size="size26">자주 묻는 질문</h2>
+</div>
+</div>
+<div class="tr-faq">
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>젖병 열탕소독은 몇 분이 맞나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>국내 공식 자료에서는 젖병 열탕 시간을 숫자로 정한 안내를 찾지 못했습니다(근거 부족). 해외 기준으로는 미국 CDC가 5분, 영국 NHS가 10분 이상입니다. 재질에 따라 오래 끓이면 상할 수 있어, 제품 설명서도 함께 보세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>젖병 소독은 언제까지 해야 하나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>국내 공식 기준은 이번에 확인하지 못했습니다. CDC는 생후 2개월 미만&middot;미숙아&middot;면역이 약한 아기는 최소 하루 1번 소독하라고 하고, NHS는 최소 12개월까지 소독하라고 합니다. 우리 아이에게 맞는 기간은 소아청소년과 전문의와 상담하세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>UV 소독기만 써도 되나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>UV 소독기의 젖병 소독 효과를 비교한 공식 자료는 이번에 찾지 못했습니다(근거 부족). 쓰신다면 세척&middot;헹굼을 먼저 하고, 넣는 방법과 시간은 제조사 설명서를 따르세요.</p>
+</div>
+<div class="tr-faq-item">
+<p class="tr-faq-q" data-ke-size="size16"><span>Q.</span>새로 산 젖병도 소독하나요?</p>
+<p class="tr-faq-a" data-ke-size="size16"><span>A.</span>첫 사용 전 처리 방법은 제품마다 달라, 제품 설명서를 따르는 것이 가장 정확합니다. 신생아 준비물 전체는 <a href="https://true-rank.tistory.com/16">신생아 준비물 총정리</a>에서 보세요.</p>
+</div>
+</div>
+</div>
+<!-- ============ RELATED ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">RELATED</div>
+<h2 class="tr-section-title" data-ke-size="size26">관련 랭킹</h2>
+</div>
+</div>
+<div class="tr-link-row"><a class="tr-link-chip" href="https://true-rank.tistory.com/17">젖병세정제 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/21">분유포트 랭킹</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/29">TRUE GUIDE &mdash; 젖병세정제 라벨과 헹굼</a> <a class="tr-link-chip" href="https://true-rank.tistory.com/16">TRUE GUIDE &mdash; 신생아 준비물 총정리</a></div>
+</div>
+<!-- ============ 해시태그 ============ -->
+<div class="tr-section">
+<div class="tr-section-head">
+<div>
+<div class="tr-section-no">TAGS</div>
+</div>
+</div>
+<div class="tr-tags"><span class="tr-tag">#젖병소독</span> <span class="tr-tag">#젖병소독방법</span> <span class="tr-tag">#젖병열탕소독</span> <span class="tr-tag">#젖병소독기</span> <span class="tr-tag">#젖병소독언제까지</span> <span class="tr-tag">#젖병스팀소독</span> <span class="tr-tag">#UV소독기</span> <span class="tr-tag">#젖병세척</span> <span class="tr-tag">#신생아젖병</span> <span class="tr-tag">#분유수유</span></div>
+</div>
+<!-- ============ 출처 및 면책 고지 ============ -->
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">출처 (2026.12.31 확인)</div>
+<p data-ke-size="size16">대한민국 정책브리핑 &lsquo;분유는 타는 즉시 바로 수유해야…크로노박터 이렇게 예방해요!&rsquo;(2021.08.20, 식품의약품안전처) &mdash; 젖병&middot;계량 도구는 뜨거운 물로 세척 후 소독해 사용</p>
+<p data-ke-size="size16">대한민국 정책브리핑 &lsquo;주방기구 세척&middot;소독, 이렇게 해요!&rsquo;(2021.08.24, 식품의약품안전처) &mdash; 주방기구 열탕소독 100℃ 30초 이상(주방기구 일반)</p>
+<p data-ke-size="size16">질병관리청 국가건강정보포털 &lsquo;식이영양(영유아)&rsquo;(2026.07 업데이트) &mdash; 젖병과 젖꼭지는 철저히 씻어 말리기</p>
+<p data-ke-size="size16">미국 CDC &lsquo;How to Clean, Sanitize, and Store Infant Feeding Items&rsquo; 및 Hygiene FAQ (해외 기준) &mdash; 5분 끓이기, 2개월 미만&middot;미숙아&middot;면역 저하 아기 최소 하루 1번, 식기세척기 소독 코스, 제조사 안내 따르기</p>
+<p data-ke-size="size16">영국 NHS &lsquo;Sterilising baby bottles&rsquo;(2023.02.24 검토, 해외 기준) &mdash; 최소 12개월까지 소독, 10분 이상 끓이기, 소독액 30분 이상, 끓이면 젖꼭지 손상이 빠를 수 있음</p>
+</div>
+<div class="tr-disclosure">
+<div class="tr-disclosure-title">제휴 및 면책 고지</div>
+<p data-ke-size="size16">본 콘텐츠는 2026년 12월 31일 기준 공개된 국내외 공공기관 자료를 정리한 정보성 콘텐츠이며, 제휴 링크를 포함하지 않습니다. 해외 기관의 안내는 해외 기준이며 국내 공식 권고가 아닙니다. 특정 제품의 성능&middot;안전성을 보증하거나 판단하지 않습니다. 아이의 건강 상태에 따른 소독 기간은 소아청소년과 전문의와 상담하세요.</p>
+<p data-ke-size="size16">본문의 랭킹 링크는 트루랭크의 다른 게시물(내부 링크)로 이동하며, 해당 게시물에는 쿠팡 파트너스&middot;네이버 쇼핑 제휴 링크가 포함될 수 있습니다. 구매 시 일정 수수료가 발생할 수 있으나, 제휴 여부는 본문의 정보와 무관합니다.</p>
+</div>
+<p data-ke-size="size16">&nbsp;</p>
+</div>
