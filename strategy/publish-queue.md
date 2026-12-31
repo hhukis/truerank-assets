@@ -34,6 +34,20 @@
 - 인스타 릴스: 2026-12/guide-bottle-cleanser-rinse-reel-20261231.mp4 (tools/reel/guide-bottle-cleanser-rinse-20261231.json)
 - SNS 문구: html/2026-12/sns-guide-20261231.md ('발행해줘' 때 릴스·스레드 함께 게시, 'SNS는 빼고'면 제외)
 
+
+### 2027-01-01 — 젖병 소독, 몇 분·언제까지 (랭킹 연계, #4)
+- 상태: 즉시 발행 대기
+- 방식: 즉시('발행해줘' 때)
+- 본문: https://raw.githubusercontent.com/hhukis/truerank-assets/main/html/2027-01/guide-bottle-sterilize_20270101.html
+- 제목(추천): 젖병 소독 방법 비교 | 열탕 몇 분·언제까지, 국내 자료와 미국·영국 기준 (2027)
+- 제목(후보): 젖병 열탕소독 몇 분? | CDC 5분·NHS 10분, 소독은 언제까지 하나
+- 태그: 젖병소독, 젖병소독방법, 젖병열탕소독, 젖병소독기, 젖병소독언제까지, 젖병스팀소독, UV소독기, 젖병세척, 신생아젖병, 분유수유
+- UPDATED 바꿀 곳: `✅ 최종 업데이트 &middot; 2027.01.01` → 발행일. 출처 `(2026.12.31 확인)`·면책 고지 `2026년 12월 31일 기준`은 그대로
+- 스레드 카드: 2027-01/guide-bottle-sterilize-card.jpg (render/20270101/guide-bottle-sterilize-card.html, 하단 주소 발행 후 교체)
+- 인스타 릴스: 2027-01/guide-bottle-sterilize-reel-20270101.mp4 (tools/reel/guide-bottle-sterilize-20270101.json)
+- SNS 문구: html/2027-01/sns-guide-20270101.md
+- 렌더 작업표: render/queue/guide-bottle-sterilize-20270101.json
+
 ## 지난 기록 (일요일 작업분, 12.30 중단)
 
 ## 2026-12-06 일요일 작업분 (팀장님 지시: 이번 2건은 즉시 발행)
