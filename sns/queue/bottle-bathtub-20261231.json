@@ -1,0 +1,46 @@
+{
+ "dry_run": false,
+ "note": "1.01 대상 /17·/20 게시 — 팀장님 '블로그 sns 다같이 발행해주'(12.31 KST), 블로그 공개(22:14) 확인 후",
+ "posts": [
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "video": "2026-12/bottle-cleanser-reel-20261231.mp4",
+   "caption_from": {
+    "file": "html/2026-12/sns-20270101.md",
+    "section": "/17 인스타그램"
+   },
+   "share_to_feed": true,
+   "thumb_offset": 1500
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "image": "2026-12/bottle-cleanser-02-20261231.jpg",
+   "text_from": {
+    "file": "html/2026-12/sns-20270101.md",
+    "section": "/17 스레드"
+   }
+  },
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "video": "2026-12/bathtub-reel-20261231.mp4",
+   "caption_from": {
+    "file": "html/2026-12/sns-20270101.md",
+    "section": "/20 인스타그램"
+   },
+   "share_to_feed": true,
+   "thumb_offset": 1500
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "image": "2026-12/bathtub-02-20261231.jpg",
+   "text_from": {
+    "file": "html/2026-12/sns-20270101.md",
+    "section": "/20 스레드"
+   }
+  }
+ ]
+}
