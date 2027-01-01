@@ -1,0 +1,27 @@
+{
+ "jobs": [
+  {
+   "type": "reel-check",
+   "src": "tools/reel/guide-bottle-sterilize-20270101.json",
+   "out": "render/check/guide-bottle-sterilize-reel.png"
+  },
+  {
+   "type": "reel",
+   "src": "tools/reel/guide-bottle-sterilize-20270101.json",
+   "out": "2027-01/guide-bottle-sterilize-reel-20270101.mp4"
+  }
+ ],
+ "results": [
+  {
+   "out": "render/check/guide-bottle-sterilize-reel.png",
+   "ok": true,
+   "bytes": 150761
+  },
+  {
+   "out": "2027-01/guide-bottle-sterilize-reel-20270101.mp4",
+   "ok": true,
+   "bytes": 661982
+  }
+ ],
+ "rendered_at_utc": "2027-01-01T00:53:17Z"
+}
