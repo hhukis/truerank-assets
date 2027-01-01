@@ -25,5 +25,28 @@
    "src": "tools/reel/guide-formula-water-temp-20270102.json",
    "out": "2027-01/guide-formula-water-temp-reel-20270102.mp4"
   }
- ]
+ ],
+ "results": [
+  {
+   "out": "2027-01/guide-formula-water-temp-card.jpg",
+   "ok": true,
+   "bytes": 122741
+  },
+  {
+   "out": "render/check/guide-formula-water-temp-m.png",
+   "ok": true,
+   "bytes": 617599
+  },
+  {
+   "out": "render/check/guide-formula-water-temp-reel.png",
+   "ok": true,
+   "bytes": 135843
+  },
+  {
+   "out": "2027-01/guide-formula-water-temp-reel-20270102.mp4",
+   "ok": true,
+   "bytes": 601305
+  }
+ ],
+ "rendered_at_utc": "2027-01-01T23:17:42Z"
 }
