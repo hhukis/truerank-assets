@@ -1,0 +1,27 @@
+{
+ "jobs": [
+  {
+   "type": "reel-check",
+   "src": "tools/reel/guide-formula-water-temp-20270102.json",
+   "out": "render/check/guide-formula-water-temp-reel.png"
+  },
+  {
+   "type": "reel",
+   "src": "tools/reel/guide-formula-water-temp-20270102.json",
+   "out": "2027-01/guide-formula-water-temp-reel-20270102.mp4"
+  }
+ ],
+ "results": [
+  {
+   "out": "render/check/guide-formula-water-temp-reel.png",
+   "ok": true,
+   "bytes": 132128
+  },
+  {
+   "out": "2027-01/guide-formula-water-temp-reel-20270102.mp4",
+   "ok": true,
+   "bytes": 593145
+  }
+ ],
+ "rendered_at_utc": "2027-01-01T23:21:55Z"
+}
