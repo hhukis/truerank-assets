@@ -36,7 +36,7 @@
 
 
 ### 2027-01-01 — 젖병 소독, 몇 분·언제까지 (랭킹 연계, #4)
-- 상태: 즉시 발행 대기
+- 상태: 발행됨 https://true-rank.tistory.com/30 (2027-01-01 10:09) · 인스타 릴스 https://www.instagram.com/reel/DhomPEKC7wT/ · 스레드 https://www.threads.com/@ttrue_ranking/post/DhomUKNlT5S
 - 방식: 즉시('발행해줘' 때)
 - 본문: https://raw.githubusercontent.com/hhukis/truerank-assets/main/html/2027-01/guide-bottle-sterilize_20270101.html
 - 제목(추천): 젖병 소독 방법 비교 | 열탕 몇 분·언제까지, 국내 자료와 미국·영국 기준 (2027)
