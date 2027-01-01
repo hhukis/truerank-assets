@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "type": "html",
+   "src": "render/20270101/guide-bottle-sterilize-card.html",
+   "out": "2027-01/guide-bottle-sterilize-card.jpg",
+   "width": 1080,
+   "height": 1350
+  }
+ ],
+ "results": [
+  {
+   "out": "2027-01/guide-bottle-sterilize-card.jpg",
+   "ok": true,
+   "bytes": 129614
+  }
+ ],
+ "rendered_at_utc": "2027-01-01T01:11:57Z"
+}
