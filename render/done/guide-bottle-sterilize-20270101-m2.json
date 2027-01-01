@@ -1,0 +1,20 @@
+{
+ "jobs": [
+  {
+   "type": "html",
+   "src": "html/2027-01/guide-bottle-sterilize_20270101.html",
+   "out": "render/check/guide-bottle-sterilize-m.png",
+   "width": 390,
+   "height": 7000,
+   "wait_ms": 1200
+  }
+ ],
+ "results": [
+  {
+   "out": "render/check/guide-bottle-sterilize-m.png",
+   "ok": true,
+   "bytes": 600390
+  }
+ ],
+ "rendered_at_utc": "2027-01-01T00:55:19Z"
+}
