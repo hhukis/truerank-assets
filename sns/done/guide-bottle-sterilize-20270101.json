@@ -1,0 +1,50 @@
+{
+ "dry_run": false,
+ "note": "/30 젖병 소독 정보성 글 — 팀장님 '발행해줘'(2027-01-01 09:46 KST), 블로그 공개(10:09) 확인 후",
+ "posts": [
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "video": "2027-01/guide-bottle-sterilize-reel-20270101.mp4",
+   "caption_from": {
+    "file": "html/2027-01/sns-guide-20270101.md",
+    "section": "인스타그램"
+   },
+   "share_to_feed": true,
+   "thumb_offset": 1500
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "image": "2027-01/guide-bottle-sterilize-card.jpg",
+   "text_from": {
+    "file": "html/2027-01/sns-guide-20270101.md",
+    "section": "스레드"
+   }
+  }
+ ],
+ "results": [
+  {
+   "platform": "instagram",
+   "type": "reels",
+   "dedupe_key": "true-rank.tistory.com/30",
+   "ok": true,
+   "status": "published",
+   "media_id": "17940566511420311",
+   "permalink": "https://www.instagram.com/reel/DhomPEKC7wT/",
+   "timestamp": "2027-01-01T01:14:59+0000"
+  },
+  {
+   "platform": "threads",
+   "type": "image",
+   "dedupe_key": "true-rank.tistory.com/30",
+   "account": "ttrue_ranking",
+   "ok": true,
+   "status": "published",
+   "media_id": "18131203097037183",
+   "permalink": "https://www.threads.com/@ttrue_ranking/post/DhomUKNlT5S",
+   "timestamp": "2027-01-01T01:15:41+0000"
+  }
+ ],
+ "ran_at_kst": "2027-01-01 10:15:44"
+}
