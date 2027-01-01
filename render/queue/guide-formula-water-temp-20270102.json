@@ -1,0 +1,29 @@
+{
+ "jobs": [
+  {
+   "type": "html",
+   "src": "render/20270102/guide-formula-water-temp-card.html",
+   "out": "2027-01/guide-formula-water-temp-card.jpg",
+   "width": 1080,
+   "height": 1350
+  },
+  {
+   "type": "html",
+   "src": "html/2027-01/guide-formula-water-temp_20270102.html",
+   "out": "render/check/guide-formula-water-temp-m.png",
+   "width": 390,
+   "height": 7000,
+   "wait_ms": 1200
+  },
+  {
+   "type": "reel-check",
+   "src": "tools/reel/guide-formula-water-temp-20270102.json",
+   "out": "render/check/guide-formula-water-temp-reel.png"
+  },
+  {
+   "type": "reel",
+   "src": "tools/reel/guide-formula-water-temp-20270102.json",
+   "out": "2027-01/guide-formula-water-temp-reel-20270102.mp4"
+  }
+ ]
+}
