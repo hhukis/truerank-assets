@@ -49,14 +49,14 @@
 - 렌더 작업표: render/queue/guide-bottle-sterilize-20270101.json
 
 ### 2027-01-02 — 분유 물 온도와 물 종류 (랭킹 연계, #5)
-- 상태: 즉시 발행 대기
+- 상태: 발행됨 https://true-rank.tistory.com/31 (2027-01-02 09:06) · 인스타 릴스 https://www.instagram.com/reel/DhrDjwQJl6K/ · 스레드 https://www.threads.com/@ttrue_ranking/post/DhrDoZ4jtno (09:09~09:10, sns/done/guide-formula-water-temp-20270102.json)
 - 방식: 즉시('발행해줘' 때)
 - 본문: https://raw.githubusercontent.com/hhukis/truerank-assets/main/html/2027-01/guide-formula-water-temp_20270102.html
 - 제목(추천): 분유 물 온도 70도 이유와 생수·분유포트 보온 | 식약처 2시간·냉장 24시간 기준 (2027)
 - 제목(후보): 분유 타는 물 몇 도? | 70℃는 타는 온도, 먹일 땐 식혀서 (2027)
 - 태그: 분유물온도, 분유70도, 분유포트온도, 분유생수, 분유타는법, 분유보관, 크로노박터, 분유포트, 신생아분유, 분유수유
 - UPDATED 바꿀 곳: `✅ 최종 업데이트 &middot; 2027.01.02` → 발행일. 출처 `(2027.01.02 확인)`·면책 고지 `2027년 1월 2일 기준`은 그대로
-- 스레드 카드: 2027-01/guide-formula-water-temp-card.jpg (render/20270102/guide-formula-water-temp-card.html, 하단 주소 발행 후 교체)
+- 스레드 카드: 2027-01/guide-formula-water-temp-card.jpg (render/20270102/guide-formula-water-temp-card.html, 하단 주소 true-rank.tistory.com/31 반영)
 - 인스타 릴스: 2027-01/guide-formula-water-temp-reel-20270102.mp4 (tools/reel/guide-formula-water-temp-20270102.json)
 - SNS 문구: html/2027-01/sns-guide-20270102.md
 - 렌더 작업표: render/queue/guide-formula-water-temp-20270102.json
