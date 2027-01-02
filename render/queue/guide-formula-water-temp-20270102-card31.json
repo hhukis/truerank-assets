@@ -1,0 +1,11 @@
+{
+ "jobs": [
+  {
+   "type": "html",
+   "src": "render/20270102/guide-formula-water-temp-card.html",
+   "out": "2027-01/guide-formula-water-temp-card.jpg",
+   "width": 1080,
+   "height": 1350
+  }
+ ]
+}
