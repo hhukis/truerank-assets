@@ -7,5 +7,13 @@
    "width": 1080,
    "height": 1350
   }
- ]
+ ],
+ "results": [
+  {
+   "out": "2027-01/guide-formula-water-temp-card.jpg",
+   "ok": true,
+   "bytes": 121680
+  }
+ ],
+ "rendered_at_utc": "2027-01-02T00:08:18Z"
 }
